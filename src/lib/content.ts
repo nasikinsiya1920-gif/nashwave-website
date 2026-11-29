@@ -30,12 +30,12 @@ export const site = {
 
 /**
  * Directors people can call or WhatsApp directly. Shown in the contact section, the footer
- * and the closing call to action.
+ * and the closing call to action. First names only, as shown on the site.
  * - email: direct address · phone: as displayed · tel: digits and + only, for tap-to-call · whatsapp: digits only, for wa.me links
  */
 export const contacts = [
   {
-    name: "Zainab Arsiwala",
+    name: "Zainab",
     role: "Director – Social Media",
     email: "social@nashwavetech.com",
     phone: "+91 90290 43014",
@@ -43,7 +43,7 @@ export const contacts = [
     whatsapp: "919029043014",
   },
   {
-    name: "Insiya Nasikwala",
+    name: "Insiya",
     role: "Director – Design",
     email: "design@nashwavetech.com",
     phone: "+91 90042 16877",
