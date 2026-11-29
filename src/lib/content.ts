@@ -8,7 +8,7 @@
 export const site = {
   name: "Nashwave",
   url: "https://nashwavetech.com",
-  title: "Nashwave | Your Digital Growth Partner: Branding, Social Media, Websites & Digital Solutions",
+  title: "Nashwave | Your Digital Growth Partner: Branding, Social Media, Websites & Custom Web Apps",
   description:
     "Nashwave is a digital growth partner for founders and business owners. We turn your business into a recognisable brand, run your social media, build your website and set up the digital tools that keep it running smoothly.",
   tagline: "Turn the Tide. Move the Business.",
@@ -113,7 +113,7 @@ export const footerNav = {
     { name: "Products", href: routes.products },
     { name: "Contact", href: routes.contact },
   ],
-  blurb: "Your digital growth partner: logo and branding, social media, websites and digital solutions, from one team.",
+  blurb: "Your digital growth partner: logo and branding, social media, websites and custom web apps, from one team.",
   rights: "Nashwave. All rights reserved.",
   privacy: "Privacy",
   terms: "Terms",
@@ -123,7 +123,8 @@ export const footerNav = {
 export const ui = {
   startProject: "Start a project",
   mobileContact: "Contact",
-  toggleNav: "Toggle navigation",
+  openNav: "Open menu",
+  closeNav: "Close menu",
   homeLogoLabel: "Nashwave home",
   learnMore: "See what's included →",
   learnMoreLabel: "Learn more about",
@@ -185,12 +186,13 @@ export const services = [
     ],
   },
   {
-    slug: "digital-solutions",
+    slug: "custom-web-apps",
     number: "04",
-    title: "Digital Solutions",
-    copy: "Custom web apps and automations that replace spreadsheets, paperwork and repeated work, so your business runs smoothly and you save time every day.",
+    title: "Custom Web Apps & More",
+    copy: "Custom web apps built around how your business works, plus upgrades and integrations for the digital tools and web apps you already use. We automate the spreadsheets, paperwork and repeated work, so your business runs smoothly and you save time every day.",
     includes: [
       "Custom web apps for your business",
+      "Upgrades and integrations for the tools you already use",
       "Quotes, orders, stock and billing tools",
       "Automatic reminders, emails and WhatsApp messages",
       "Dashboards and reports",
@@ -211,7 +213,7 @@ export const getService = (slug: string) => services.find((s) => s.slug === slug
 export const reasons = [
   {
     title: "One team for everything.",
-    copy: "Logo, social media, website and business tools from one team, so your brand looks and sounds the same everywhere.",
+    copy: "Logo, social media, website and custom web apps from one team, so your brand looks and sounds the same everywhere.",
   },
   {
     title: "We make you recognisable.",
@@ -355,7 +357,7 @@ export const productCategories: ProductCategory[] = [
     title: "Web apps",
     intro:
       "We build custom web apps around how a business really works. Glass Optimizer is one of them: our own product for glass shops.",
-    service: "digital-solutions",
+    service: "custom-web-apps",
     layout: "showcase",
     items: [
       {
@@ -396,14 +398,22 @@ export const productCategories: ProductCategory[] = [
 /** Categories that have something to show (empty ones are hidden). */
 export const liveProductCategories = productCategories.filter((c) => c.items.length > 0);
 
-
 /* ------------------------------------------------------------------ */
 /* Section copy                                                        */
 /* ------------------------------------------------------------------ */
 
 export const heroSection = {
-  eyebrow: "Branding · Social Media · Websites · Digital Solutions",
-  cursorWords: ["Branding", "Social media", "Websites", "Digital tools", "Growth", "Branding", "Social media", "Websites"],
+  eyebrow: "Branding · Social Media · Websites · Custom Web Apps & More",
+  cursorWords: [
+    "Branding",
+    "Social media",
+    "Websites",
+    "Digital tools",
+    "Growth",
+    "Branding",
+    "Social media",
+    "Websites",
+  ],
 };
 
 export const taglineSection = {
@@ -419,8 +429,7 @@ export const taglineSection = {
 export const showreelSection = {
   label: "In Motion",
   title: "See the work move.",
-  intro:
-    "Strategy, content, campaigns and digital products, all in one flow. Here is Nashwave in sixty seconds.",
+  intro: "Strategy, content, campaigns and digital products, all in one flow. Here is Nashwave in sixty seconds.",
   playLabel: "Play Nashwave showreel",
   playButton: "Play reel",
   previewAlt: "Nashwave showreel preview",
@@ -476,7 +485,8 @@ export const audienceSection = {
   label: "Who we work with",
   // Shown as two lines.
   title: ["Built for people", "building something."],
-  intro: "You don't need to be a big company to have a strong brand. If you run it, own it or are starting it, we can help.",
+  intro:
+    "You don't need to be a big company to have a strong brand. If you run it, own it or are starting it, we can help.",
   items: [
     {
       title: "Small industrialists and manufacturers",
@@ -504,12 +514,14 @@ export const audienceSection = {
     },
   ],
   cta: "Talk to us about your business",
+  /** Screen-reader text for the horizontal section's progress, e.g. "Card 2 of 6". */
+  progressLabel: (n: number, total: number) => `Card ${n} of ${total}`,
 };
 
 export const whyUsSection = {
   label: "Why Nashwave",
   titleLead: "One team for your brand,",
-  titleAccent: "your socials, your website and your systems.",
+  titleAccent: "your socials, your website and your web apps.",
   intro:
     "Most businesses juggle a designer, a social media freelancer, a web developer and an IT person. With us it is one team, one plan and one point of contact.",
   extension: "You focus on running the business. We make sure it is seen, remembered and running smoothly online.",
@@ -533,8 +545,7 @@ export const productsPage = {
   label: "Our Products",
   // Shown as two lines.
   title: ["Real work for", "real businesses."],
-  intro:
-    "Websites, web apps, social media pages and brands we have designed, built and run, grouped by service.",
+  intro: "Websites, web apps, social media pages and brands we have designed, built and run, grouped by service.",
   jumpLabel: "Jump to",
   visit: "Visit",
   serviceLink: "About this service",
@@ -545,8 +556,7 @@ export const contactSection = {
   label: "Let's Talk",
   titleLine1: "Tell us about",
   titleLine2: "your business.",
-  intro:
-    "Share what you do and where you want to grow. We will reply within one working day with clear next steps.",
+  intro: "Share what you do and where you want to grow. We will reply within one working day with clear next steps.",
   sentTag: "Brief received",
   sentTitle: "Thanks. Your message has landed.",
   sentCopy: "We will be in touch within one working day.",
@@ -567,7 +577,7 @@ export const contactSection = {
   sending: "Sending…",
   error: "Something went wrong. Please try again or email us at",
   asideTitle: "Get in touch",
-  cardLine: "Branding, social media, websites and digital solutions. One team.",
+  cardLine: "Branding, social media, websites and custom web apps. One team.",
 };
 
 export const finalCtaSection = {
@@ -575,7 +585,7 @@ export const finalCtaSection = {
   titleLine1: "Let's make your business",
   titleLine2: "a brand people remember.",
   intro:
-    "Tell us where you are today. We will show you the next steps for your brand, your social media, your website and your business tools.",
+    "Tell us where you are today. We will show you the next steps for your brand, your social media, your website and your web apps.",
   cta: "Start a project",
   emailPrefix: "Or write to us at",
 };
@@ -607,13 +617,13 @@ export const pageMeta = {
   about: {
     title: "About",
     description:
-      "Nashwave is a digital growth partner that turns businesses into recognisable brands, with branding, social media, websites and digital solutions from one team.",
+      "Nashwave is a digital growth partner that turns businesses into recognisable brands, with branding, social media, websites and custom web apps from one team.",
     image: "/assets/nashwave-white-wave-floor.png",
   },
   services: {
     title: "Services",
     description:
-      "Logo and branding, social media, website building and digital solutions for founders, shop owners, manufacturers and growing businesses.",
+      "Logo and branding, social media, website building and custom web apps for founders, shop owners, manufacturers and growing businesses.",
     image: "/assets/nashwave-ocean.jpg",
   },
   products: {
@@ -726,9 +736,7 @@ export const termsPage = {
     },
     {
       heading: "No professional advice",
-      body: [
-        "Information on this website is general. Any project work is governed by a separate written agreement.",
-      ],
+      body: ["Information on this website is general. Any project work is governed by a separate written agreement."],
     },
     {
       heading: "Limitation of liability",

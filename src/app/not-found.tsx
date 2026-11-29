@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main
-      className={`relative flex min-h-[80vh] items-center overflow-hidden bg-deep px-5 pb-24 text-white md:px-10 lg:px-16 ${PAGE_TOP}`}
+      className={`relative flex min-h-[80svh] items-center overflow-hidden bg-deep px-5 pb-16 md:pb-20 lg:pb-24 text-white md:px-10 lg:px-16 ${PAGE_TOP}`}
     >
       <Image src="/assets/nashwave-ocean.jpg" alt="" fill sizes="100vw" className="object-cover opacity-30" />
       <div className="absolute inset-0 bg-gradient-to-b from-deep/80 via-[#0A3842]/60 to-plum/70" />

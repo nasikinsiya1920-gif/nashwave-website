@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) — media marketing & digital solutions. Tagline: "Turn the Tide. Move the Business."
+Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) — branding, social media, websites and custom web apps. Tagline: "Turn the Tide. Move the Business."
 
 ## Stack
 - Next.js 16 App Router, TypeScript, Tailwind CSS v4 (`@tailwindcss/postcss`).
@@ -25,7 +25,7 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 | 404 | `not-found.tsx` | Unknown URLs and unknown service slugs (`dynamicParams = false`) |
 
 ## Conventions
-- **Voice:** Nashwave is a *digital growth partner* for founders and business owners (small industrialists, shop owners, women founders, coaches/speakers, startup founders). Write direct, concrete copy around the four services (Logo & Branding, Social Media, Website Building, Digital Solutions) — no abstract metaphors.
+- **Voice:** Nashwave is a *digital growth partner* for founders and business owners (small industrialists, shop owners, women founders, coaches/speakers, startup founders). Write direct, concrete copy around the four services (Logo & Branding, Social Media, Website Building, Custom Web Apps & More) — no abstract metaphors.
 - **All copy lives in `src/lib/content.ts`** — page and component files never contain text. Section copy is in `*Section` objects, page SEO in `pageMeta`, small UI strings in `ui`.
 - Routes come from `routes` / `navLinks` / `footerNav` in content.ts. Use `next/link` for internal links; never `href="#"`.
 - Section components take props (`asPage`, `count`, `items`, `ctaHref`, …) so the homepage and inner pages render the same components. `asPage` makes the section's heading an `h1` and adds `PAGE_TOP` padding to clear the fixed header.

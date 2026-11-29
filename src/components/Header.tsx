@@ -51,7 +51,11 @@ export default function Header() {
           {isHome ? (
             <span aria-hidden="true" />
           ) : (
-            <Link href={routes.home} aria-label={ui.homeLogoLabel} className="block w-[112px] sm:w-[136px]">
+            <Link
+              href={routes.home}
+              aria-label={ui.homeLogoLabel}
+              className="flex min-h-11 w-[112px] items-center sm:w-[136px]"
+            >
               <Image
                 src="/assets/nashwave-logo-white.svg"
                 unoptimized
@@ -82,14 +86,14 @@ export default function Header() {
               </Link>
               <button
                 type="button"
-                aria-label={ui.toggleNav}
+                aria-label={menu ? ui.closeNav : ui.openNav}
                 aria-expanded={menu}
                 aria-controls="mobile-nav"
                 onClick={() => setMenu(!menu)}
-                className="flex size-11 flex-col items-center justify-center gap-1.5 rounded-full border border-white/20 lg:hidden"
+                className={`menu-toggle lg:hidden ${menu ? "is-open" : ""}`}
               >
-                <span className="h-px w-4 bg-white" />
-                <span className="h-px w-4 bg-white" />
+                <span aria-hidden="true" />
+                <span aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -99,21 +103,27 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fixed inset-x-0 bottom-0 top-[76px] z-50 overflow-y-auto overscroll-contain border-t border-white/10 bg-deep px-5 py-5 lg:hidden"
+          className="mobile-menu fixed inset-x-0 bottom-0 top-[76px] z-50 overflow-y-auto overscroll-contain border-t border-white/10 bg-deep px-5 pb-10 pt-4 md:px-10 lg:hidden"
         >
-          {links.map(({ name, href, match }) => (
-            <Link
-              key={name}
-              href={href}
-              onClick={() => setMenu(false)}
-              aria-current={isActive(match) ? "page" : undefined}
-              className={`block border-b border-white/10 py-4 text-2xl font-semibold ${
-                isActive(match) ? "text-coral-soft" : "text-white"
-              }`}
-            >
-              {name}
-            </Link>
-          ))}
+          <ul>
+            {links.map(({ name, href, match }, i) => (
+              <li key={name} style={{ "--i": i } as React.CSSProperties}>
+                <Link
+                  href={href}
+                  onClick={() => setMenu(false)}
+                  aria-current={isActive(match) ? "page" : undefined}
+                  className={`flex min-h-16 items-center border-b border-white/10 text-[26px] font-semibold tracking-[-0.02em] ${
+                    isActive(match) ? "text-coral-soft" : "text-white"
+                  }`}
+                >
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link href={routes.contact} onClick={() => setMenu(false)} className="btn-accent mt-8 w-full">
+            {ui.startProject}
+          </Link>
         </nav>
       )}
     </>

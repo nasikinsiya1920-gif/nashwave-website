@@ -5,7 +5,7 @@ import { Label, PlaceholderTag } from "./ui";
 export default function ClientLogos() {
   if (clients.length === 0) return null;
   return (
-    <section className="border-t border-plum/15 pt-24 lg:pt-32">
+    <section className="border-t border-plum/15 pt-16 md:pt-20 lg:pt-32">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10 lg:px-16">
         <Label>{copy.label}</Label>
         <h2 className="display-title max-w-4xl">{copy.title}</h2>
@@ -19,11 +19,7 @@ export default function ClientLogos() {
         <div className="marquee-track flex w-max gap-20 px-10">
           {[0, 1].flatMap((r) =>
             clients.map((logo, i) => (
-              <span
-                key={`${r}-${i}`}
-                aria-hidden={r === 1}
-                className="text-2xl font-bold text-ink/28 hover:text-plum"
-              >
+              <span key={`${r}-${i}`} aria-hidden={r === 1} className="text-2xl font-bold text-ink/28 hover:text-plum">
                 {logo}
               </span>
             )),

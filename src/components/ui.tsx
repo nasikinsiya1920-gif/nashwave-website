@@ -3,7 +3,7 @@ import Link from "next/link";
 import { routes, socialLinks, ui } from "@/lib/content";
 
 /** Extra top padding for a section that opens a page, so it clears the fixed 76px header. */
-export const PAGE_TOP = "pt-40 lg:pt-48";
+export const PAGE_TOP = "pt-32 md:pt-40 lg:pt-48";
 
 export function Label({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
@@ -90,9 +90,7 @@ export function Breadcrumbs({ current }: { current: string }) {
 export function PlaceholderTag({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border border-dashed px-3 py-1 text-[9px] font-bold uppercase tracking-[.16em] ${
-        light ? "border-white/35 text-white/60" : "border-plum/35 text-plum/70"
-      }`}
+      className={`inline-flex items-center gap-2 rounded-full border border-dashed px-3 py-1 text-[12px] font-bold uppercase tracking-[.16em] ${light ? "border-white/35 text-white/60" : "border-plum/35 text-plum/70"}`}
     >
       {ui.placeholderTag} · {children}
     </span>

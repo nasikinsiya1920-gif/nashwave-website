@@ -4,12 +4,12 @@ import { contactPeople as copy, contacts, whatsappLink } from "@/lib/content";
 export default function DirectContacts() {
   return (
     <div className="mt-10">
-      <span className="text-[10px] font-bold uppercase tracking-[.2em] text-white/40">{copy.heading}</span>
+      <span className="text-[12px] font-bold uppercase tracking-[.2em] text-white/40">{copy.heading}</span>
       <ul className="mt-5 grid gap-4">
         {contacts.map((person) => (
           <li key={person.tel} className="rounded-[1.5rem] border border-white/15 p-6">
             <p className="text-lg font-semibold text-white">{person.name}</p>
-            <p className="mt-1 text-[10px] font-bold uppercase tracking-[.2em] text-coral-soft">{person.role}</p>
+            <p className="mt-1 text-[12px] font-bold uppercase tracking-[.2em] text-coral-soft">{person.role}</p>
             <a
               href={`mailto:${person.email}`}
               aria-label={`${copy.emailLabel} ${person.name}`}

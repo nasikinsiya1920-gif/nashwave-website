@@ -38,7 +38,7 @@ export default function Products() {
           {categories.length > 1 && (
             <Reveal delay={360} className="mt-12">
               <nav aria-label={copy.jumpLabel} className="flex flex-wrap items-center gap-3">
-                <span className="mr-2 text-[10px] font-bold uppercase tracking-[.2em] text-ink/45">
+                <span className="mr-2 text-[12px] font-bold uppercase tracking-[.2em] text-ink/45">
                   {copy.jumpLabel}
                 </span>
                 {categories.map((c) => (
@@ -64,14 +64,12 @@ function CategorySection({ category, number }: { category: ProductCategory; numb
   return (
     <section
       id={category.id}
-      className={`scroll-mt-20 border-t border-plum/15 px-5 py-20 md:px-10 lg:px-16 lg:py-28 ${
-        number % 2 === 0 ? "bg-sand-deep" : "bg-sand"
-      }`}
+      className={`scroll-mt-20 border-t border-plum/15 px-5 py-14 md:py-20 md:px-10 lg:px-16 lg:py-28 ${number % 2 === 0 ? "bg-sand-deep" : "bg-sand"}`}
     >
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
           <div>
-            <Reveal as="span" className="text-[11px] font-bold tracking-[.2em] text-coral">
+            <Reveal as="span" className="text-[12px] font-bold tracking-[.2em] text-coral">
               {String(number).padStart(2, "0")}
             </Reveal>
             <h2 className="product-category-title mt-3">
@@ -129,7 +127,7 @@ function Details({ item, external = true }: { item: ProductItem; external?: bool
         <a
           href={item.url}
           {...ext}
-          className="mt-3 inline-block text-sm font-semibold text-plum underline-offset-4 hover:underline"
+          className="tap-link mt-1 text-sm font-semibold text-plum underline-offset-4 hover:underline"
         >
           {item.urlLabel} <span aria-hidden="true">↗</span>
         </a>

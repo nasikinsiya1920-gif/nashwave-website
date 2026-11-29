@@ -10,9 +10,12 @@ import { taglineSection as copy } from "@/lib/content";
  *  2. Scrolling down slides the phrases out — left and right — and off the screen.
  *  3. Scrolling further brings the description and buttons up into the centre.
  * Scrolling back up plays it in reverse. JS only writes two CSS variables (--part, --reveal, 0→1);
- * all movement lives in globals.css. With reduced motion the section is static and fully visible.
+ * all movement lives in globals.css. With reduced motion, on phones and on short landscape screens
+ * the section is static and fully visible, so it never leaves tall empty areas.
  */
 const clamp01 = (x: number) => Math.min(Math.max(x, 0), 1);
+/** Static (unpinned) layout: reduced motion, phones and short landscape screens. Matches globals.css. */
+const STATIC_QUERY = "(prefers-reduced-motion: reduce), (max-width: 767px), (max-height: 500px)";
 const ease = (t: number) => t * t * (3 - 2 * t);
 
 export default function Tagline() {
@@ -24,11 +27,11 @@ export default function Tagline() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const staticLayout = window.matchMedia(STATIC_QUERY);
     let frame = 0;
 
     const update = () => {
-      if (reduceMotion.matches) {
+      if (staticLayout.matches) {
         section.style.setProperty("--part", "0");
         section.style.setProperty("--reveal", "1");
         setRevealed(true);
@@ -50,12 +53,12 @@ export default function Tagline() {
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    reduceMotion.addEventListener("change", schedule);
+    staticLayout.addEventListener("change", schedule);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      reduceMotion.removeEventListener("change", schedule);
+      staticLayout.removeEventListener("change", schedule);
     };
   }, []);
 

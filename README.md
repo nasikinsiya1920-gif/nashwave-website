@@ -25,7 +25,7 @@ npm run check:links    # crawl every page of the running site for broken links (
 | Home | `/` |
 | About (incl. approach) | `/about`, `/about#approach` |
 | Services overview | `/services` |
-| Service detail (×4) | `/services/logo-branding`, `/services/social-media`, `/services/websites`, `/services/digital-solutions` (the six older service addresses redirect to these) |
+| Service detail (×4) | `/services/logo-branding`, `/services/social-media`, `/services/websites`, `/services/custom-web-apps` (older service addresses, including `/services/digital-solutions`, redirect to these) |
 | Products | `/products` (the old `/work` address redirects here) |
 | Contact | `/contact` (add `?service=<slug>` to pre-select a service) |
 | Privacy / Terms | `/privacy`, `/terms` |

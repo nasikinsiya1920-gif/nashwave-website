@@ -113,9 +113,12 @@ export default function Approach({ ctaHref = routes.contact }: { ctaHref?: strin
   const year = new Date().getFullYear();
 
   return (
-    <section id="approach" className="process-section scroll-mt-20 bg-sand px-5 py-24 md:px-10 lg:px-16 lg:py-32">
+    <section
+      id="approach"
+      className="process-section scroll-mt-20 bg-sand px-5 py-16 md:py-20 md:px-10 lg:px-16 lg:py-32"
+    >
       <div className="mx-auto max-w-[1400px]">
-        <div aria-hidden="true" className="process-micro mb-14 flex justify-between">
+        <div aria-hidden="true" className="process-micro mb-14 hidden justify-between md:flex">
           <span>{copy.cornerTop}</span>
           <span suppressHydrationWarning>©{year}</span>
         </div>
@@ -136,9 +139,7 @@ export default function Approach({ ctaHref = routes.contact }: { ctaHref?: strin
 
         <div
           ref={boardRef}
-          className={`process-board ${visible ? "is-visible" : ""} ${entering ? "is-entering" : ""} ${
-            active !== null ? "has-active" : ""
-          }`}
+          className={`process-board ${visible ? "is-visible" : ""} ${entering ? "is-entering" : ""} ${active !== null ? "has-active" : ""}`}
         >
           <svg
             className="process-lines"
@@ -194,8 +195,8 @@ export default function Approach({ ctaHref = routes.contact }: { ctaHref?: strin
           </ol>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-6">
-          <span aria-hidden="true" className="process-micro">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-6 md:mt-16">
+          <span aria-hidden="true" className="process-micro hidden md:inline">
             {copy.cornerBottom}
           </span>
           <Link href={ctaHref} className="btn-attention">

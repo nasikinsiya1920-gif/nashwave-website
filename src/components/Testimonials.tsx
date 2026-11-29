@@ -12,7 +12,7 @@ import Reveal from "./Reveal";
 export default function Testimonials({
   startIndex = 0,
   single = false,
-  className = "py-24 lg:py-32",
+  className = "py-16 md:py-20 lg:py-32",
 }: {
   startIndex?: number;
   single?: boolean;

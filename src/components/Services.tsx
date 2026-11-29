@@ -30,7 +30,10 @@ export default function Services({
   className?: string;
 }) {
   return (
-    <section id={id} className={`px-5 py-24 md:px-10 lg:px-16 lg:py-36 ${asPage ? PAGE_TOP : ""} ${className}`}>
+    <section
+      id={id}
+      className={`scroll-mt-20 px-5 py-16 md:py-20 md:px-10 lg:px-16 lg:py-36 ${asPage ? PAGE_TOP : ""} ${className}`}
+    >
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
           <Label>{label}</Label>
@@ -55,7 +58,7 @@ export default function Services({
           {items.map(({ slug, number, title: serviceTitle, copy }, i) => (
             <Reveal key={slug} delay={(i % 4) * 90} className="flex">
               <article className="service-card group w-full">
-                <span className="text-[10px] font-bold tracking-[.2em] text-coral">{number}</span>
+                <span className="text-[12px] font-bold tracking-[.2em] text-coral">{number}</span>
                 <div>
                   <h3>{serviceTitle}</h3>
                   <p>{copy}</p>

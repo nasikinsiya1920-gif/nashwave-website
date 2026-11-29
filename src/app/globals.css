@@ -71,7 +71,7 @@
 }
 .nav-link {
   color: rgba(255, 255, 255, 0.65);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -83,11 +83,15 @@
 }
 .nav-link {
   position: relative;
+  /* 44px tap height without changing the look */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .nav-link.is-active::after {
   position: absolute;
   left: 50%;
-  bottom: -10px;
+  bottom: 3px;
   width: 5px;
   height: 5px;
   content: "";
@@ -102,7 +106,7 @@
   flex-wrap: wrap;
   gap: 10px;
   color: rgba(255, 255, 255, 0.45);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -147,7 +151,7 @@
   justify-content: center;
   border-radius: 999px;
   padding: 16px 24px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -190,7 +194,7 @@
   border-radius: 999px;
   padding: 16px 26px;
   color: white;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -251,8 +255,9 @@
 .arrow-link {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: 12px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -265,8 +270,7 @@
 }
 
 .digital-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+  background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 80px 80px;
   mask-image: linear-gradient(to bottom, transparent, black 35%, transparent);
@@ -327,6 +331,7 @@ html.menu-open body {
   --reveal: 0;
   /* 190vh: ~0.9 screen of scrolling drives the whole scene (parting, then the description). */
   height: 190vh;
+  height: 190svh;
 }
 .tagline-pin {
   position: sticky;
@@ -348,7 +353,7 @@ html.menu-open body {
   /* Sit in the upper part of the pinned screen (not dead centre) so there is no big empty gap
      between the hero and the headline when it scrolls into view. */
   align-self: start;
-  margin-top: 14vh;
+  margin-top: 14svh;
   font-size: clamp(1.75rem, min(10.4vw, 14vh), 5.5rem);
   font-weight: 600;
   line-height: 0.95;
@@ -392,7 +397,7 @@ html.menu-open body {
   display: inline-flex;
   gap: 12px;
   color: rgba(255, 255, 255, 0.45);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -414,22 +419,42 @@ html.menu-open body {
   opacity: 1;
   transform: none;
 }
-@media (prefers-reduced-motion: reduce) {
+/* Static layout (no pinning, no parting): reduced motion, phones and short landscape screens.
+   The headline, description and buttons simply flow with normal section spacing.
+   Keep this media query in sync with STATIC_QUERY in Tagline.tsx. */
+@media (prefers-reduced-motion: reduce), (max-width: 767px), (max-height: 500px) {
   .tagline-stage {
     height: auto;
   }
   .tagline-pin {
     position: relative;
     height: auto;
-    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 48px;
-    padding: 120px 20px 80px;
+    gap: 32px;
+    padding: 64px 20px;
+  }
+  .tagline-split {
+    margin-top: 0;
+  }
+  .tagline-half {
+    opacity: 1;
+    transform: none;
+  }
+  .tagline-reveal {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
   }
   .tagline-cue {
     display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 501px) {
+  .tagline-pin {
+    min-height: 100svh;
+    padding: 120px 20px 80px;
   }
 }
 
@@ -463,7 +488,7 @@ html.menu-open body {
 }
 .hero-cursor span {
   padding: 0 15px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -581,7 +606,9 @@ html.menu-open body {
     transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.reveal--up {
+/* Content is visible by default; it is only hidden for animating once JS is running
+   (html.reveal-ready, set by Reveal.tsx), so slow or failed JS never leaves text invisible. */
+html.reveal-ready .reveal--up:not(.is-in) {
   opacity: 0;
   transform: translateY(32px);
 }
@@ -594,23 +621,20 @@ html.menu-open body {
 }
 .reveal-line-inner {
   display: block;
-  transform: translateY(105%);
   transition: transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
-.reveal--pop {
+html.reveal-ready .reveal--line:not(.is-in) .reveal-line-inner {
+  transform: translateY(105%);
+}
+html.reveal-ready .reveal--pop:not(.is-in) {
   opacity: 0;
   transform: translateY(48px) scale(0.94);
+}
+.reveal--pop {
   transition:
     opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
     transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-.reveal.is-in .reveal-line-inner {
-  transform: none;
 }
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .reveal,
@@ -655,15 +679,17 @@ html.menu-open body {
 }
 .service-card p {
   color: rgba(21, 19, 26, 0.58);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 24px;
 }
 .service-card a {
-  display: inline-block;
-  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 20px;
   opacity: 0;
   transform: translateY(8px);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -710,7 +736,7 @@ html.menu-open body {
   border-radius: 999px;
   padding: 6px 12px;
   color: var(--color-plum);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   background: color-mix(in srgb, var(--color-plum) 8%, transparent);
 }
@@ -727,7 +753,7 @@ html.menu-open body {
   border-radius: 999px;
   padding: 16px 24px;
   color: var(--color-ink);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -772,7 +798,7 @@ html.menu-open body {
   margin-right: 33px;
   overflow: hidden;
   color: color-mix(in srgb, var(--color-ink) 50%, transparent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   text-align: center;
   text-overflow: ellipsis;
@@ -820,7 +846,7 @@ html.menu-open body {
   border-radius: 999px;
   color: var(--color-ink);
   background: var(--color-coral);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -846,7 +872,7 @@ html.menu-open body {
   border-radius: 999px;
   color: var(--color-ink);
   background: var(--color-coral);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -856,7 +882,7 @@ html.menu-open body {
     right: 10px;
     bottom: 10px;
     padding: 8px 12px;
-    font-size: 9px;
+    font-size: 13px;
   }
 }
 @media (hover: hover) and (pointer: fine) {
@@ -871,7 +897,7 @@ html.menu-open body {
 /* ---------- Who we work with (Audience.tsx) ---------- */
 .audience-card {
   display: flex;
-  min-height: 240px;
+  min-height: 0;
   flex-direction: column;
   gap: 14px;
   border: 1px solid color-mix(in srgb, var(--color-plum) 12%, transparent);
@@ -882,13 +908,18 @@ html.menu-open body {
     transform 0.3s,
     box-shadow 0.3s;
 }
+@media (min-width: 768px) {
+  .audience-card {
+    min-height: 240px;
+  }
+}
 .audience-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--color-plum) 35%, transparent);
 }
 .audience-card > span {
   color: var(--color-coral);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.2em;
 }
@@ -900,7 +931,7 @@ html.menu-open body {
 }
 .audience-card p {
   color: color-mix(in srgb, var(--color-ink) 62%, transparent);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
 }
 .audience-card.is-highlight {
@@ -913,6 +944,13 @@ html.menu-open body {
 }
 .audience-card.is-highlight p {
   color: rgba(255, 255, 255, 0.72);
+}
+/* Long button text wraps inside narrow (phone) cards instead of spilling out. */
+.audience-card .btn-attention {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.4;
+  text-align: center;
 }
 /* On the plum card the button sweeps coral → white so it still stands out. */
 .audience-card.is-highlight .btn-attention {
@@ -1036,14 +1074,19 @@ html.menu-open body {
    The scattered flow-chart layout is switched on below for wide screens with a mouse. */
 .process-micro {
   color: color-mix(in srgb, var(--color-ink) 70%, transparent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .process-board {
   position: relative;
-  margin-top: 64px;
+  margin-top: 36px;
+}
+@media (min-width: 768px) {
+  .process-board {
+    margin-top: 64px;
+  }
 }
 .process-lines {
   display: none;
@@ -1064,7 +1107,7 @@ html.menu-open body {
 .process-steps {
   position: relative;
   display: grid;
-  gap: 28px;
+  gap: 20px;
   padding-left: 44px;
   list-style: none;
 }
@@ -1109,7 +1152,7 @@ html.menu-open body {
   color: var(--color-plum);
   /* Opaque so the connector line passes behind it. */
   background: color-mix(in srgb, var(--color-plum) 15%, var(--color-sand));
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   transition:
     color 0.3s,
@@ -1118,7 +1161,7 @@ html.menu-open body {
 .process-eyebrow {
   display: block;
   color: color-mix(in srgb, var(--color-ink) 60%, transparent);
-  font-size: 11px;
+  font-size: 12px;
 }
 .process-step-title {
   margin-top: 10px;
@@ -1140,7 +1183,7 @@ html.menu-open body {
 .process-desc p {
   padding-top: 12px;
   color: color-mix(in srgb, var(--color-ink) 58%, transparent);
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.55;
 }
 .process-card.is-active,
@@ -1263,7 +1306,7 @@ html.menu-open body {
 }
 .field span {
   color: rgba(255, 255, 255, 0.45);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1278,7 +1321,7 @@ html.menu-open body {
   color: white;
   background: transparent;
   padding: 10px 0 14px;
-  font-size: 14px;
+  font-size: 16px;
 }
 .field select option {
   color: var(--color-ink);
@@ -1333,16 +1376,19 @@ html.menu-open body {
   display: block;
   margin-bottom: 18px;
   color: var(--color-plum);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 .footer-col a {
-  display: block;
+  display: flex;
+  align-items: center;
   width: fit-content;
-  margin-top: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  margin-top: 0;
   color: rgba(21, 19, 26, 0.55);
-  font-size: 12px;
+  font-size: 15px;
 }
 .footer-col a:hover {
   color: var(--color-plum);
@@ -1445,4 +1491,224 @@ html.footer-in .footer-reveal {
   .parallax-layer {
     inset: 0;
   }
+}
+
+/* ---------- Tap targets (min 44×44px) ---------- */
+/* Small links grow their tap area with padding/min-height, not bigger text. */
+.tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.breadcrumbs a,
+.product-chip,
+.feature-video-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* 48px so it stays above 44px even while the video's pop-up animation scales it to 94%. */
+.feature-video-btn {
+  min-height: 48px;
+}
+/* (no display here: the static tagline layout hides the cue) */
+.tagline-cue {
+  align-items: center;
+  min-height: 44px;
+}
+/* Touch screens have no hover: show the service cards' "See what's included" link. */
+@media (hover: none) {
+  .service-card a {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Header: hamburger ↔ close (×) and the mobile menu ---------- */
+/* display lives in a layer so Tailwind's lg:hidden on the button still wins. */
+@layer components {
+  .menu-toggle {
+    display: flex;
+  }
+}
+.menu-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+.menu-toggle span {
+  position: absolute;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: white;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.menu-toggle span:first-child {
+  transform: translateY(-3.5px);
+}
+.menu-toggle span:last-child {
+  transform: translateY(3.5px);
+}
+.menu-toggle.is-open span:first-child {
+  transform: rotate(45deg);
+}
+.menu-toggle.is-open span:last-child {
+  transform: rotate(-45deg);
+}
+.mobile-menu li {
+  animation: menu-item-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span {
+    transition: none;
+  }
+  .mobile-menu li {
+    animation: none;
+  }
+}
+
+/* ---------- Homepage "Who we work with": horizontal scroll (AudienceHorizontal.tsx) ---------- */
+/* data-mode: "stack" (reduced motion / before JS) · "pin" (GSAP pins it, cards slide sideways)
+   · "swipe" (short screens such as phone landscape: native swipe row with snap). */
+.audience-h-track {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .audience-h-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .audience-h-track {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.audience-h[data-mode="pin"],
+.audience-h[data-mode="swipe"] {
+  overflow: hidden;
+}
+.audience-h[data-mode="pin"] {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+.audience-h[data-mode="pin"] .audience-h-inner {
+  display: flex;
+  height: calc(100svh - 76px - 64px);
+  flex-direction: column;
+}
+.audience-h[data-mode="pin"] .audience-h-viewport {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  align-items: center;
+}
+.audience-h[data-mode="pin"] .audience-h-track,
+.audience-h[data-mode="swipe"] .audience-h-track {
+  display: flex;
+  margin-top: 24px;
+  will-change: transform;
+}
+.audience-h[data-mode="pin"] .audience-h-item,
+.audience-h[data-mode="swipe"] .audience-h-item {
+  flex: 0 0 auto;
+  /* Phones: ~85% of the screen, so the next card peeks in. */
+  width: 85vw;
+}
+@media (min-width: 768px) {
+  .audience-h[data-mode="pin"] .audience-h-item,
+  .audience-h[data-mode="swipe"] .audience-h-item {
+    width: 44vw;
+  }
+}
+@media (min-width: 1024px) {
+  .audience-h[data-mode="pin"] .audience-h-item,
+  .audience-h[data-mode="swipe"] .audience-h-item {
+    width: min(30vw, 420px);
+  }
+}
+/* Short phones: keep the pinned layout within the screen. */
+@media (max-height: 760px) {
+  .audience-h[data-mode="pin"] .audience-h-intro {
+    display: none;
+  }
+}
+.audience-h[data-mode="swipe"] .audience-h-viewport {
+  margin: 0 -20px;
+  padding: 0 20px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+}
+.audience-h[data-mode="swipe"] .audience-h-item {
+  scroll-snap-align: start;
+}
+.audience-h-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+.audience-h-bar {
+  position: relative;
+  height: 3px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--color-plum) 15%, transparent);
+}
+.audience-h-bar > span {
+  position: absolute;
+  inset: 0;
+  background: var(--color-coral);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.audience-h-count {
+  color: var(--color-plum);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Scroll-linked text bands (TextBands.tsx, moved by ScrollMotion) ---------- */
+.text-bands {
+  overflow: hidden;
+  padding: 24px 0;
+  background: var(--color-sand);
+}
+.text-band {
+  width: max-content;
+  color: transparent;
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-plum) 55%, transparent);
+  will-change: transform;
+}
+.text-band--accent {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--color-coral) 75%, transparent);
+}
+/* Process cards drift in at different speeds (ScrollMotion sets --drift); separate from their tilt. */
+.process-card {
+  translate: 0 var(--drift, 0px);
 }
