@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Fades/slides its content into place the first time it scrolls into view.
  * `delay` (ms) staggers neighbours. Styling lives in globals.css (.reveal); with reduced motion,
- * or without JavaScript, the content is simply shown.
+ * or before/without JavaScript, the content is simply shown.
  */
 export default function Reveal({
   as: Tag = "div",
@@ -27,13 +27,20 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Already on screen when JS starts: show it straight away (no hide-then-reveal flicker).
+    if (el.getBoundingClientRect().top < window.innerHeight) {
+      el.classList.add("is-in");
+      setInView(true);
+    }
+    // From now on, off-screen content may start hidden (see html.reveal-ready in globals.css).
+    document.documentElement.classList.add("reveal-ready");
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         setInView(true);
         io.disconnect();
       },
-      { rootMargin: "0px 0px -12% 0px" },
+      { rootMargin: "0px 0px -5% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

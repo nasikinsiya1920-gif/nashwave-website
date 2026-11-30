@@ -41,7 +41,7 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
   return (
     <section
       id="contact"
-      className={`scroll-mt-20 bg-ink px-5 py-24 text-white md:px-10 lg:px-16 lg:py-36 ${asPage ? PAGE_TOP : ""}`}
+      className={`scroll-mt-20 bg-ink px-5 py-16 md:py-20 text-white md:px-10 lg:px-16 lg:py-36 ${asPage ? PAGE_TOP : ""}`}
     >
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
@@ -62,7 +62,7 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
             </Reveal>
             {status === "sent" ? (
               <div role="status" className="mt-14 border border-coral/40 bg-coral/10 p-8">
-                <span className="text-[10px] font-bold uppercase tracking-[.2em] text-coral-soft">{copy.sentTag}</span>
+                <span className="text-[12px] font-bold uppercase tracking-[.2em] text-coral-soft">{copy.sentTag}</span>
                 <p className="mt-4 text-2xl font-semibold">{copy.sentTitle}</p>
                 <p className="mt-2 text-sm text-white/55">{copy.sentCopy}</p>
               </div>
@@ -148,12 +148,12 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
           </div>
           <Reveal delay={200}>
             <aside className="h-full border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-12">
-              <span className="text-[10px] font-bold uppercase tracking-[.2em] text-white/40">{copy.asideTitle}</span>
-              <a href={`mailto:${site.email}`} className="mt-9 block text-2xl font-semibold text-coral-soft">
+              <span className="text-[12px] font-bold uppercase tracking-[.2em] text-white/40">{copy.asideTitle}</span>
+              <a href={`mailto:${site.email}`} className="tap-link mt-9 text-2xl font-semibold text-coral-soft">
                 {site.email}
               </a>
               <DirectContacts />
-              <SocialLinks className="mt-12 flex gap-6 text-[10px] font-bold uppercase tracking-[.17em] text-white/60" />
+              <SocialLinks className="mt-12 flex gap-6 text-[12px] font-bold uppercase tracking-[.17em] text-white/60" />
               <div className="mt-20 rounded-[2rem] bg-plum p-8">
                 <Image
                   src="/assets/nashwave-wave-white.svg"

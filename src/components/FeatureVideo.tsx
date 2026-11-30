@@ -53,7 +53,7 @@ export default function FeatureVideo() {
   };
 
   return (
-    <section aria-label={copy.label} className="bg-deep px-5 pb-20 pt-4 md:px-10 lg:px-16 lg:pb-28">
+    <section aria-label={copy.label} className="bg-deep px-5 pb-14 md:pb-20 pt-4 md:px-10 lg:px-16 lg:pb-28">
       <Reveal variant="pop" className="mx-auto max-w-[1400px]">
         <div
           className={`feature-video ${hover ? "is-hovering" : ""}`}

@@ -29,14 +29,12 @@ export default function Showreel({ asPage = false }: { asPage?: boolean }) {
     <>
       <section
         id="work"
-        className={`relative overflow-visible bg-ink pb-24 pt-16 text-white lg:pb-32 lg:pt-20 ${asPage ? PAGE_TOP : ""}`}
+        className={`relative overflow-visible bg-ink pb-16 md:pb-20 pt-16 text-white lg:pb-32 lg:pt-20 ${asPage ? PAGE_TOP : ""}`}
       >
         <div className="relative z-10 mx-auto mb-12 max-w-[1400px] px-5 md:px-10 lg:px-16">
           <Label light>{copy.label}</Label>
           <Title asPage={asPage}>{copy.title}</Title>
-          <p className="mt-8 max-w-xl border-t border-white/20 pt-5 text-sm leading-6 text-white/55">
-            {copy.intro}
-          </p>
+          <p className="mt-8 max-w-xl border-t border-white/20 pt-5 text-sm leading-6 text-white/55">{copy.intro}</p>
         </div>
         <button
           type="button"
@@ -53,7 +51,7 @@ export default function Showreel({ asPage = false }: { asPage?: boolean }) {
             className="object-cover grayscale transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-tr from-plum/90 via-ink/35 to-teal/45" />
-          <span className="absolute left-1/2 top-1/2 flex size-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/10 text-[10px] font-bold uppercase tracking-[.16em] backdrop-blur md:size-32">
+          <span className="absolute left-1/2 top-1/2 flex size-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-white/10 text-[12px] font-bold uppercase tracking-[.16em] backdrop-blur md:size-32">
             {copy.playButton}
           </span>
           <div
@@ -70,7 +68,7 @@ export default function Showreel({ asPage = false }: { asPage?: boolean }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="text-[10px] font-bold uppercase tracking-[.18em] text-coral-soft"
+            className="text-[12px] font-bold uppercase tracking-[.18em] text-coral-soft"
           >
             {copy.watchFull}
           </button>

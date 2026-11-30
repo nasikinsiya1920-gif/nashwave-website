@@ -3,6 +3,7 @@ import { DM_Sans, Sora } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollFx from "@/components/ScrollFx";
+import ScrollMotion from "@/components/ScrollMotion";
 import { site } from "@/lib/content";
 import "./globals.css";
 
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${dmSans.variable} ${sora.variable}`}>
       <body>
         <ScrollFx />
+        <ScrollMotion />
         <Header />
         {children}
         <Footer />

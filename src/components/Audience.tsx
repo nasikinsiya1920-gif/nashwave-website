@@ -10,7 +10,7 @@ import { Label } from "./ui";
 export default function Audience({ ctaHref = routes.contact }: { ctaHref?: string }) {
   const last = copy.items.length - 1;
   return (
-    <section id="who-we-work-with" className="scroll-mt-20 bg-sand-deep px-5 py-24 md:px-10 lg:px-16 lg:py-32">
+    <section id="who-we-work-with" className="scroll-mt-20 bg-sand-deep px-5 py-16 md:py-20 md:px-10 lg:px-16 lg:py-32">
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
           <Label>{copy.label}</Label>

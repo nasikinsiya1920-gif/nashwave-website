@@ -13,7 +13,7 @@ export default function WhyUs({
   showExtension?: boolean;
 }) {
   return (
-    <section className="bg-plum px-5 py-24 text-white md:px-10 lg:px-16 lg:py-36">
+    <section className="bg-plum px-5 py-16 md:py-20 text-white md:px-10 lg:px-16 lg:py-36">
       <div className="mx-auto max-w-[1400px]">
         <Reveal>
           <Label light>{copy.label}</Label>
@@ -33,10 +33,10 @@ export default function WhyUs({
         <div className="mt-20 grid gap-px bg-white/15 md:grid-cols-2 lg:grid-cols-3">
           {reasons.slice(0, count).map(({ title, copy: text }, index) => (
             <Reveal key={title} delay={(index % 3) * 110} className="flex bg-plum">
-              <article className="usp-card min-h-72 w-full bg-plum p-8">
+              <article className="usp-card w-full md:min-h-72 bg-plum p-8">
                 <KineticIcon type={index} />
                 <h3 className="mb-3 text-xl font-semibold">{title}</h3>
-                <p className="text-sm leading-6 text-white/60">{text}</p>
+                <p className="text-base leading-7 text-white/65 md:text-sm md:leading-6">{text}</p>
               </article>
             </Reveal>
           ))}

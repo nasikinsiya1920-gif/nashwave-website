@@ -11,7 +11,9 @@ const nextConfig: NextConfig = {
       "media-content-production": "social-media",
       "social-community": "social-media",
       "websites-digital-products": "websites",
-      "web-apps-data-automation": "digital-solutions",
+      "web-apps-data-automation": "custom-web-apps",
+      // Renamed "Digital Solutions" → "Custom Web Apps & More".
+      "digital-solutions": "custom-web-apps",
     };
     return [
       { source: "/work", destination: "/products", permanent: true },
