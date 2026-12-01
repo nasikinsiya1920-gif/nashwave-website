@@ -240,7 +240,8 @@
   }
   70%,
   100% {
-    box-shadow: 0 0 0 16px color-mix(in srgb, var(--color-coral) 0%, transparent);
+    box-shadow: 0 0 0 16px
+      color-mix(in srgb, var(--color-coral) 0%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -270,7 +271,8 @@
 }
 
 .digital-grid {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 80px 80px;
   mask-image: linear-gradient(to bottom, transparent, black 35%, transparent);
@@ -294,6 +296,10 @@
   pointer-events: none;
   mix-blend-mode: screen;
   will-change: top, left, width;
+}
+/* Transparent WebM (non-Safari): show it as-is, so the coral keeps its true colour. */
+.morph-logo.is-alpha {
+  mix-blend-mode: normal;
 }
 .morph-logo.is-docked {
   z-index: 60;
@@ -422,7 +428,9 @@ html.menu-open body {
 /* Static layout (no pinning, no parting): reduced motion, phones and short landscape screens.
    The headline, description and buttons simply flow with normal section spacing.
    Keep this media query in sync with STATIC_QUERY in Tagline.tsx. */
-@media (prefers-reduced-motion: reduce), (max-width: 767px), (max-height: 500px) {
+@media (prefers-reduced-motion: reduce),
+  (max-width: 767px),
+  (max-height: 500px) {
   .tagline-stage {
     height: auto;
   }
@@ -776,7 +784,8 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
   border-radius: 14px;
   background: white;
-  box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--color-deep) 45%, transparent);
+  box-shadow: 0 30px 70px -30px
+    color-mix(in srgb, var(--color-deep) 45%, transparent);
 }
 .browser-bar {
   display: flex;
@@ -813,7 +822,8 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   border: 6px solid var(--color-ink);
   border-radius: 26px;
   background: var(--color-ink);
-  box-shadow: 0 30px 60px -24px color-mix(in srgb, var(--color-deep) 55%, transparent);
+  box-shadow: 0 30px 60px -24px
+    color-mix(in srgb, var(--color-deep) 55%, transparent);
 }
 .phone-frame--static {
   position: relative;
@@ -834,6 +844,20 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   display: block;
   width: 100%;
   height: auto;
+}
+/* Phones: a squarer 14:9 frame, cropped equally from both sides (the film is 16:9). */
+@media (max-width: 767px) {
+  .feature-video video {
+    aspect-ratio: 14 / 9;
+    height: auto;
+    object-fit: cover;
+  }
+}
+/* Desktop/tablet: edge to edge (the scroll zoom ends with square corners). */
+@media (min-width: 768px) {
+  .feature-video {
+    border-radius: 0;
+  }
 }
 /* Mouse: the cursor becomes a "Play sound" / "Sound off" pill that follows the pointer. */
 .feature-video.is-hovering {
@@ -915,7 +939,8 @@ html.reveal-ready .reveal--pop:not(.is-in) {
 }
 .audience-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--color-plum) 35%, transparent);
+  box-shadow: 0 24px 50px -24px
+    color-mix(in srgb, var(--color-plum) 35%, transparent);
 }
 .audience-card > span {
   color: var(--color-coral);
@@ -1298,6 +1323,151 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   background: var(--color-plum);
 }
 
+.round-control:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.round-control:disabled:hover {
+  color: inherit;
+  background: transparent;
+}
+
+/* ---------- Our work carousel (homepage) ---------- */
+.work-count {
+  min-width: 3.5rem;
+  color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+.work-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 88%;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.work-track::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 768px) {
+  .work-track {
+    grid-auto-columns: 76%;
+    gap: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .work-track {
+    grid-auto-columns: 70%;
+    gap: 36px;
+  }
+}
+.work-slide {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.work-visual {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(111, 0, 114, 0.12);
+  border-radius: 1.5rem;
+  background: var(--color-sand-deep);
+}
+.work-visual img {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.work-slide:hover .work-visual img {
+  transform: scale(1.03);
+}
+.work-tile {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: clamp(24px, 5vw, 56px);
+  color: white;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      color-mix(in srgb, var(--color-coral) 70%, transparent),
+      transparent 55%
+    ),
+    linear-gradient(135deg, var(--color-plum), var(--color-deep));
+}
+.work-tile-handle {
+  font-family: var(--font-sora), sans-serif;
+  font-size: clamp(1.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.work-tile-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.work-tile-platforms span {
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.work-caption {
+  display: grid;
+  gap: 6px;
+  max-width: 36rem;
+  padding-top: 20px;
+}
+.work-category {
+  color: var(--color-coral);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.work-caption h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.work-caption p {
+  color: color-mix(in srgb, var(--color-ink) 62%, transparent);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.work-link {
+  justify-self: start;
+  color: var(--color-plum);
+  font-size: 15px;
+  font-weight: 600;
+}
+.work-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-visual img {
+    transition: none;
+  }
+  .work-slide:hover .work-visual img {
+    transform: none;
+  }
+}
+
 /* ---------- Contact form ---------- */
 .field {
   display: flex;
@@ -1451,7 +1621,11 @@ html.footer-curtain .site-footer {
   width: 100%;
   height: 3px;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--color-coral), var(--color-coral-soft));
+  background: linear-gradient(
+    90deg,
+    var(--color-coral),
+    var(--color-coral-soft)
+  );
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -1508,9 +1682,15 @@ html.footer-in .footer-reveal {
   align-items: center;
   min-height: 44px;
 }
-/* 48px so it stays above 44px even while the video's pop-up animation scales it to 94%. */
+/* Sized so it stays above 44px even while the scroll zoom scales the frame
+   (phones start at 92%, wider screens at 86%). */
 .feature-video-btn {
   min-height: 48px;
+}
+@media (min-width: 768px) {
+  .feature-video-btn {
+    min-height: 52px;
+  }
 }
 /* (no display here: the static tagline layout hides the cue) */
 .tagline-cue {
@@ -1702,11 +1882,16 @@ html.footer-in .footer-reveal {
   line-height: 1.05;
   letter-spacing: -0.04em;
   white-space: nowrap;
-  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--color-plum) 55%, transparent);
+  -webkit-text-stroke: 1.5px
+    color-mix(in srgb, var(--color-plum) 55%, transparent);
   will-change: transform;
 }
 .text-band--accent {
-  -webkit-text-stroke-color: color-mix(in srgb, var(--color-coral) 75%, transparent);
+  -webkit-text-stroke-color: color-mix(
+    in srgb,
+    var(--color-coral) 75%,
+    transparent
+  );
 }
 /* Process cards drift in at different speeds (ScrollMotion sets --drift); separate from their tilt. */
 .process-card {
