@@ -2,10 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { featureVideo as copy } from "@/lib/content";
-import Reveal from "./Reveal";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Homepage video right after "Turn the Tide": loops silently, pops up subtly as it scrolls in.
+ * Homepage video right after "Turn the Tide": loops silently. Desktop/tablet: full width, edge to
+ * edge, zooming into place as it scrolls in. Phones: 14:9 (cropped from the sides), gentler zoom.
  * With a mouse, the cursor over the video becomes a pill reading "Play sound" / "Sound off";
  * clicking toggles the sound. Touch and keyboard users get the same control as a corner button.
  * It only plays while on screen. With reduced motion it doesn't autoplay ("Play video" starts it).
@@ -14,6 +18,7 @@ import Reveal from "./Reveal";
 export default function FeatureVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const cursorRef = useRef<HTMLSpanElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [hover, setHover] = useState(false);
@@ -26,17 +31,56 @@ export default function FeatureVideo() {
       ([entry]) => {
         // In view: play (with reduced motion, only once the visitor has started it). Out of view: pause.
         if (!entry.isIntersecting) video.pause();
-        else if (!reduceMotion.matches || video.dataset.started) video.play().catch(() => {});
+        else if (!reduceMotion.matches || video.dataset.started)
+          video.play().catch(() => {});
       },
       { threshold: 0.25 },
     );
     io.observe(video);
-    return () => io.disconnect();
+
+    // Scroll zoom: the frame grows into place as it scrolls in (desktop: up to edge-to-edge
+    // with square corners; phones: a gentler zoom). Nothing with reduced motion.
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        wide: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+        narrow:
+          "(max-width: 767px) and (prefers-reduced-motion: no-preference)",
+      },
+      (context) => {
+        const frame = frameRef.current;
+        if (!frame) return;
+        const { wide } = context.conditions as Record<string, boolean>;
+        gsap.fromTo(
+          frame,
+          { scale: wide ? 0.86 : 0.92, borderRadius: wide ? 40 : 28 },
+          {
+            scale: 1,
+            borderRadius: wide ? 0 : 20,
+            ease: "none",
+            scrollTrigger: {
+              trigger: frame,
+              start: "top bottom",
+              end: wide ? "top 12%" : "top 30%",
+              scrub: 0.6,
+            },
+          },
+        );
+      },
+    );
+    return () => {
+      io.disconnect();
+      mm.revert();
+    };
   }, []);
 
   if (!copy.webm && !copy.mp4) return null;
 
-  const label = !playing ? copy.playVideo : muted ? copy.playSound : copy.soundOff;
+  const label = !playing
+    ? copy.playVideo
+    : muted
+      ? copy.playSound
+      : copy.soundOff;
 
   const toggle = () => {
     const video = videoRef.current;
@@ -53,9 +97,13 @@ export default function FeatureVideo() {
   };
 
   return (
-    <section aria-label={copy.label} className="bg-deep px-5 pb-14 md:pb-20 pt-4 md:px-10 lg:px-16 lg:pb-28">
-      <Reveal variant="pop" className="mx-auto max-w-[1400px]">
+    <section
+      aria-label={copy.label}
+      className="overflow-hidden bg-deep px-5 pb-14 pt-4 md:px-0 md:pb-20 lg:pb-28"
+    >
+      <div>
         <div
+          ref={frameRef}
           className={`feature-video ${hover ? "is-hovering" : ""}`}
           onClick={toggle}
           onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
@@ -82,7 +130,11 @@ export default function FeatureVideo() {
             {copy.webm && <source src={copy.webm} type="video/webm" />}
             {copy.mp4 && <source src={copy.mp4} type="video/mp4" />}
           </video>
-          <span ref={cursorRef} className="feature-video-cursor" aria-hidden="true">
+          <span
+            ref={cursorRef}
+            className="feature-video-cursor"
+            aria-hidden="true"
+          >
             {label}
           </span>
           <button
@@ -97,7 +149,7 @@ export default function FeatureVideo() {
             {label}
           </button>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

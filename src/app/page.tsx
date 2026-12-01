@@ -10,6 +10,7 @@ import Services from "@/components/Services";
 import Tagline from "@/components/Tagline";
 import TextBands from "@/components/TextBands";
 import WhyUs from "@/components/WhyUs";
+import WorkCarousel from "@/components/WorkCarousel";
 
 // Homepage. CTAs here scroll to the on-page #contact section; other pages link to /contact.
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
       <Services showAllLink />
       <TextBands />
       <AudienceHorizontal ctaHref="#contact" />
+      <WorkCarousel />
       <WhyUs count={3} />
       <Approach ctaHref="#contact" />
       {/* "Brands that chose to move with us" (ClientLogos + Testimonials) is hidden on the homepage

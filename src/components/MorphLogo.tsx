@@ -8,9 +8,10 @@ import { ui } from "@/lib/content";
 /**
  * The big "nashwave" wordmark in the hero that shrinks and docks into the header on scroll.
  *
- * - While large it plays the looping logo animation (public/assets/video/nashwave-logo-dark.mp4:
- *   white letters + coral wave on pure black). The whole logo uses mix-blend-mode: screen, so the
- *   black disappears on every browser, including Safari, which can't show transparent WebM video.
+ * - While large it plays the looping logo animation. Most browsers get the transparent WebM
+ *   (public/assets/video/nashwave-logo-alpha.webm, class "is-alpha", no blending, true coral).
+ *   Safari can't show transparent WebM, so it keeps nashwave-logo-dark.mp4 (white + coral on pure
+ *   black) with mix-blend-mode: screen, which makes the black disappear (coral slightly lighter).
  * - As it docks it cross-fades to the static SVG wordmark, which stays crisp at header size.
  * - While the mobile menu is open the logo snaps to its docked spot in the header bar (and the page
  *   can't scroll), so it never travels across the open menu.
@@ -62,7 +63,10 @@ export default function MorphLogo() {
       const smallWidth = isMobile ? 112 : 136;
       const pageMargin = isMobile ? 20 : Math.max(20, (w - 1500) / 2 + 40);
       const centerX = w / 2;
-      const centerY = Math.max(h * (isMobile ? 0.42 : 0.45), headerH + 24 + (largeWidth * ASPECT) / 2);
+      const centerY = Math.max(
+        h * (isMobile ? 0.42 : 0.45),
+        headerH + 24 + (largeWidth * ASPECT) / 2,
+      );
       const dockX = pageMargin + smallWidth / 2;
       const dockY = headerH / 2;
 
@@ -70,7 +74,10 @@ export default function MorphLogo() {
       logo.style.top = `${centerY + (dockY - centerY) * progress}px`;
       logo.style.width = `${largeWidth + (smallWidth - largeWidth) * progress}px`;
       // 0 → video only, 1 → static wordmark only.
-      logo.style.setProperty("--swap", String(smoothstep(0.45, 0.85, progress)));
+      logo.style.setProperty(
+        "--swap",
+        String(smoothstep(0.45, 0.85, progress)),
+      );
       setDocked(progress > 0.015);
 
       // Only spend CPU on the video while it can be seen.
@@ -88,6 +95,18 @@ export default function MorphLogo() {
       schedule();
     };
 
+    // Browsers that can show transparent WebM (everything except Safari) get the true-colour
+    // transparent video with no blending; Safari keeps the screen-blended MP4 on black.
+    const isSafari =
+      /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(
+        navigator.userAgent,
+      );
+    if (video && !isSafari && video.canPlayType('video/webm; codecs="vp9"')) {
+      ref.current?.classList.add("is-alpha");
+      video.poster = "/assets/video/nashwave-logo-alpha-poster.webp";
+      video.src = "/video/nashwave-logo-alpha.webm";
+      video.load();
+    }
     if (video) {
       if (reduceMotion.matches) video.pause();
       else video.play().catch(() => {});
@@ -105,7 +124,12 @@ export default function MorphLogo() {
   }, []);
 
   return (
-    <a ref={ref} href="#top" aria-label={ui.homeLogoLabel} className={`morph-logo ${docked ? "is-docked" : ""}`}>
+    <a
+      ref={ref}
+      href="#top"
+      aria-label={ui.homeLogoLabel}
+      className={`morph-logo ${docked ? "is-docked" : ""}`}
+    >
       <span className="morph-logo-video" style={VIDEO_BOX} aria-hidden="true">
         <video
           ref={videoRef}
@@ -117,7 +141,6 @@ export default function MorphLogo() {
           disablePictureInPicture
           tabIndex={-1}
         >
-          <source src="/video/nashwave-logo-dark.webm" type="video/webm" />
           <source src="/video/nashwave-logo-dark.mp4" type="video/mp4" />
         </video>
       </span>

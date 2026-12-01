@@ -8,7 +8,8 @@
 export const site = {
   name: "Nashwave",
   url: "https://nashwavetech.com",
-  title: "Nashwave | Your Digital Growth Partner: Branding, Social Media, Websites & Custom Web Apps",
+  title:
+    "Nashwave | Your Digital Growth Partner: Branding, Social Media, Websites & Custom Web Apps",
   description:
     "Nashwave is a digital growth partner for founders and business owners. We turn your business into a recognisable brand, run your social media, build your website and set up the digital tools that keep it running smoothly.",
   tagline: "Turn the Tide. Move the Business.",
@@ -16,7 +17,7 @@ export const site = {
   /** TODO: full profile URLs. Any link left empty is hidden everywhere on the site. */
   social: {
     linkedin: "",
-    instagram: "",
+    instagram: "https://www.instagram.com/nashwave.tech/",
     youtube: "",
   },
   /**
@@ -36,7 +37,7 @@ export const site = {
 export const contacts = [
   {
     name: "Zainab",
-    role: "Director – Social Media",
+    role: "Director – Social Media Strategist",
     email: "social@nashwavetech.com",
     phone: "+91 90290 43014",
     tel: "+919029043014",
@@ -44,7 +45,7 @@ export const contacts = [
   },
   {
     name: "Insiya",
-    role: "Director – Design",
+    role: "Director – Lead Designer",
     email: "design@nashwavetech.com",
     phone: "+91 90042 16877",
     tel: "+919004216877",
@@ -113,7 +114,8 @@ export const footerNav = {
     { name: "Products", href: routes.products },
     { name: "Contact", href: routes.contact },
   ],
-  blurb: "Your digital growth partner: logo and branding, social media, websites and custom web apps, from one team.",
+  blurb:
+    "Your digital growth partner: logo and branding, social media, websites and custom web apps, from one team.",
   rights: "Nashwave. All rights reserved.",
   privacy: "Privacy",
   terms: "Terms",
@@ -203,7 +205,8 @@ export const services = [
 
 export type Service = (typeof services)[number];
 
-export const getService = (slug: string) => services.find((s) => s.slug === slug);
+export const getService = (slug: string) =>
+  services.find((s) => s.slug === slug);
 
 /* ------------------------------------------------------------------ */
 /* Why us, approach, clients, testimonials, case studies               */
@@ -269,7 +272,16 @@ export const steps = [
  * TODO: real client names (or swap for logo images later).
  * While `clientsArePlaceholder` is true, the logo strip is labelled as sample content.
  */
-export const clients = ["NORTH/CO", "KINETIC", "ALTURA", "MORROW", "FOLD", "VERA", "METRIC", "AFTER"];
+export const clients = [
+  "NORTH/CO",
+  "KINETIC",
+  "ALTURA",
+  "MORROW",
+  "FOLD",
+  "VERA",
+  "METRIC",
+  "AFTER",
+];
 export const clientsArePlaceholder = true;
 
 /**
@@ -334,7 +346,8 @@ export const productCategories: ProductCategory[] = [
   {
     id: "website-design",
     title: "Website design",
-    intro: "Websites that explain what a business does in seconds and turn visitors into enquiries.",
+    intro:
+      "Websites that explain what a business does in seconds and turn visitors into enquiries.",
     service: "websites",
     layout: "showcase",
     items: [
@@ -387,7 +400,8 @@ export const productCategories: ProductCategory[] = [
   {
     id: "branding",
     title: "Branding",
-    intro: "Logos and brand identities, with the colours, fonts and rules that keep them consistent everywhere.",
+    intro:
+      "Logos and brand identities, with the colours, fonts and rules that keep them consistent everywhere.",
     service: "logo-branding",
     layout: "gallery",
     // TODO: add the SR branding project (images from the brand guideline under /public/assets/products/).
@@ -396,7 +410,9 @@ export const productCategories: ProductCategory[] = [
 ];
 
 /** Categories that have something to show (empty ones are hidden). */
-export const liveProductCategories = productCategories.filter((c) => c.items.length > 0);
+export const liveProductCategories = productCategories.filter(
+  (c) => c.items.length > 0,
+);
 
 /* ------------------------------------------------------------------ */
 /* Section copy                                                        */
@@ -429,7 +445,8 @@ export const taglineSection = {
 export const showreelSection = {
   label: "In Motion",
   title: "See the work move.",
-  intro: "Strategy, content, campaigns and digital products, all in one flow. Here is Nashwave in sixty seconds.",
+  intro:
+    "Strategy, content, campaigns and digital products, all in one flow. Here is Nashwave in sixty seconds.",
   playLabel: "Play Nashwave showreel",
   playButton: "Play reel",
   previewAlt: "Nashwave showreel preview",
@@ -439,11 +456,12 @@ export const showreelSection = {
   dialogLabel: "Nashwave showreel",
   close: "Close showreel",
   comingSoonTitle: "Showreel footage coming soon.",
-  comingSoonNote: "Replace this placeholder with the final 45–60 second production reel.",
+  comingSoonNote:
+    "Replace this placeholder with the final 45–60 second production reel.",
 };
 
 /**
- * The looping video shown right after "Turn the Tide" on the homepage (60 s brand film with sound).
+ * The looping video shown right after "Turn the Tide" on the homepage (60 s brand film with sound, 10.7 MB).
  * Files live in public/assets/video/. While both sources are empty the section is hidden.
  * Keep each file under 25 MB (Cloudflare's per-file limit); ~10 MB loads well on phones.
  * The MP4 (H.264 + AAC) plays in every current browser, so no WebM is needed for this one.
@@ -451,8 +469,8 @@ export const showreelSection = {
 export const featureVideo = {
   webm: "",
   // Videos are linked via /video/<file> (byte-range route for Safari), files live in public/assets/video/.
-  mp4: "/video/nashwave-intro.mp4",
-  poster: "/assets/video/nashwave-intro-poster.webp",
+  mp4: "/video/nashwave-film.mp4",
+  poster: "/assets/video/nashwave-film-poster.webp",
   label: "Nashwave video",
   playSound: "Play sound",
   soundOff: "Sound off",
@@ -477,7 +495,8 @@ export const servicesSection = {
   label: "What we do",
   // Shown as two lines.
   title: ["Four services.", "One growth partner."],
-  intro: "Everything your business needs to look professional, get noticed online and run smoothly, from one team.",
+  intro:
+    "Everything your business needs to look professional, get noticed online and run smoothly, from one team.",
   allLink: "See all services",
 };
 
@@ -524,7 +543,8 @@ export const whyUsSection = {
   titleAccent: "your socials, your website and your web apps.",
   intro:
     "Most businesses juggle a designer, a social media freelancer, a web developer and an IT person. With us it is one team, one plan and one point of contact.",
-  extension: "You focus on running the business. We make sure it is seen, remembered and running smoothly online.",
+  extension:
+    "You focus on running the business. We make sure it is seen, remembered and running smoothly online.",
 };
 
 export const approachSection = {
@@ -532,7 +552,8 @@ export const approachSection = {
   title: "Process",
   cornerTop: "How we work together",
   cornerBottom: "Step by step",
-  intro: "Five clear steps from the first conversation to a brand that keeps growing.",
+  intro:
+    "Five clear steps from the first conversation to a brand that keeps growing.",
   cta: "Start with a conversation",
 };
 
@@ -541,11 +562,59 @@ export const clientsSection = {
   title: "Brands that chose to move with us.",
 };
 
+/**
+ * Homepage "Our work" carousel: one slide per project, big image + short text.
+ * `image`: a collage under /public/assets/work/. Without an image, the slide shows a branded tile
+ * with the handle and platforms. TODO: add profile screenshots/collages for the social pages.
+ */
+export const workSection = {
+  label: "Our work",
+  // Shown as two lines.
+  title: ["Work we are", "proud of."],
+  intro: "A few of the brands we design, build and grow.",
+  prev: "Previous project",
+  next: "Next project",
+  slideLabel: (n: number, total: number) => `Project ${n} of ${total}`,
+  items: [
+    {
+      category: "Website design",
+      title: "Essar Sons Group",
+      text: "A multi-page website for a 40-year-old group of glass, aluminium and construction businesses.",
+      href: "https://essarsons.com",
+      linkLabel: "Visit essarsons.com",
+      image: "/assets/work/essarsons-collage.webp",
+      handle: "",
+      platforms: [] as string[],
+    },
+    {
+      category: "Social media",
+      title: "Coach Radhika Dhawan",
+      text: "We manage her Instagram and LinkedIn pages: content plan, posts, reels and captions.",
+      href: "https://www.instagram.com/coachradhikadhawan/",
+      linkLabel: "View on Instagram",
+      image: "",
+      handle: "@coachradhikadhawan",
+      platforms: ["Instagram", "LinkedIn"],
+    },
+    {
+      category: "Social media",
+      title: "Sneha Decodes",
+      text: "We manage her Instagram page: content plan, posts, reels and captions.",
+      href: "https://www.instagram.com/sneha_decodes/",
+      linkLabel: "View on Instagram",
+      image: "",
+      handle: "@sneha_decodes",
+      platforms: ["Instagram"],
+    },
+  ],
+};
+
 export const productsPage = {
   label: "Our Products",
   // Shown as two lines.
   title: ["Real work for", "real businesses."],
-  intro: "Websites, web apps, social media pages and brands we have designed, built and run, grouped by service.",
+  intro:
+    "Websites, web apps, social media pages and brands we have designed, built and run, grouped by service.",
   jumpLabel: "Jump to",
   visit: "Visit",
   serviceLink: "About this service",
@@ -556,7 +625,8 @@ export const contactSection = {
   label: "Let's Talk",
   titleLine1: "Tell us about",
   titleLine2: "your business.",
-  intro: "Share what you do and where you want to grow. We will reply within one working day with clear next steps.",
+  intro:
+    "Share what you do and where you want to grow. We will reply within one working day with clear next steps.",
   sentTag: "Brief received",
   sentTitle: "Thanks. Your message has landed.",
   sentCopy: "We will be in touch within one working day.",
@@ -640,7 +710,8 @@ export const pageMeta = {
   },
   privacy: {
     title: "Privacy Policy",
-    description: "How Nashwave collects, uses and protects personal information.",
+    description:
+      "How Nashwave collects, uses and protects personal information.",
     image: "/assets/nashwave-ocean.jpg",
   },
   terms: {
@@ -672,7 +743,8 @@ export const legal = {
   effectiveDate: "[TODO: effective date]",
   label: "Legal",
   effectiveLabel: "Effective date",
-  reviewNote: "Draft template — this page must be reviewed by a qualified lawyer before launch.",
+  reviewNote:
+    "Draft template — this page must be reviewed by a qualified lawyer before launch.",
 };
 
 export const privacyPage = {
@@ -736,7 +808,9 @@ export const termsPage = {
     },
     {
       heading: "No professional advice",
-      body: ["Information on this website is general. Any project work is governed by a separate written agreement."],
+      body: [
+        "Information on this website is general. Any project work is governed by a separate written agreement.",
+      ],
     },
     {
       heading: "Limitation of liability",
