@@ -37,7 +37,7 @@ export const site = {
 export const contacts = [
   {
     name: "Zainab",
-    role: "Director – Social Media Strategist",
+    role: "Social Media Strategist",
     email: "social@nashwavetech.com",
     phone: "+91 90290 43014",
     tel: "+919029043014",
@@ -45,7 +45,7 @@ export const contacts = [
   },
   {
     name: "Insiya",
-    role: "Director – Lead Designer",
+    role: "Lead Designer",
     email: "design@nashwavetech.com",
     phone: "+91 90042 16877",
     tel: "+919004216877",
