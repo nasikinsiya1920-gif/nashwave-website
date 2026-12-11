@@ -27,6 +27,8 @@ export const site = {
   showreelUrl: "",
   /** Default share image used by every page unless the page sets its own. */
   shareImage: "/assets/nashwave-ocean.jpg",
+  /** Google Tag Manager container. GA4 is set up inside GTM. Empty = no tracking scripts load. */
+  gtmId: "GTM-TPBMVP8C",
 };
 
 /**
@@ -762,13 +764,13 @@ export const privacyPage = {
       heading: "How we use it",
       body: [
         "We use the information you send us to reply to your enquiry and to discuss a potential project with you.",
-        "[TODO: describe any other uses, such as analytics or marketing emails, and the legal basis for each.]",
+        "We use Google Analytics, loaded through Google Tag Manager, to understand how visitors find and use the site (for example which pages are visited and whether the contact form is sent). It uses cookies and collects information such as your approximate location, device, browser and the pages you view. You can block these cookies in your browser settings or with Google's opt-out add-on.",
       ],
     },
     {
       heading: "Sharing your information",
       body: [
-        "Our website is hosted by Cloudflare, and form submissions are delivered to us by email through Resend, both on our behalf. We do not sell your personal information.",
+        "Our website is hosted by Cloudflare, form submissions are delivered to us by email through Resend, and visit statistics are processed by Google (Google Analytics and Google Tag Manager), all on our behalf. We do not sell your personal information.",
         "[TODO: list any other processors or third parties.]",
       ],
     },
