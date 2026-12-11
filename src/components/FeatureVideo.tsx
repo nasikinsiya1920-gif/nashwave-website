@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { featureVideo as copy } from "@/lib/content";
+import { track } from "@/lib/analytics";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -89,11 +90,13 @@ export default function FeatureVideo() {
     if (video.paused) {
       video.muted = false;
       setMuted(false);
+      track("video_sound_on", { video: "brand_film" });
       video.play().catch(() => {});
       return;
     }
     video.muted = !video.muted;
     setMuted(video.muted);
+    if (!video.muted) track("video_sound_on", { video: "brand_film" });
   };
 
   return (

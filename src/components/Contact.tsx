@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import { FormEvent, useState } from "react";
-import { contactSection as copy, getService, services, site } from "@/lib/content";
+import {
+  contactSection as copy,
+  getService,
+  services,
+  site,
+} from "@/lib/content";
+import { track } from "@/lib/analytics";
 import DirectContacts from "./DirectContacts";
 import { Label, PAGE_TOP, SocialLinks, Title } from "./ui";
 import Reveal from "./Reveal";
@@ -15,15 +21,28 @@ import Reveal from "./Reveal";
  *
  * `serviceSlugs` pre-selects services (used by /contact?service=<slug> or ?service=<slug>,<slug>).
  */
-export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?: boolean; serviceSlugs?: string[] }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+export default function Contact({
+  asPage = false,
+  serviceSlugs = [],
+}: {
+  asPage?: boolean;
+  serviceSlugs?: string[];
+}) {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle",
+  );
   const [selected, setSelected] = useState<string[]>(() =>
-    serviceSlugs.map((slug) => getService(slug)?.title).filter((t): t is string => Boolean(t)),
+    serviceSlugs
+      .map((slug) => getService(slug)?.title)
+      .filter((t): t is string => Boolean(t)),
   );
   const options = [...services.map((s) => s.title), copy.fields.serviceUnsure];
   const available = options.filter((o) => !selected.includes(o));
-  const add = (title: string) => title && setSelected((cur) => (cur.includes(title) ? cur : [...cur, title]));
-  const remove = (title: string) => setSelected((cur) => cur.filter((t) => t !== title));
+  const add = (title: string) =>
+    title &&
+    setSelected((cur) => (cur.includes(title) ? cur : [...cur, title]));
+  const remove = (title: string) =>
+    setSelected((cur) => cur.filter((t) => t !== title));
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,6 +52,10 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
       const res = await fetch("/api/contact", { method: "POST", body: data });
       if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
       setStatus("sent");
+      track("generate_lead", {
+        form: "contact",
+        services: String(data.get("service") ?? ""),
+      });
     } catch {
       setStatus("error");
     }
@@ -57,18 +80,31 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
                 {copy.titleLine2}
               </Reveal>
             </Title>
-            <Reveal as="p" delay={220} className="mt-8 max-w-xl text-base leading-7 text-white/60">
+            <Reveal
+              as="p"
+              delay={220}
+              className="mt-8 max-w-xl text-base leading-7 text-white/60"
+            >
               {copy.intro}
             </Reveal>
             {status === "sent" ? (
-              <div role="status" className="mt-14 border border-coral/40 bg-coral/10 p-8">
-                <span className="text-[12px] font-bold uppercase tracking-[.2em] text-coral-soft">{copy.sentTag}</span>
+              <div
+                role="status"
+                className="mt-14 border border-coral/40 bg-coral/10 p-8"
+              >
+                <span className="text-[12px] font-bold uppercase tracking-[.2em] text-coral-soft">
+                  {copy.sentTag}
+                </span>
                 <p className="mt-4 text-2xl font-semibold">{copy.sentTitle}</p>
                 <p className="mt-2 text-sm text-white/55">{copy.sentCopy}</p>
               </div>
             ) : (
               <Reveal delay={300}>
-                <form name="contact" onSubmit={submit} className="mt-14 grid gap-x-5 gap-y-8 md:grid-cols-2">
+                <form
+                  name="contact"
+                  onSubmit={submit}
+                  className="mt-14 grid gap-x-5 gap-y-8 md:grid-cols-2"
+                >
                   <p hidden>
                     <label>
                       {copy.honeypot} <input name="bot-field" />
@@ -80,11 +116,20 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
                   </label>
                   <label className="field">
                     <span>{copy.fields.email}</span>
-                    <input name="email" required type="email" autoComplete="email" />
+                    <input
+                      name="email"
+                      required
+                      type="email"
+                      autoComplete="email"
+                    />
                   </label>
                   <label className="field">
                     <span>{copy.fields.company}</span>
-                    <input name="company" required autoComplete="organization" />
+                    <input
+                      name="company"
+                      required
+                      autoComplete="organization"
+                    />
                   </label>
                   <div className="field">
                     <label htmlFor="service-picker">
@@ -100,7 +145,9 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
                       onChange={(e) => add(e.target.value)}
                     >
                       <option value="" disabled>
-                        {selected.length ? copy.fields.serviceAddAnother : copy.fields.servicePlaceholder}
+                        {selected.length
+                          ? copy.fields.serviceAddAnother
+                          : copy.fields.servicePlaceholder}
                       </option>
                       {available.map((title) => (
                         <option key={title} value={title}>
@@ -108,10 +155,17 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
                         </option>
                       ))}
                     </select>
-                    <input type="hidden" name="service" value={selected.join(", ")} />
+                    <input
+                      type="hidden"
+                      name="service"
+                      value={selected.join(", ")}
+                    />
                   </div>
                   {selected.length > 0 && (
-                    <ul aria-label={copy.fields.serviceSelectedLabel} className="flex flex-wrap gap-2 md:col-span-2">
+                    <ul
+                      aria-label={copy.fields.serviceSelectedLabel}
+                      className="flex flex-wrap gap-2 md:col-span-2"
+                    >
                       {selected.map((title) => (
                         <li key={title} className="service-chip">
                           {title}
@@ -138,7 +192,10 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
                     {status === "sending" ? copy.sending : copy.submit}
                   </button>
                   {status === "error" && (
-                    <p role="alert" className="text-sm text-coral-soft md:col-span-2">
+                    <p
+                      role="alert"
+                      className="text-sm text-coral-soft md:col-span-2"
+                    >
                       {copy.error} {site.email}.
                     </p>
                   )}
@@ -148,8 +205,13 @@ export default function Contact({ asPage = false, serviceSlugs = [] }: { asPage?
           </div>
           <Reveal delay={200}>
             <aside className="h-full border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-12">
-              <span className="text-[12px] font-bold uppercase tracking-[.2em] text-white/40">{copy.asideTitle}</span>
-              <a href={`mailto:${site.email}`} className="tap-link mt-9 text-2xl font-semibold text-coral-soft">
+              <span className="text-[12px] font-bold uppercase tracking-[.2em] text-white/40">
+                {copy.asideTitle}
+              </span>
+              <a
+                href={`mailto:${site.email}`}
+                className="tap-link mt-9 text-2xl font-semibold text-coral-soft"
+              >
                 {site.email}
               </a>
               <DirectContacts />
