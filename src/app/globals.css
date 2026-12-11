@@ -1876,21 +1876,25 @@ html.footer-in .footer-reveal {
 }
 .text-band {
   width: max-content;
-  color: transparent;
+  /* Outline text: the font's glyphs have overlapping inner contours (e.g. the bar of "e"), which a
+     plain stroke traces as stray lines. Stroke at double width and paint the sand-coloured fill on
+     top (paint-order) so only the outer half of the stroke, the true outline, shows. */
+  color: var(--color-sand);
+  paint-order: stroke fill;
   font-size: clamp(3rem, 9vw, 8.5rem);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.04em;
   white-space: nowrap;
-  -webkit-text-stroke: 1.5px
-    color-mix(in srgb, var(--color-plum) 55%, transparent);
+  -webkit-text-stroke: 3px
+    color-mix(in srgb, var(--color-plum) 55%, var(--color-sand));
   will-change: transform;
 }
 .text-band--accent {
   -webkit-text-stroke-color: color-mix(
     in srgb,
     var(--color-coral) 75%,
-    transparent
+    var(--color-sand)
   );
 }
 /* Process cards drift in at different speeds (ScrollMotion sets --drift); separate from their tilt. */
