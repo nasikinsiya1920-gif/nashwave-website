@@ -502,6 +502,112 @@ export const servicesSection = {
   allLink: "See all services",
 };
 
+/**
+ * Stacked service cards (homepage + /services): one card per service, in `services` order. Each card
+ * sticks as you scroll and the next one slides over it, leaving the covered card's tab (number +
+ * `tab` name) visible. Copy comes from the Nashwave services brochure.
+ * theme: card colours — "coral" | "sand" | "plum" | "white". image: optional (hidden on phones).
+ */
+export const serviceStack = {
+  explore: "Explore",
+  exploreLabel: (title: string) => `Explore ${title}`,
+  cards: [
+    {
+      slug: "logo-branding",
+      tab: "Branding",
+      theme: "coral",
+      title: ["Brand Building", "and Design"],
+      lead: "",
+      listTitle: "What we'll do for you",
+      list: [
+        "Brand strategy and positioning",
+        "Logo design and visual identities",
+        "Brand collaterals and applications",
+        "Brand guidelines",
+      ],
+      platforms: [] as string[],
+      aimsTitle: "We are here to",
+      aims: [
+        "Make you stand out in your market",
+        "Make you look consistent across every touchpoint",
+        "Build trust with your audience",
+        "Build a clear brand story for you",
+      ],
+      image: "/assets/services/branding.webp",
+      imageAlt:
+        "Woman thinking, surrounded by sketched ideas, with a plum-to-coral wave",
+    },
+    {
+      slug: "social-media",
+      tab: "Social Media",
+      theme: "sand",
+      title: ["Social Media", "Management"],
+      lead: "Your audience is out there. Let's reach out to them!",
+      listTitle: "What we'll do for you",
+      list: [
+        "Social media strategy and planning",
+        "Video production and creative design",
+        "Profile management and optimisation",
+        "Content creation and copywriting",
+      ],
+      platforms: ["Instagram", "LinkedIn", "YouTube", "Substack"],
+      aimsTitle: "",
+      aims: [] as string[],
+      image: "/assets/services/social-media.webp",
+      imageAlt:
+        "Instagram posts for a café, a fashion shoot and an interior studio",
+    },
+    {
+      slug: "websites",
+      tab: "Website Design",
+      theme: "plum",
+      title: ["Website Design", "and Development"],
+      lead: "",
+      listTitle: "What we'll do for you",
+      list: [
+        "Mobile responsive design",
+        "Direct contact and lead generation",
+        "Custom website design",
+        "UI/UX design for all assets",
+        "Content integration",
+      ],
+      platforms: [] as string[],
+      aimsTitle: "A website that helps you",
+      aims: [
+        "Convert leads into clients",
+        "Convert your brand into an experience",
+        "Make a mark even in your absence",
+      ],
+      image: "",
+      imageAlt: "",
+    },
+    {
+      slug: "custom-web-apps",
+      tab: "Web Apps",
+      theme: "white",
+      title: ["Web Apps", "Customisation"],
+      lead: "",
+      listTitle: "What we'll do for you",
+      list: [
+        "Custom web apps",
+        "Automated systems",
+        "Performance dashboards",
+        "CRM and integrated workflows",
+      ],
+      platforms: [] as string[],
+      aimsTitle: "It is all about",
+      aims: [
+        "Making growth easier to manage",
+        "Creating dependable systems",
+        "Making better decisions with data and insights",
+      ],
+      image: "/assets/services/web-apps.webp",
+      imageAlt:
+        "Computer screen showing growth charts, with a plum-to-coral wave",
+    },
+  ],
+};
+
 export const audienceSection = {
   label: "Who we work with",
   // Shown as two lines.

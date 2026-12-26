@@ -13,9 +13,9 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 ## Pages (`src/app/`)
 | Route | File | Built from |
 |---|---|---|
-| `/` | `page.tsx` | MorphLogo, Hero, Tagline, FeatureVideo, About, Services, Audience, WorkCarousel, WhyUs (3), Approach, Contact, FinalCta |
+| `/` | `page.tsx` | MorphLogo, Hero, Tagline, FeatureVideo, About, ServiceStack, Audience, WorkCarousel, WhyUs (3), Approach, Contact, FinalCta |
 | `/about` | `about/page.tsx` | About (asPage), Audience, WhyUs (all 6), Approach, FinalCta |
-| `/services` | `services/page.tsx` | Services (asPage), Audience, Approach, FinalCta |
+| `/services` | `services/page.tsx` | ServiceStack (asPage), Audience, Approach, FinalCta |
 | `/services/[slug]` | `services/[slug]/page.tsx` | ServiceHero, ServiceIncludes, Approach, WhyUs (3), Testimonials (single), Services (others), FinalCta |
 | `/products` | `products/page.tsx` | Products (intro + one section per `productCategories` entry), FinalCta. `/work` 308-redirects here (`next.config.ts`) |
 | `/contact` | `contact/page.tsx` | Contact (asPage) via ContactFromParams in `<Suspense>` (reads `?service=<slug>`) |
@@ -35,13 +35,14 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 - Homepage tagline is a pinned scroll scene: `.tagline-stage` is 190vh with a sticky `.tagline-pin`; JS sets `--part`/`--reveal` (0→1) and CSS does the movement. Anything wrapping it must not use `overflow: hidden` (it breaks sticky) — `<main>` uses `overflow-x-clip`.
 - Scroll reveals: wrap text in `<Reveal>` (`variant="line"` for heading lines, `delay` to stagger). "Start with a conversation" uses `.btn-attention` (animated colour sweep + pulse). Every animation has a `prefers-reduced-motion` fallback — keep it that way.
 - Footer: big looping light logo (`FooterLogo`) above the links. When the whole footer fits on screen, `html.footer-curtain` pins it behind `<main>`, which lifts away like a curtain (rounded bottom + shadow); on phones it scrolls normally.
+- "What we do" on the homepage and /services is `ServiceStack` (copy in `serviceStack`, from the services brochure; images in `public/assets/services/`): four sticky cards, each sliding over the previous one, which keeps only its tab (number + short name) visible; covered cards shrink slightly and fade their content (JS sets `--cover`/`--depth`). Every card's sticky top is `--stack-top + i * --tab` and each reserves `(n-1-i) * --tab` margin below so all leave together. Short screens drop the secondary lists; phones under 700px tall get a plain list. The grid `Services` component is still used for "other services" on service pages.
 - Homepage "Our work" carousel (`WorkCarousel`, copy in `workSection`): scroll-snap slides, big 16:10 image (collages in `public/assets/work/`) with small text. A slide with no `image` shows a branded tile with its handle and platforms.
 - Director contacts (`contacts` in content.ts) appear in Contact (via DirectContacts), Footer and FinalCta; WhatsApp links come from `whatsappLink()`.
 - Empty placeholders hide themselves: social links render only when set; the showreel modal embeds `site.showreelUrl` when set; product categories with no items are hidden (including from the "Jump to" links). Sample clients/testimonials show a "Placeholder" tag until flagged as real.
 - Per-page metadata via `pageMetadata()` in `src/lib/seo.ts`. Add every new route to `src/app/sitemap.ts`.
 - Use the theme tokens from `globals.css` (`plum`, `coral`, `coral-soft`, `ink`, `sand`, `sand-deep`, `deep`, `teal`) — no new hard-coded hex values.
 - Bespoke styles/animations are plain CSS classes in `globals.css`. Images via `next/image`; SVGs use `unoptimized`.
-- Client components (`"use client"`) only where there is state, pointer/scroll logic or URL params: Header, MorphLogo, Hero, Tagline, Showreel, Approach (scroll-in + hover state for the process board), Testimonials, Contact, ContactFromParams, Reveal, FooterLogo, FeatureVideo, WorkCarousel, Analytics, ScrollFx.
+- Client components (`"use client"`) only where there is state, pointer/scroll logic or URL params: Header, MorphLogo, Hero, Tagline, Showreel, Approach (scroll-in + hover state for the process board), Testimonials, Contact, ContactFromParams, Reveal, FooterLogo, FeatureVideo, WorkCarousel, ServiceStack, Analytics, ScrollFx.
 - `ScrollFx` (in the layout) is the one scroll listener for: the top progress bar, `[data-parallax]` background layers (`.parallax-layer`), `[data-scroll-words]` word-by-word highlight (`ScrollWords`), and `html.footer-in` for the footer reveal.
 - Analytics: Google Tag Manager container `site.gtmId` (content.ts), loaded after hydration by `Analytics` in the layout (plus the `<noscript>` iframe). GA4 is configured inside GTM, not in code. Custom events go through `track()` in `src/lib/analytics.ts` (dataLayer push): `generate_lead` (contact form sent), `contact_click` (tel/mailto/WhatsApp links, method param), `video_sound_on`. Each needs a Custom Event trigger + GA4 Event tag in GTM. Empty `gtmId` = no tracking.
 - Contact form POSTs `FormData` to `/api/contact`, which sends it with Resend using `RESEND_API_KEY` (secret), `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. Keep the field names (name, email, company, service, message, bot-field honeypot) in sync between `Contact.tsx` and the route.

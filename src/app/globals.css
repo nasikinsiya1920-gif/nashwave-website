@@ -653,6 +653,360 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   }
 }
 
+/* ---------- Service stack (ServiceStack.tsx): sticky cards that slide over each other ---------- */
+.service-stack {
+  /* --stack-top: where the first card sticks (below the fixed header). --tab: the strip of each
+     covered card that stays visible. Cards share one height, so the last one still fits on screen. */
+  --stack-top: 92px;
+  --tab: 64px;
+  --card-h: max(440px, calc(100svh - var(--stack-top) - 3 * var(--tab) - 20px));
+  display: grid;
+  gap: 8vh;
+  padding-bottom: 8vh;
+}
+/* Each card reserves room below it for the tabs of the cards after it, so when the stack reaches
+   the end of the section all cards leave together (otherwise the last card would start moving
+   first and slide over the tab of the one before it). --n = number of cards. */
+@media (min-width: 768px) {
+  .service-stack {
+    --stack-top: 100px;
+    --tab: 76px;
+    --card-h: min(
+      660px,
+      max(460px, calc(100svh - var(--stack-top) - 3 * var(--tab) - 24px))
+    );
+  }
+}
+.stack-card {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i) * var(--tab));
+  display: flex;
+  height: var(--card-h);
+  margin-bottom: calc((var(--n) - 1 - var(--i)) * var(--tab));
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  transform: scale(calc(1 - var(--depth, 0) * 0.03));
+  transform-origin: 50% 0;
+  box-shadow: 0 -18px 40px -24px
+    color-mix(in srgb, var(--color-ink) 45%, transparent);
+  will-change: transform;
+}
+.stack-card--coral {
+  color: white;
+  background: var(--color-coral);
+  --accent: var(--color-plum);
+  --muted: color-mix(in srgb, white 82%, transparent);
+  --rule: color-mix(in srgb, var(--color-plum) 70%, transparent);
+}
+.stack-card--sand {
+  color: var(--color-plum);
+  background: var(--color-sand-deep);
+  --accent: var(--color-coral);
+  --muted: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  --rule: var(--color-coral);
+}
+.stack-card--plum {
+  color: white;
+  background: var(--color-plum);
+  --accent: var(--color-coral-soft);
+  --muted: color-mix(in srgb, white 78%, transparent);
+  --rule: var(--color-coral);
+}
+.stack-card--white {
+  color: var(--color-plum);
+  background: white;
+  border: 1px solid color-mix(in srgb, var(--color-plum) 12%, transparent);
+  --accent: var(--color-coral);
+  --muted: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  --rule: var(--color-coral);
+}
+.stack-tab {
+  display: flex;
+  height: var(--tab);
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+@media (min-width: 768px) {
+  .stack-tab {
+    gap: 22px;
+    padding: 0 36px;
+  }
+}
+.stack-num {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.stack-tab h3 {
+  flex: 1;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.stack-explore {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.stack-explore:hover {
+  color: var(--color-ink);
+  background: var(--color-coral-soft);
+}
+.stack-body {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  gap: 28px;
+  padding: 20px 20px 24px;
+  /* Content fades out as the next card covers it, so only the tab reads. */
+  opacity: calc(1 - var(--cover, 0) * 1.4);
+}
+@media (min-width: 768px) {
+  .stack-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    gap: 40px;
+    padding: 32px 36px 36px;
+  }
+}
+.stack-main {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.stack-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, min(4.2vw, 6.4vh), 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.stack-title em {
+  display: block;
+  color: var(--accent);
+  font-style: normal;
+}
+.stack-card--coral .stack-title em {
+  color: var(--color-plum);
+}
+.stack-lead {
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.stack-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.stack-platforms li {
+  padding: 5px 14px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.stack-subhead {
+  margin-top: 22px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.stack-card--coral .stack-subhead {
+  color: var(--color-plum);
+}
+.stack-list {
+  display: grid;
+  gap: 6px 28px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+@media (min-width: 640px) {
+  .stack-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.stack-list li {
+  position: relative;
+  padding-left: 18px;
+}
+.stack-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 9px;
+  height: 2px;
+  background: var(--rule);
+}
+.stack-aims {
+  display: grid;
+  gap: 10px 24px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+@media (min-width: 640px) {
+  .stack-aims {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+.stack-aims li {
+  padding-top: 10px;
+  border-top: 2px solid var(--rule);
+}
+.stack-visual {
+  display: none;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-sand);
+}
+@media (min-width: 768px) {
+  .stack-visual {
+    display: block;
+  }
+}
+.stack-statements {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* Phones: one column, rows sized to their content (never squeezed into each other). */
+@media (max-width: 767px) {
+  .stack-body {
+    align-content: start;
+    grid-auto-rows: max-content;
+    gap: 18px;
+  }
+  .stack-statements .stack-subhead {
+    display: none;
+  }
+  .stack-statements ul {
+    gap: 8px;
+    margin-top: 0;
+  }
+  .stack-statements li {
+    padding-top: 8px;
+    font-size: 17px;
+  }
+}
+/* Short phones: the Website card's statements don't fit under its list, so they are left out. */
+@media (max-width: 767px) and (max-height: 780px) {
+  .stack-statements {
+    display: none;
+  }
+}
+.stack-statements .stack-subhead {
+  margin-top: 0;
+}
+.stack-statements ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.stack-statements li {
+  padding-top: 12px;
+  border-top: 2px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+/* Short screens: slimmer tabs and no secondary list, so every card's content fits. */
+@media (max-height: 800px), (max-width: 767px) and (max-height: 860px) {
+  .service-stack {
+    --tab: 56px;
+    --stack-top: 88px;
+  }
+  .stack-aims-block {
+    display: none;
+  }
+  .stack-lead {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .stack-platforms {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .stack-platforms li {
+    padding: 3px 10px;
+    font-size: 13px;
+  }
+  .stack-subhead {
+    margin-top: 16px;
+  }
+  .stack-body {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .stack-list {
+    gap: 4px 28px;
+    line-height: 1.28;
+  }
+}
+@media (min-width: 768px) and (max-height: 800px) {
+  .service-stack {
+    --tab: 64px;
+    --stack-top: 92px;
+    --card-h: max(
+      400px,
+      calc(100svh - var(--stack-top) - 3 * var(--tab) - 20px)
+    );
+  }
+}
+/* Very short screens (small or landscape phones): a plain list, no sticking. */
+@media (max-height: 560px), (max-width: 767px) and (max-height: 699px) {
+  .stack-card {
+    position: relative;
+    top: auto;
+    height: auto;
+    transform: none;
+  }
+  .stack-body {
+    opacity: 1;
+  }
+  .stack-aims-block {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-card {
+    transform: none;
+    will-change: auto;
+  }
+  .stack-body {
+    opacity: 1;
+  }
+}
+
 /* ---------- Services ---------- */
 /* Two-line services heading: each line stays on one line ("Everything a brand" is the longest). */
 .services-title {

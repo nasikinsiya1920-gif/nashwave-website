@@ -6,7 +6,7 @@ import FeatureVideo from "@/components/FeatureVideo";
 import FinalCta from "@/components/FinalCta";
 import Hero from "@/components/Hero";
 import MorphLogo from "@/components/MorphLogo";
-import Services from "@/components/Services";
+import ServiceStack from "@/components/ServiceStack";
 import Tagline from "@/components/Tagline";
 import TextBands from "@/components/TextBands";
 import WhyUs from "@/components/WhyUs";
@@ -22,7 +22,7 @@ export default function Home() {
       <FeatureVideo />
       {/* "See the work move" showreel is hidden for now — re-add <Showreel /> here (and its import) to show it. */}
       <About />
-      <Services showAllLink />
+      <ServiceStack showAllLink />
       <TextBands />
       <AudienceHorizontal ctaHref="#contact" />
       <WorkCarousel />
