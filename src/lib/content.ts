@@ -124,7 +124,8 @@ export const footerNav = {
 
 /** Small interface strings shared across components. */
 export const ui = {
-  startProject: "Start a project",
+  /** Main call to action everywhere: leads to the enquiry form. */
+  enquire: "Enquire now",
   mobileContact: "Contact",
   openNav: "Open menu",
   closeNav: "Close menu",
@@ -438,7 +439,7 @@ export const taglineSection = {
   line2: "Move the Business",
   intro:
     "Nashwave is a digital growth partner for founders and business owners. We build your brand, run your social media, create your website and set up the digital tools that keep your business running smoothly.",
-  primaryCta: "Start a project",
+  primaryCta: "Enquire now",
   secondaryCta: "See our services",
 };
 
@@ -530,7 +531,9 @@ export const serviceStack = {
         "Build trust with your audience",
         "Build a clear brand story for you",
       ],
-      image: "/assets/services/branding.webp",
+      image: "/assets/services/branding-v2.webp",
+      imageSize: [802, 1266],
+      imageFit: "cover",
       imageAlt:
         "Woman thinking, surrounded by sketched ideas, with a plum-to-coral wave",
     },
@@ -550,7 +553,9 @@ export const serviceStack = {
       platforms: ["Instagram", "LinkedIn", "YouTube", "Substack"],
       aimsTitle: "",
       aims: [] as string[],
-      image: "/assets/services/social-media.webp",
+      image: "/assets/services/social-media-v2.webp",
+      imageSize: [1398, 810],
+      imageFit: "contain",
       imageAlt:
         "Instagram posts for a café, a fashion shoot and an interior studio",
     },
@@ -576,6 +581,8 @@ export const serviceStack = {
         "Make a mark even in your absence",
       ],
       image: "",
+      imageSize: [0, 0],
+      imageFit: "cover",
       imageAlt: "",
     },
     {
@@ -598,7 +605,9 @@ export const serviceStack = {
         "Creating dependable systems",
         "Making better decisions with data and insights",
       ],
-      image: "/assets/services/web-apps.webp",
+      image: "/assets/services/web-apps-v2.webp",
+      imageSize: [832, 699],
+      imageFit: "cover",
       imageAlt:
         "Computer screen showing growth charts, with a plum-to-coral wave",
     },
@@ -797,13 +806,13 @@ export const clevercutSection = {
 };
 
 /**
- * Brand video: full width, right after the "Turn the Tide" band on the homepage.
- * TODO: add the brand video file (public/assets/video/…, linked as /video/<file>). Empty = hidden.
+ * Brand video: full width, right after the "Turn the Tide" band on the homepage
+ * (Nashwave Brand Film V3, 87 s with sound, re-encoded to 16.9 MB). Empty mp4 = hidden.
  */
 export const brandVideo = {
   webm: "",
-  mp4: "",
-  poster: "",
+  mp4: "/video/nashwave-brand-film.mp4",
+  poster: "/assets/video/nashwave-brand-film-poster.webp",
   label: "Nashwave brand video",
   playSound: "Play sound",
   soundOff: "Sound off",
@@ -837,28 +846,69 @@ export const contactSection = {
   titleLine1: "Tell us about",
   titleLine2: "your business.",
   intro:
-    "Share what you do and where you want to grow. We will reply within one working day with clear next steps.",
-  sentTag: "Brief received",
-  sentTitle: "Thanks. Your message has landed.",
-  sentCopy: "We will be in touch within one working day.",
+    "Leave your name, number and a few words about your business. We will call you back within one working day.",
+  sentTag: "Enquiry received",
+  sentTitle: "Thanks. We'll call you soon.",
+  sentCopy: "Expect a call from us within one working day.",
   fields: {
     name: "Name",
-    email: "Email",
-    company: "Business name",
-    service: "What do you need?",
-    servicePlaceholder: "Select a service",
-    serviceAddAnother: "Add another service",
-    serviceRemove: "Remove",
-    serviceSelectedLabel: "Selected services",
-    serviceUnsure: "Not sure yet",
-    message: "What do you want to achieve?",
+    phone: "Phone number",
+    business: "Business details",
+    businessHint: "Your business name, what you do and what you need help with",
   },
   honeypot: "Don't fill this out:",
-  submit: "Send my brief",
+  submit: "Enquire now",
   sending: "Sending…",
   error: "Something went wrong. Please try again or email us at",
   asideTitle: "Get in touch",
   cardLine: "Branding, social media, websites and custom web apps. One team.",
+};
+
+/**
+ * Homepage "Starter plans", above the film at the end. Prices in Indian rupees; `from` marks a
+ * starting price. Each plan's button leads to the enquiry form.
+ */
+export const starterPlans = {
+  label: "Starter plans",
+  title: ["Simple plans", "to get started."],
+  intro: "Clear starting prices for each service. Tell us what you need and we will confirm the final quote.",
+  plans: [
+    {
+      slug: "logo-branding",
+      name: "Logo & Branding",
+      tag: "Starter pack",
+      from: false,
+      price: "₹12,000",
+      includes: ["Logo design", "Colour palette and fonts", "Brand basics to use everywhere"],
+    },
+    {
+      slug: "social-media",
+      name: "Social Media",
+      tag: "Instagram",
+      from: false,
+      price: "₹25,000",
+      includes: ["Content plan and posts", "Videography for your content", "Video editing and reels"],
+    },
+    {
+      slug: "websites",
+      name: "Website Design",
+      tag: "Minimum 7 pages",
+      from: false,
+      price: "₹15,000",
+      includes: ["Custom design, 7 pages or more", "Works on every phone", "Enquiry form and WhatsApp button"],
+    },
+    {
+      slug: "custom-web-apps",
+      name: "Custom App Development",
+      tag: "Built around your business",
+      from: true,
+      price: "₹20,000",
+      includes: ["Quotes, stock, orders or CRM", "Dashboards for your numbers", "Works in the browser"],
+    },
+  ],
+  fromLabel: "Starting from",
+  cta: "Enquire now",
+  note: "*Prices are subject to the actual scope of work.",
 };
 
 export const finalCtaSection = {
@@ -867,7 +917,7 @@ export const finalCtaSection = {
   titleLine2: "a brand people remember.",
   intro:
     "Tell us where you are today. We will show you the next steps for your brand, your social media, your website and your web apps.",
-  cta: "Start a project",
+  cta: "Enquire now",
   emailPrefix: "Or write to us at",
 };
 
@@ -979,7 +1029,7 @@ export const serviceDetail = {
   showcaseLabel: "What it can include",
   otherLabel: "More ways we help",
   otherTitle: "Other services.",
-  ctaLabel: "Start a project",
+  ctaLabel: "Enquire now",
 };
 
 export const notFoundPage = {
@@ -989,7 +1039,7 @@ export const notFoundPage = {
   links: [
     { name: "Back to home", href: routes.home },
     { name: "Our services", href: routes.services },
-    { name: "Start a project", href: routes.contact },
+    { name: "Enquire now", href: routes.contact },
   ],
 };
 

@@ -31,10 +31,13 @@ export default function FeatureVideo({
   copy = featureVideo,
   name = "brand_film",
   className = "pt-4",
+  fullFrame = false,
 }: {
   copy?: VideoCopy;
   name?: string;
   className?: string;
+  /** Phones: show the whole 16:9 picture instead of the 14:9 crop (for films with on-screen text). */
+  fullFrame?: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const cursorRef = useRef<HTMLSpanElement>(null);
@@ -126,7 +129,7 @@ export default function FeatureVideo({
       <div>
         <div
           ref={frameRef}
-          className={`feature-video ${hover ? "is-hovering" : ""}`}
+          className={`feature-video ${fullFrame ? "feature-video--full" : ""} ${hover ? "is-hovering" : ""}`}
           onClick={toggle}
           onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
           onPointerLeave={() => setHover(false)}

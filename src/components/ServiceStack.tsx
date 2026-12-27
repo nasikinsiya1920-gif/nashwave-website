@@ -182,14 +182,16 @@ export default function ServiceStack({
                     </div>
                   )}
                   {card.image && (
-                    <div className="stack-visual">
+                    <div
+                      className={`stack-visual stack-visual--${card.imageFit}`}
+                    >
                       <Image
                         src={card.image}
                         alt={card.imageAlt}
-                        width={640}
-                        height={560}
-                        sizes="(min-width: 1024px) 420px, 40vw"
-                        className="h-full w-full object-cover"
+                        width={card.imageSize[0]}
+                        height={card.imageSize[1]}
+                        sizes="(min-width: 1024px) 560px, 45vw"
+                        className="h-full w-full"
                       />
                     </div>
                   )}

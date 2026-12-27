@@ -762,6 +762,18 @@ html.reveal-ready .reveal--pop:not(.is-in) {
     display: block;
   }
 }
+/* Photos fill the frame (kept to the upper part, where the faces and the wave are); cut-out
+   artwork with a transparent background sits whole on the card. */
+.stack-visual--cover img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.stack-visual--contain {
+  background: transparent;
+}
+.stack-visual--contain img {
+  object-fit: contain;
+}
 .stack-statements {
   display: flex;
   flex-direction: column;
@@ -1108,6 +1120,10 @@ html.reveal-ready .reveal--pop:not(.is-in) {
     height: auto;
     object-fit: cover;
   }
+  /* Films with captions in the picture (the brand film) stay uncropped. */
+  .feature-video--full video {
+    aspect-ratio: auto;
+  }
 }
 /* Desktop/tablet: edge to edge (the scroll zoom ends with square corners). */
 @media (min-width: 768px) {
@@ -1250,6 +1266,78 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   text-transform: uppercase;
   white-space: nowrap;
   transform: translateX(-50%);
+}
+
+/* ---------- Starter plans (homepage) ---------- */
+.plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 28px;
+  border: 1px solid color-mix(in srgb, var(--color-plum) 14%, transparent);
+  border-radius: 1.5rem;
+  background: white;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--color-plum) 45%, transparent);
+}
+.plan-card > ul {
+  margin-bottom: 28px;
+}
+.plan-tag {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--color-plum);
+  background: color-mix(in srgb, var(--color-plum) 8%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Wide screens (one row of four): names take two lines' space so the prices line up. */
+@media (min-width: 1280px) {
+  .plan-name {
+    min-height: 2.5em;
+  }
+}
+.plan-price {
+  color: var(--color-plum);
+  font-family: var(--font-sora);
+  font-size: clamp(2.2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.plan-star {
+  margin-left: 2px;
+  color: var(--color-coral);
+  font-size: 1.5rem;
+  font-weight: 700;
+  vertical-align: top;
+}
+.plan-item {
+  position: relative;
+  padding-left: 22px;
+}
+.plan-item::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-coral);
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-card:hover {
+    transform: none;
+  }
 }
 
 /* ---------- Who we work with (Audience.tsx) ---------- */
@@ -1637,44 +1725,6 @@ html.reveal-ready .reveal--pop:not(.is-in) {
 }
 .field select:disabled {
   opacity: 0.45;
-}
-.service-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(255, 124, 114, 0.55);
-  border-radius: 999px;
-  padding: 7px 7px 7px 16px;
-  color: white;
-  background: rgba(255, 78, 82, 0.12);
-  font-size: 12px;
-  font-weight: 600;
-  animation: chip-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.service-chip button {
-  display: flex;
-  width: 22px;
-  height: 22px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 15px;
-  line-height: 1;
-  transition:
-    color 0.2s,
-    background 0.2s;
-}
-.service-chip button:hover {
-  color: var(--color-ink);
-  background: var(--color-coral);
-}
-@keyframes chip-in {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
 }
 
 /* ---------- Footer ---------- */

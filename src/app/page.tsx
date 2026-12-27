@@ -7,6 +7,7 @@ import FinalCta from "@/components/FinalCta";
 import Hero from "@/components/Hero";
 import MorphLogo from "@/components/MorphLogo";
 import ServiceStack from "@/components/ServiceStack";
+import StarterPlans from "@/components/StarterPlans";
 import Tagline from "@/components/Tagline";
 import TextBands from "@/components/TextBands";
 import WhyUs from "@/components/WhyUs";
@@ -21,7 +22,7 @@ export default function Home() {
       <Hero />
       <Tagline />
       {/* Brand video, full width (hidden until a file is set in `brandVideo`). */}
-      <FeatureVideo copy={brandVideo} name="brand_video" />
+      <FeatureVideo copy={brandVideo} name="brand_video" fullFrame />
       {/* "See the work move" showreel is hidden for now — re-add <Showreel /> here (and its import) to show it. */}
       <About />
       <ServiceStack showAllLink />
@@ -33,6 +34,7 @@ export default function Home() {
       {/* "Brands that chose to move with us" (ClientLogos + Testimonials) is hidden on the homepage
           until real clients are available (ClientLogos is not used on any page right now). */}
       <Contact />
+      <StarterPlans ctaHref="#contact" />
       {/* The Nashwave film, near the end of the page. */}
       <FeatureVideo name="brand_film" className="pt-14 md:pt-20 lg:pt-28" />
       <FinalCta ctaHref="#contact" />
