@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import { FormEvent, useState } from "react";
-import { contactSection as copy, getService, site } from "@/lib/content";
+import { chat, contactSection as copy, getService, site } from "@/lib/content";
 import { track } from "@/lib/analytics";
 import DirectContacts from "./DirectContacts";
 import { Label, PAGE_TOP, SocialLinks, Title } from "./ui";
 import Reveal from "./Reveal";
 import StarterPlans from "./StarterPlans";
+import ChatButton from "./Chat";
 
 /**
  * Enquiry form: name, phone number and business details, nothing else. Submissions are POSTed to
@@ -138,13 +139,19 @@ export default function Contact({
                   {fromServices && (
                     <input type="hidden" name="service" value={fromServices} />
                   )}
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="btn-accent justify-self-start md:col-span-2"
-                  >
-                    {status === "sending" ? copy.sending : copy.submit}
-                  </button>
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-2">
+                    <button
+                      type="submit"
+                      disabled={status === "sending"}
+                      className="btn-accent"
+                    >
+                      {status === "sending" ? copy.sending : copy.submit}
+                    </button>
+                    <span className="flex flex-wrap items-center gap-3 text-sm text-white/55">
+                      {chat.note}
+                      <ChatButton topic={fromServices || undefined} />
+                    </span>
+                  </div>
                   {status === "error" && (
                     <p
                       role="alert"

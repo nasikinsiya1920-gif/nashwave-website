@@ -10,10 +10,19 @@
 export const site = {
   name: "Nashwave",
   url: "https://nashwavetech.com",
-  title:
-    "Nashwave | Your Digital Growth Partner: Branding, Social Media, Websites & Custom Web Apps",
+  // Search result title and description for the homepage (keep the title under ~60 characters and
+  // the description under ~160, or Google cuts them off).
+  title: "Branding, Social Media & Website Agency in Mumbai | Nashwave",
   description:
-    "Nashwave is a digital growth partner for founders and business owners. We turn your business into a recognisable brand, run your social media, build your website and set up the digital tools that keep it running smoothly.",
+    "Logo design, social media management, website design and custom web apps for founders and small businesses in Mumbai and across India. Plans from ₹10,000.",
+  /**
+   * Where the business is, for Google (local search, structured data) and the homepage heading.
+   * Check these are right: they decide which local searches the site shows up for.
+   */
+  city: "Mumbai",
+  region: "Maharashtra",
+  country: "India",
+  countryCode: "IN",
   tagline: "Turn the Tide. Move the Business.",
   email: "sales@nashwavetech.com",
   /** TODO: full profile URLs. Any link left empty is hidden everywhere on the site. */
@@ -58,6 +67,25 @@ export const contacts = [
 ];
 
 export type DirectContact = (typeof contacts)[number];
+
+/**
+ * "Chat with us": every chat button on the site opens WhatsApp with Insiya, with a message
+ * filled in for where it was tapped (`chatLink("a website")` → "…I'd like to know more about a website").
+ */
+export const chat = {
+  label: "Chat with us",
+  floatingLabel: "Chat with us on WhatsApp",
+  short: "Chat",
+  person: "Insiya",
+  whatsapp: "919004216877",
+  hello: "Hi Insiya, I'm on the Nashwave website",
+  /** Shown next to the chat button in the enquiry section. */
+  note: "Prefer WhatsApp? Chat with Insiya directly.",
+};
+export const chatLink = (topic?: string) =>
+  `https://wa.me/${chat.whatsapp}?text=${encodeURIComponent(
+    topic ? `${chat.hello} and I'd like to know more about ${topic}.` : `${chat.hello}.`,
+  ).replace(/'/g, "%27")}`;
 
 export const firstName = (person: DirectContact) => person.name.split(" ")[0];
 
@@ -421,7 +449,8 @@ export const liveProductCategories = productCategories.filter(
 /* ------------------------------------------------------------------ */
 
 export const heroSection = {
-  eyebrow: "Branding · Social Media · Websites · Custom Web Apps & More",
+  // The homepage's main heading (h1) for search engines: what we do and where.
+  eyebrow: "Branding · Social Media · Websites · Custom Web Apps · Mumbai, India",
   cursorWords: [
     "Branding",
     "Social media",
@@ -440,7 +469,6 @@ export const taglineSection = {
   intro:
     "Nashwave is a digital growth partner for founders and business owners. We build your brand, run your social media, create your website and set up the digital tools that keep your business running smoothly.",
   primaryCta: "Enquire now",
-  secondaryCta: "See our services",
 };
 
 export const showreelSection = {
@@ -495,8 +523,10 @@ export const servicesSection = {
   label: "What we do",
   // Shown as two lines.
   title: ["Four services.", "One growth partner."],
+  /** /services page heading (h1): names the services, which is what people search for. */
+  pageTitle: ["Branding, social media,", "websites & web apps."],
   intro:
-    "Everything your business needs to look professional, get noticed online and run smoothly, from one team.",
+    "Logo design and branding, social media management, website design and custom web app development in Mumbai: everything your business needs to look professional, get noticed online and run smoothly, from one team.",
   allLink: "See all services",
 };
 
@@ -765,6 +795,8 @@ export const workSection = {
   prev: "Previous project",
   next: "Next project",
   slideLabel: (n: number, total: number) => `Project ${n} of ${total}`,
+  /** Image description for search engines (the picture itself is decorative for screen readers). */
+  imageAlt: (title: string, category: string) => `${title}: ${category} project by Nashwave`,
   items: workItems,
   /** Service pages: heading above that service's projects. */
   serviceTitle: ["Our work.", ""],
@@ -931,12 +963,56 @@ export const finalCtaSection = {
 };
 
 /**
+ * Questions people search for, answered on the homepage (and given to Google as FAQ structured data).
+ * Each service page has its own in `servicePages[slug].faqs`.
+ */
+export const faqSection = {
+  label: "Questions",
+  title: ["Questions we", "often get."],
+  items: [
+    {
+      q: "How much does logo design and branding cost?",
+      a: "Our logo and branding starter pack starts from ₹10,000. Every price depends on the actual scope of work, and we confirm it before we begin.",
+    },
+    {
+      q: "How much does a website cost?",
+      a: "A 5-page static website starts from ₹12,000, with call and WhatsApp buttons and an enquiry form. Bigger websites are quoted on their scope.",
+    },
+    {
+      q: "What does social media management cost?",
+      a: "Our Instagram plan starts from ₹20,000 per month and includes videography for your content and video editing.",
+    },
+    {
+      q: "Do you build custom software for businesses?",
+      a: "Yes. We build custom web apps for quotations, stock, orders, CRM and dashboards, starting from ₹20,000. Our own CleverCut glass optimiser is used by more than 50 glass businesses.",
+    },
+    {
+      q: "Who do you work with?",
+      a: "Founders and business owners: shop owners, small manufacturers, women founders, coaches and speakers, and startups.",
+    },
+    {
+      q: "Where are you based?",
+      a: "We are based in Mumbai and work with businesses over calls and WhatsApp, so you can reach us wherever you are.",
+    },
+  ],
+};
+
+/**
  * Service page content, by slug: the opening statement and call to action, then an end-to-end
  * showcase picture (public/assets/services/…) with the parts it shows.
  */
 export const servicePages: Record<
   string,
   {
+    /** Search result title (shown as is, keep under ~60 characters) and description (under ~160). */
+    seoTitle: string;
+    seoDescription: string;
+    /** The page's main heading (h1) for search: the service and the city, shown above the statement. */
+    heading: string;
+    /** "Chat with us" message: "…I'd like to know more about <chatTopic>." */
+    chatTopic: string;
+    /** Common questions, shown on the page and given to Google as FAQ structured data. */
+    faqs: { q: string; a: string }[];
     statement: string;
     body: string;
     cta: string;
@@ -951,6 +1027,25 @@ export const servicePages: Record<
   }
 > = {
   "logo-branding": {
+    seoTitle: "Logo Design & Branding Services in Mumbai | From ₹10,000",
+    seoDescription:
+      "Logo design and brand identity for small businesses and startups in Mumbai: logo, colours, fonts and brand guidelines. Starting from ₹10,000.",
+    heading: "Logo design & branding services in Mumbai",
+    chatTopic: "logo design and branding",
+    faqs: [
+      {
+        q: "How much does logo design cost?",
+        a: "Our logo and branding starter pack starts from ₹10,000. The final price depends on the actual scope of work, and we confirm it before we begin.",
+      },
+      {
+        q: "What do I get with logo and branding?",
+        a: "A logo, brand colours and fonts, your brand voice and key messages, and brand guidelines that show how to use them. We also design visiting cards, packaging, brochures and presentations.",
+      },
+      {
+        q: "Who is logo and branding for?",
+        a: "Founders, shop owners, small manufacturers, coaches and startups who want their business to look professional and be recognised everywhere it appears.",
+      },
+    ],
     statement: "A logo is more than a visual. It's your identity.",
     body: "Your logo represents your business in places you can't reach: on a signboard, a package, a phone screen or a visiting card left on someone's desk. It gives your brand its character, and it will go with you a long way, so it's worth getting right.",
     cta: "Get your logo today. Talk to us",
@@ -971,6 +1066,25 @@ export const servicePages: Record<
     },
   },
   "social-media": {
+    seoTitle: "Social Media Management Agency in Mumbai | Nashwave",
+    seoDescription:
+      "Instagram and social media management in Mumbai: content plans, posts, reels, videography and editing for coaches and small businesses. From ₹20,000/month.",
+    heading: "Social media management in Mumbai",
+    chatTopic: "social media management",
+    faqs: [
+      {
+        q: "How much does social media management cost?",
+        a: "Our Instagram plan starts from ₹20,000 per month, including videography for your content and video editing. The final price depends on the actual scope of work.",
+      },
+      {
+        q: "Which platforms do you manage?",
+        a: "Instagram, LinkedIn, YouTube and Substack. We plan the content, create the posts and reels, write the captions and manage your profiles.",
+      },
+      {
+        q: "Do you shoot and edit videos?",
+        a: "Yes. Videography for your content and video editing are part of our social media plans, so your reels and posts are ready to go.",
+      },
+    ],
     statement: "Your customers are already scrolling. Be what they stop for.",
     body: "Social media is where people discover you, check you out and decide whether to trust you, every single day. Show up consistently, with content that looks and sounds like you, and followers turn into customers.",
     cta: "Grow your social media. Talk to us",
@@ -991,6 +1105,25 @@ export const servicePages: Record<
     },
   },
   websites: {
+    seoTitle: "Website Design Company in Mumbai | From ₹12,000",
+    seoDescription:
+      "Mobile-friendly website design for small businesses in Mumbai. 5-page static websites from ₹12,000, with WhatsApp and enquiry buttons built in.",
+    heading: "Website design & development in Mumbai",
+    chatTopic: "a website for my business",
+    faqs: [
+      {
+        q: "How much does a website cost?",
+        a: "A 5-page static website starts from ₹12,000. Bigger websites are quoted on their scope of work, and we confirm the price before we begin.",
+      },
+      {
+        q: "Will my website work on phones?",
+        a: "Yes. Every website we build is designed for phones first, so it looks right and loads fast on any screen.",
+      },
+      {
+        q: "Can customers call or WhatsApp me from the website?",
+        a: "Yes. We add call and WhatsApp buttons and an enquiry form, so a visit turns into an enquiry in one tap.",
+      },
+    ],
     statement: "Your website is the shop that never closes.",
     body: "It's the first place people check before they call you, and it keeps working while you sleep. A clear, fast website explains what you do in seconds and turns that visit into an enquiry.",
     cta: "Get your website built. Talk to us",
@@ -1011,6 +1144,25 @@ export const servicePages: Record<
     },
   },
   "custom-web-apps": {
+    seoTitle: "Custom Web App Development in Mumbai | Nashwave",
+    seoDescription:
+      "Custom web apps, dashboards, CRM and automation for growing businesses in Mumbai and across India, built around how you work. Starting from ₹20,000.",
+    heading: "Custom web app development in Mumbai",
+    chatTopic: "a custom web app",
+    faqs: [
+      {
+        q: "How much does a custom web app cost?",
+        a: "Custom app development starts from ₹20,000. The final price depends on what the app needs to do, and we confirm it before we begin.",
+      },
+      {
+        q: "What kind of apps do you build?",
+        a: "Apps for quotations, stock, orders, CRM and dashboards. One example is CleverCut, our glass cutting optimiser, used by more than 50 glass businesses.",
+      },
+      {
+        q: "Do I need to install anything?",
+        a: "No. Our apps work in the browser, on a computer or a phone, so your team just logs in.",
+      },
+    ],
     statement: "Run your business on software built around you.",
     body: "Spreadsheets, paperwork and WhatsApp threads can only take a business so far. A custom web app puts your quotes, stock, orders and numbers in one place, built around the way you actually work.",
     cta: "Build your web app. Talk to us",
@@ -1065,8 +1217,10 @@ export const pageMeta = {
   },
   services: {
     title: "Services",
+    /** Search result title, shown as is. */
+    seoTitle: "Branding, Social Media & Website Services | Nashwave",
     description:
-      "Logo and branding, social media, website building and custom web apps for founders, shop owners, manufacturers and growing businesses.",
+      "Logo design, social media management, website design and custom web apps in Mumbai, from one team. Plans from ₹10,000 for founders and small businesses.",
     image: "/assets/nashwave-ocean.jpg",
   },
   products: {

@@ -1,6 +1,7 @@
-import { starterPlans as copy } from "@/lib/content";
+import { chat, starterPlans as copy } from "@/lib/content";
 import Reveal from "./Reveal";
 import { Label } from "./ui";
+import ChatButton from "./Chat";
 
 /**
  * Starter plans: one card per service with its starting price and what it covers, and an
@@ -115,9 +116,16 @@ export default function StarterPlans({
                   </li>
                 ))}
               </ul>
-              <a href={ctaHref} className="btn-accent mt-auto self-start">
-                {copy.cta}
-              </a>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a href={ctaHref} className="btn-accent">
+                  {copy.cta}
+                </a>
+                <ChatButton
+                  variant="link"
+                  topic={`the ${plan.name} plan`}
+                  label={chat.short}
+                />
+              </div>
             </Reveal>
           ))}
         </ul>

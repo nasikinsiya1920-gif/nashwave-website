@@ -83,7 +83,8 @@ export default function Hero() {
       </div>
       <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(3,17,27,.96)_8%,rgba(5,42,52,.72)_56%,rgba(32,0,42,.6))]" />
       <div className="digital-grid absolute inset-0 opacity-25" />
-      <p className="absolute left-5 right-5 top-28 text-[12px] font-bold uppercase leading-6 tracking-[0.24em] text-white/55 md:left-10 md:right-10 lg:left-16">
+      {/* The homepage's h1: what we do and where (the big logo above it is an image). */}
+      <h1 className="absolute left-5 right-5 top-28 text-[12px] font-bold uppercase leading-6 tracking-[0.24em] text-white/55 md:left-10 md:right-10 lg:left-16">
         {/* Each item keeps its words together, so phones wrap between items, never mid-phrase. */}
         {heroSection.eyebrow.split(" · ").map((item, i) => (
           <span key={item}>
@@ -91,7 +92,7 @@ export default function Hero() {
             <span className="whitespace-nowrap">{item}</span>
           </span>
         ))}
-      </p>
+      </h1>
       {heroSound.src && (
         <audio ref={audioRef} src={heroSound.src} loop preload="auto" />
       )}

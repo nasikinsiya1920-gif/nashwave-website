@@ -3,6 +3,7 @@ import AudienceHorizontal from "@/components/AudienceHorizontal";
 import CleverCut from "@/components/CleverCut";
 import Contact from "@/components/Contact";
 import FeatureVideo from "@/components/FeatureVideo";
+import Faq from "@/components/Faq";
 import FinalCta from "@/components/FinalCta";
 import Hero from "@/components/Hero";
 import MorphLogo from "@/components/MorphLogo";
@@ -30,6 +31,8 @@ export default function Home() {
       <WorkCarousel />
       <CleverCut />
       <WhyUs count={3} />
+      {/* Common questions (prices, who we work with, where we are), also given to Google as FAQ data. */}
+      <Faq className="border-t border-plum/15 bg-sand" />
       {/* "Brands that chose to move with us" (ClientLogos + Testimonials) is hidden on the homepage
           until real clients are available (ClientLogos is not used on any page right now). */}
       {/* Starter plans and the enquiry form, in one section. */}

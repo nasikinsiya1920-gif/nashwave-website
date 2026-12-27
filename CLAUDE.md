@@ -13,10 +13,10 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 ## Pages (`src/app/`)
 | Route | File | Built from |
 |---|---|---|
-| `/` | `page.tsx` | MorphLogo, Hero, Tagline, FeatureVideo (brand video), About, ServiceStack, Audience, WorkCarousel, CleverCut, WhyUs (3), Contact (with starter plans), FeatureVideo (film), FinalCta |
+| `/` | `page.tsx` | MorphLogo, Hero, Tagline, FeatureVideo (brand video), About, ServiceStack, Audience, WorkCarousel, CleverCut, WhyUs (3), Faq, Contact (with starter plans), FeatureVideo (film), FinalCta |
 | `/about` | `about/page.tsx` | About (asPage), Audience, WhyUs (all 6), FinalCta |
 | `/services` | `services/page.tsx` | ServiceStack (asPage), Audience, FinalCta |
-| `/services/[slug]` | `services/[slug]/page.tsx` | ServiceHero (statement + CTA), ServiceShowcase (end-to-end picture), ServiceIncludes, StarterPlans (`slug`: that service's package only), WorkCarousel (that service's projects, `workFor(slug)`), WhyUs (3), Services (others), FinalCta. Copy per slug in `servicePages` |
+| `/services/[slug]` | `services/[slug]/page.tsx` | ServiceHero (statement + CTA), ServiceShowcase (end-to-end picture), ServiceIncludes, StarterPlans (`slug`: that service's package only), WorkCarousel (that service's projects, `workFor(slug)`), Faq (`servicePages[slug].faqs`), WhyUs (3), Services (others), FinalCta. Copy per slug in `servicePages` |
 | `/products` | `products/page.tsx` | Products (intro + one section per `productCategories` entry), FinalCta. `/work` 308-redirects here (`next.config.ts`) |
 | `/contact` | `contact/page.tsx` | Contact (asPage) via ContactFromParams in `<Suspense>` (reads `?service=<slug>`) |
 | `/privacy`, `/terms` | `privacy/`, `terms/` | LegalPage — **draft text, needs legal review**. `[TODO: …]` paragraphs (and sections left empty), and an empty effective date / review note, are hidden |
@@ -44,10 +44,18 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 - Service pages: showcase pictures (`servicePages[slug].showcase`) live in `public/assets/services/*-showcase.webp`; on phones they keep a fixed height and scroll sideways.
 - Director contacts (`contacts` in content.ts) appear in Contact (via DirectContacts), Footer and FinalCta; WhatsApp links come from `whatsappLink()`.
 - Empty placeholders hide themselves: social links render only when set; the showreel modal embeds `site.showreelUrl` when set; product categories with no items are hidden (including from the "Jump to" links). Sample testimonials (`placeholder: true`) are not shown at all; the client logo strip and showreel are not rendered anywhere until real content exists.
-- Per-page metadata via `pageMetadata()` in `src/lib/seo.ts`. Add every new route to `src/app/sitemap.ts`.
+- Per-page metadata via `pageMetadata()` in `src/lib/seo.ts` (`seoTitle` = full search title used as is). Add every new route to `src/app/sitemap.ts`.
+- **SEO** (targets: "logo design / social media management / website design / custom web app" + Mumbai, plus price questions):
+  - Location lives in `site.city` / `region` / `country` (used in titles, headings and structured data).
+  - Homepage: `site.title` / `site.description`; the hero line (`heroSection.eyebrow`) is the page's only h1 (the "Turn the Tide" band is an h2).
+  - Service pages: `servicePages[slug].seoTitle` / `seoDescription`; the h1 is `heading` (service + city), the big statement under it is a `<p>`.
+  - /services: `pageMeta.services.seoTitle`; its h1 is `servicesSection.pageTitle`.
+  - Keep titles under ~60 characters and descriptions under ~160.
+  - Structured data (`JsonLd`): the layout adds ProfessionalService (address, contact, offer catalogue from `starterPlans`) + WebSite on every page; service pages add Service (with starting price) + BreadcrumbList; `Faq` adds FAQPage. Only mark up questions that are visible on the page.
+- "Chat with us" (`chat` / `chatLink(topic)` in content.ts, `Chat.tsx`): WhatsApp with Insiya, message pre-filled per place. A floating button on every page (`FloatingChat`, in the layout) plus buttons in the tagline band, service heroes, plan cards (`variant="link"`), next to the enquiry form, in FinalCta and the mobile menu. Clicks are tracked as `contact_click` (method whatsapp) by Analytics automatically.
 - Use the theme tokens from `globals.css` (`plum`, `coral`, `coral-soft`, `ink`, `sand`, `sand-deep`, `deep`, `teal`) — no new hard-coded hex values.
 - Bespoke styles/animations are plain CSS classes in `globals.css`. Images via `next/image`; SVGs use `unoptimized`.
-- Client components (`"use client"`) only where there is state, pointer/scroll logic or URL params: Header, MorphLogo, Hero, CleverCut, Showreel, Testimonials, Contact, ContactFromParams, Reveal, FooterLogo, FeatureVideo, WorkCarousel, ServiceStack, Analytics, ScrollFx.
+- FAQ (`Faq.tsx`) uses `<details>`, so it needs no JavaScript. Client components (`"use client"`) only where there is state, pointer/scroll logic or URL params: Header, MorphLogo, Hero, CleverCut, Showreel, Testimonials, Contact, ContactFromParams, Reveal, FooterLogo, FeatureVideo, WorkCarousel, ServiceStack, Analytics, ScrollFx.
 - `ScrollFx` (in the layout) is the one scroll listener for: the top progress bar, `[data-parallax]` background layers (`.parallax-layer`), `[data-scroll-words]` word-by-word highlight (`ScrollWords`), and `html.footer-in` for the footer reveal.
 - Analytics: Google Tag Manager container `site.gtmId` (content.ts), loaded after hydration by `Analytics` in the layout (plus the `<noscript>` iframe). GA4 is configured inside GTM, not in code. Custom events go through `track()` in `src/lib/analytics.ts` (dataLayer push): `generate_lead` (contact form sent), `contact_click` (tel/mailto/WhatsApp links, method param), `video_sound_on`. Each needs a Custom Event trigger + GA4 Event tag in GTM. Empty `gtmId` = no tracking.
 - Enquiry form (client's choice: name, phone number and business details only) POSTs `FormData` to `/api/contact`, which sends it with Resend using `RESEND_API_KEY` (secret), `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. Fields: name, phone, business (required), service (hidden, optional: set from `/contact?service=<slug>`), bot-field honeypot. Keep them in sync between `Contact.tsx` and the route.

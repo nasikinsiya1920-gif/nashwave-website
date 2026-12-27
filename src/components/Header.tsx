@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks, routes, ui } from "@/lib/content";
 import { MENU_EVENT } from "@/lib/events";
+import ChatButton from "./Chat";
 
 /**
  * Site header. On the homepage the logo is the scroll-morphing <MorphLogo /> (rendered by the page),
@@ -137,6 +138,7 @@ export default function Header() {
           >
             {ui.enquire}
           </Link>
+          <ChatButton className="mt-3 w-full" />
         </nav>
       )}
     </>

@@ -87,7 +87,7 @@ export default function ServiceStack({
         </Reveal>
         <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
           <Title asPage={asPage} className="display-title services-title">
-            {servicesSection.title.map((line, i) => (
+            {(asPage ? servicesSection.pageTitle : servicesSection.title).map((line, i) => (
               <Reveal key={line} as="span" variant="line" delay={i * 110}>
                 {line}
               </Reveal>

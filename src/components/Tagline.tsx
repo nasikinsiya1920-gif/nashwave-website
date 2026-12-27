@@ -1,5 +1,6 @@
 import { taglineSection as copy } from "@/lib/content";
 import Reveal from "./Reveal";
+import ChatButton from "./Chat";
 
 /**
  * Homepage band under the hero: "Turn the Tide. Move the Business." with a one-line intro and the
@@ -11,7 +12,7 @@ export default function Tagline() {
     <section className="relative overflow-hidden bg-deep px-5 py-16 text-white md:px-10 md:py-20 lg:px-16">
       <div className="digital-grid absolute inset-0 opacity-15" />
       <div className="tagline-band relative mx-auto max-w-[1400px]">
-        <h1 className="tagline-title">
+        <h2 className="tagline-title">
           <Reveal as="span" variant="line" className="block">
             {copy.line1}
           </Reveal>
@@ -24,7 +25,7 @@ export default function Tagline() {
             {copy.line2}
             <span className="ripple-dot">.</span>
           </Reveal>
-        </h1>
+        </h2>
         <Reveal delay={220}>
           <p className="text-base leading-7 text-white/70 md:text-lg md:leading-8">
             {copy.intro}
@@ -33,9 +34,7 @@ export default function Tagline() {
             <a href="#contact" className="btn-accent">
               {copy.primaryCta}
             </a>
-            <a href="#services" className="btn-outline">
-              {copy.secondaryCta}
-            </a>
+            <ChatButton />
           </div>
         </Reveal>
       </div>

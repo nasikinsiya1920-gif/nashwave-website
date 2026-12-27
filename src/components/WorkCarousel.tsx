@@ -123,7 +123,7 @@ export default function WorkCarousel({
                 const picture = item.image ? (
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={copy.imageAlt(item.title, item.category)}
                     width={1600}
                     height={1000}
                     sizes="(min-width: 1024px) 70vw, (min-width: 768px) 75vw, 88vw"

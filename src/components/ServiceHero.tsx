@@ -3,6 +3,7 @@ import Link from "next/link";
 import { routes, servicePages, type Service } from "@/lib/content";
 import { Breadcrumbs, PAGE_TOP } from "./ui";
 import Reveal from "./Reveal";
+import ChatButton from "./Chat";
 
 /**
  * Dark opening section of a service detail page: breadcrumbs, the service name, a big statement
@@ -26,17 +27,17 @@ export default function ServiceHero({ service }: { service: Service }) {
       <div className="digital-grid absolute inset-0 opacity-20" />
       <div className="relative mx-auto max-w-[1400px]">
         <Breadcrumbs current={service.title} />
-        <Reveal
-          as="p"
-          className="mt-14 text-[13px] font-bold uppercase tracking-[.2em] text-coral-soft"
-        >
-          {service.number} · {service.title}
-        </Reveal>
-        <h1 className="service-statement mt-6 max-w-5xl">
+        {/* The h1 is the service + city (what people search for); the big statement sits under it. */}
+        <h1 className="mt-14 text-[13px] font-bold uppercase tracking-[.2em] text-coral-soft">
+          <Reveal as="span">
+            {service.number} · {page?.heading ?? service.title}
+          </Reveal>
+        </h1>
+        <p className="service-statement mt-6 max-w-5xl">
           <Reveal as="span" variant="line" delay={80}>
             {page?.statement ?? service.title}
           </Reveal>
-        </h1>
+        </p>
         <Reveal
           as="p"
           delay={220}
@@ -45,10 +46,11 @@ export default function ServiceHero({ service }: { service: Service }) {
           {page?.body ?? service.copy}
         </Reveal>
         {page && (
-          <Reveal delay={320} className="mt-10">
+          <Reveal delay={320} className="mt-10 flex flex-wrap gap-3">
             <Link href={routes.contactFor(service.slug)} className="btn-accent">
               {page.cta}
             </Link>
+            <ChatButton topic={page.chatTopic} />
           </Reveal>
         )}
       </div>
