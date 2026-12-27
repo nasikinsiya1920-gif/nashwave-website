@@ -906,6 +906,11 @@ export const starterPlans = {
       includes: ["Quotes, stock, orders or CRM", "Dashboards for your numbers", "Works in the browser"],
     },
   ],
+  /** Service pages show only that service's plan, under this heading. */
+  serviceLabel: "Starter package",
+  serviceTitle: ["Start from here."],
+  serviceIntro:
+    "A clear starting price for this service. Tell us about your business and we will confirm the final quote for your scope of work.",
   fromLabel: "Starting from",
   cta: "Enquire now",
   note: "*Prices are subject to the actual scope of work.",

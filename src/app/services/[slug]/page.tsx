@@ -4,6 +4,7 @@ import FinalCta from "@/components/FinalCta";
 import ServiceHero from "@/components/ServiceHero";
 import ServiceIncludes from "@/components/ServiceIncludes";
 import ServiceShowcase from "@/components/ServiceShowcase";
+import StarterPlans from "@/components/StarterPlans";
 import Services from "@/components/Services";
 import WhyUs from "@/components/WhyUs";
 import WorkCarousel from "@/components/WorkCarousel";
@@ -81,6 +82,11 @@ export default async function ServicePage({ params }: Props) {
       <ServiceHero service={service} />
       <ServiceShowcase slug={slug} />
       <ServiceIncludes items={service.includes} />
+      <StarterPlans
+        slug={slug}
+        ctaHref={routes.contactFor(slug)}
+        className="border-t border-plum/15 bg-sand"
+      />
       {work.length > 0 && (
         <WorkCarousel
           items={work}
