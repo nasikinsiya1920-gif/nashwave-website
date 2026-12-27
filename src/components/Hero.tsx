@@ -10,35 +10,51 @@ export default function Hero() {
   const [cursorVisible, setCursorVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [soundOn, setSoundOn] = useState(false);
 
-  // The wave sound (off until the visitor turns it on) fades with the hero: full while it is on
-  // screen, silent once it has scrolled away, and back again when you return.
+  // Calm wave sound, on by default and quiet. Browsers only allow sound after the visitor's first
+  // tap, click or key press, so it tries to start straight away and otherwise starts on that first
+  // interaction. It fades with the hero: full (still mild) while it is on screen, silent and paused
+  // once it has scrolled away, back again when you return. The file itself is mixed quietly because
+  // iPhones ignore the volume setting.
   useEffect(() => {
-    if (!soundOn) return;
     const audio = audioRef.current;
     const section = sectionRef.current;
     if (!audio || !section) return;
     let frame = 0;
+    let unlocked = false;
     const level = () => {
       const r = section.getBoundingClientRect();
       const visible = Math.min(Math.max(r.bottom / r.height, 0), 1);
-      audio.volume = 0.6 * visible;
+      audio.volume = 0.5 * visible;
       if (visible === 0) audio.pause();
-      else if (audio.paused) audio.play().catch(() => {});
+      else if (audio.paused)
+        audio
+          .play()
+          .then(() => (unlocked = true))
+          .catch(() => {});
     };
     const schedule = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(level);
     };
+    const gestures = ["pointerdown", "keydown", "touchend"] as const;
+    const onGesture = () => {
+      if (unlocked) return;
+      level();
+      gestures.forEach((g) => window.removeEventListener(g, onGesture));
+    };
+    gestures.forEach((g) =>
+      window.addEventListener(g, onGesture, { passive: true }),
+    );
     level();
     window.addEventListener("scroll", schedule, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
+      gestures.forEach((g) => window.removeEventListener(g, onGesture));
       window.removeEventListener("scroll", schedule);
       audio.pause();
     };
-  }, [soundOn]);
+  }, []);
 
   return (
     <section
@@ -77,25 +93,7 @@ export default function Hero() {
         ))}
       </p>
       {heroSound.src && (
-        <>
-          <audio ref={audioRef} src={heroSound.src} loop preload="none" />
-          <button
-            type="button"
-            className={`hero-sound ${soundOn ? "is-on" : ""}`}
-            aria-pressed={soundOn}
-            onClick={() => setSoundOn((on) => !on)}
-            onPointerEnter={() => setCursorVisible(false)}
-            onPointerLeave={() => setCursorVisible(true)}
-          >
-            <span className="hero-sound-bars" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
-            </span>
-            {soundOn ? heroSound.off : heroSound.on}
-          </button>
-        </>
+        <audio ref={audioRef} src={heroSound.src} loop preload="auto" />
       )}
       <div
         ref={cursorRef}

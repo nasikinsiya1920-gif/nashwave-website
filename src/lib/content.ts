@@ -811,14 +811,13 @@ export const brandVideo = {
 };
 
 /**
- * Calm wave sound for the homepage hero. Browsers never autoplay sound, so visitors turn it on
- * with the small button in the hero; it fades out when the hero scrolls away. `waves-calm.mp3` is a
- * generated stand-in loop: replace it with the final sound file. Empty = the button is hidden.
+ * Calm wave sound for the homepage hero: on by default and quiet (starts on the visitor's first
+ * tap, click or key press, since browsers block sound before that), fading out as the hero scrolls
+ * away. `waves-calm.mp3` is a generated stand-in loop: replace it with the final sound file
+ * (keep it quietly mixed). Empty = no sound.
  */
 export const heroSound = {
   src: "/assets/audio/waves-calm.mp3",
-  on: "Wave sound on",
-  off: "Wave sound off",
 };
 
 export const productsPage = {
