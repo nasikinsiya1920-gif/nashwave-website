@@ -3,46 +3,46 @@
 import Image from "next/image";
 import { FormEvent, useState } from "react";
 import {
+  addressLabel,
+  chat,
   contactSection as copy,
+  fullAddress,
   getService,
-  services,
+  mapsLink,
   site,
 } from "@/lib/content";
 import { track } from "@/lib/analytics";
 import DirectContacts from "./DirectContacts";
 import { Label, PAGE_TOP, SocialLinks, Title } from "./ui";
 import Reveal from "./Reveal";
+import StarterPlans from "./StarterPlans";
+import ChatButton from "./Chat";
 
 /**
- * Contact form. Submissions are POSTed to /api/contact (src/app/api/contact/route.ts),
- * which emails them via Resend.
- * Keep the field names (name, email, company, service, message, bot-field) in sync with that route.
- * Several services can be chosen; they are sent as one comma-separated `service` field.
+ * Enquiry form: name, phone number and business details, nothing else. Submissions are POSTed to
+ * /api/contact (src/app/api/contact/route.ts), which emails them via Resend.
+ * Keep the field names (name, phone, business, service, bot-field) in sync with that route.
  *
- * `serviceSlugs` pre-selects services (used by /contact?service=<slug> or ?service=<slug>,<slug>).
+ * `serviceSlugs` (from /contact?service=<slug>, used by the service pages) is not shown: it is sent
+ * along in a hidden `service` field so the email says which page the enquiry came from.
  */
 export default function Contact({
   asPage = false,
   serviceSlugs = [],
+  plans = false,
 }: {
   asPage?: boolean;
   serviceSlugs?: string[];
+  /** Homepage: show the starter plans at the top of this section, above the form. */
+  plans?: boolean;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
-  const [selected, setSelected] = useState<string[]>(() =>
-    serviceSlugs
-      .map((slug) => getService(slug)?.title)
-      .filter((t): t is string => Boolean(t)),
-  );
-  const options = [...services.map((s) => s.title), copy.fields.serviceUnsure];
-  const available = options.filter((o) => !selected.includes(o));
-  const add = (title: string) =>
-    title &&
-    setSelected((cur) => (cur.includes(title) ? cur : [...cur, title]));
-  const remove = (title: string) =>
-    setSelected((cur) => cur.filter((t) => t !== title));
+  const fromServices = serviceSlugs
+    .map((slug) => getService(slug)?.title)
+    .filter(Boolean)
+    .join(", ");
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -54,7 +54,7 @@ export default function Contact({
       setStatus("sent");
       track("generate_lead", {
         form: "contact",
-        services: String(data.get("service") ?? ""),
+        services: fromServices,
       });
     } catch {
       setStatus("error");
@@ -63,10 +63,19 @@ export default function Contact({
 
   return (
     <section
-      id="contact"
+      id={plans ? "plans" : "contact"}
       className={`scroll-mt-20 bg-ink px-5 py-16 md:py-20 text-white md:px-10 lg:px-16 lg:py-36 ${asPage ? PAGE_TOP : ""}`}
     >
-      <div className="mx-auto max-w-[1400px]">
+      {plans && (
+        <div className="mb-20 border-b border-white/10 pb-20 lg:mb-28 lg:pb-28">
+          {/* "Enquire now" on each plan jumps to the form just below. */}
+          <StarterPlans embedded ctaHref="#contact" />
+        </div>
+      )}
+      <div
+        id={plans ? "contact" : undefined}
+        className="mx-auto max-w-[1400px] scroll-mt-24"
+      >
         <Reveal>
           <Label light>{copy.label}</Label>
         </Reveal>
@@ -115,82 +124,42 @@ export default function Contact({
                     <input name="name" required autoComplete="name" />
                   </label>
                   <label className="field">
-                    <span>{copy.fields.email}</span>
+                    <span>{copy.fields.phone}</span>
                     <input
-                      name="email"
+                      name="phone"
                       required
-                      type="email"
-                      autoComplete="email"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      minLength={7}
+                      maxLength={20}
                     />
                   </label>
-                  <label className="field">
-                    <span>{copy.fields.company}</span>
-                    <input
-                      name="company"
-                      required
-                      autoComplete="organization"
-                    />
-                  </label>
-                  <div className="field">
-                    <label htmlFor="service-picker">
-                      <span>{copy.fields.service}</span>
-                    </label>
-                    {/* The picker has no name: the chosen services are submitted via the hidden input.
-                      It is `required` only while nothing is chosen, so the browser blocks an empty submit. */}
-                    <select
-                      id="service-picker"
-                      value=""
-                      required={selected.length === 0}
-                      disabled={available.length === 0}
-                      onChange={(e) => add(e.target.value)}
-                    >
-                      <option value="" disabled>
-                        {selected.length
-                          ? copy.fields.serviceAddAnother
-                          : copy.fields.servicePlaceholder}
-                      </option>
-                      {available.map((title) => (
-                        <option key={title} value={title}>
-                          {title}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      type="hidden"
-                      name="service"
-                      value={selected.join(", ")}
-                    />
-                  </div>
-                  {selected.length > 0 && (
-                    <ul
-                      aria-label={copy.fields.serviceSelectedLabel}
-                      className="flex flex-wrap gap-2 md:col-span-2"
-                    >
-                      {selected.map((title) => (
-                        <li key={title} className="service-chip">
-                          {title}
-                          <button
-                            type="button"
-                            onClick={() => remove(title)}
-                            aria-label={`${copy.fields.serviceRemove} ${title}`}
-                          >
-                            <span aria-hidden="true">×</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
                   <label className="field md:col-span-2">
-                    <span>{copy.fields.message}</span>
-                    <textarea name="message" required rows={4} />
+                    <span>{copy.fields.business}</span>
+                    <textarea
+                      name="business"
+                      required
+                      rows={4}
+                      placeholder={copy.fields.businessHint}
+                    />
                   </label>
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="btn-accent justify-self-start md:col-span-2"
-                  >
-                    {status === "sending" ? copy.sending : copy.submit}
-                  </button>
+                  {fromServices && (
+                    <input type="hidden" name="service" value={fromServices} />
+                  )}
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-4 md:col-span-2">
+                    <button
+                      type="submit"
+                      disabled={status === "sending"}
+                      className="btn-accent"
+                    >
+                      {status === "sending" ? copy.sending : copy.submit}
+                    </button>
+                    <span className="flex flex-wrap items-center gap-3 text-sm text-white/55">
+                      {chat.note}
+                      <ChatButton topic={fromServices || undefined} />
+                    </span>
+                  </div>
                   {status === "error" && (
                     <p
                       role="alert"
@@ -213,6 +182,17 @@ export default function Contact({
                 className="tap-link mt-9 text-2xl font-semibold text-coral-soft"
               >
                 {site.email}
+              </a>
+              <a
+                href={mapsLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 block max-w-xs text-sm leading-6 text-white/60 hover:text-coral-soft"
+              >
+                <span className="block text-[12px] font-bold uppercase tracking-[.2em] text-white/40">
+                  {addressLabel}
+                </span>
+                {fullAddress}
               </a>
               <DirectContacts />
               <SocialLinks className="mt-12 flex gap-6 text-[12px] font-bold uppercase tracking-[.17em] text-white/60" />

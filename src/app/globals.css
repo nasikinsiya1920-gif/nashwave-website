@@ -50,6 +50,13 @@
   line-height: 0.9;
   letter-spacing: -0.065em;
 }
+/* Service page opening statement: a sentence, so smaller than a section title and allowed to wrap. */
+.service-statement {
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
 .display-title em {
   color: var(--color-plum);
   font-style: normal;
@@ -328,141 +335,26 @@ html.menu-open body {
   overflow: hidden;
 }
 
-/* ---------- Tagline: pinned "parting" scroll scene (homepage) ---------- */
-/* The section is taller than the screen; .tagline-pin sticks while it scrolls past.
-   --part (0→1) slides the two phrases out left/right, --reveal (0→1) brings the description in.
-   Both are written by Tagline.tsx from the scroll position. */
-.tagline-stage {
-  --part: 0;
-  --reveal: 0;
-  /* 190vh: ~0.9 screen of scrolling drives the whole scene (parting, then the description). */
-  height: 190vh;
-  height: 190svh;
-}
-.tagline-pin {
-  position: sticky;
-  top: 0;
+/* ---------- Tagline: compact "Turn the Tide" band (homepage, between hero and brand video) ---------- */
+.tagline-band {
   display: grid;
-  height: 100vh;
-  height: 100svh;
-  place-items: center;
-  overflow: hidden;
-  padding: 76px 20px 0;
+  gap: 28px;
+  align-items: end;
 }
-.tagline-pin > * {
-  grid-area: 1 / 1;
-}
-.tagline-split {
-  position: relative;
-  display: grid;
-  width: 100%;
-  /* Sit in the upper part of the pinned screen (not dead centre) so there is no big empty gap
-     between the hero and the headline when it scrolls into view. */
-  align-self: start;
-  margin-top: 14svh;
-  font-size: clamp(1.75rem, min(10.4vw, 14vh), 5.5rem);
+.tagline-title {
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.06em;
-  text-align: center;
-  white-space: nowrap;
-  pointer-events: none;
 }
-.tagline-half {
-  display: block;
-  opacity: calc(1 - var(--part) * 0.6);
-  will-change: transform;
-}
-/* Phones & tablets: two stacked lines, each slides fully off its side. */
-.tagline-half--left {
-  transform: translateX(calc(var(--part) * -110vw));
-}
-.tagline-half--right {
-  transform: translateX(calc(var(--part) * 110vw));
-}
-/* Wide screens: one line, parted exactly at the centre of the screen. */
 @media (min-width: 1024px) {
-  .tagline-split {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2.2vw;
-    font-size: 5.7vw;
-    line-height: 1;
+  .tagline-band {
+    grid-template-columns: auto minmax(0, 34rem);
+    justify-content: space-between;
+    gap: 64px;
   }
-  .tagline-half--left {
-    text-align: right;
-    transform: translateX(calc(var(--part) * -60vw));
-  }
-  .tagline-half--right {
-    text-align: left;
-    transform: translateX(calc(var(--part) * 60vw));
-  }
-}
-.tagline-cue {
-  align-self: end;
-  margin-bottom: 40px;
-  display: inline-flex;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  opacity: calc(1 - var(--part) * 3);
-}
-.tagline-reveal {
-  position: relative;
-  max-width: 760px;
-  text-align: center;
-  opacity: var(--reveal);
-  transform: translateY(calc((1 - var(--reveal)) * 60px));
-  pointer-events: none;
-}
-.tagline-reveal.is-revealed {
-  pointer-events: auto;
-}
-/* Keyboard users tabbing into the buttons always see them. */
-.tagline-reveal:focus-within {
-  opacity: 1;
-  transform: none;
-}
-/* Static layout (no pinning, no parting): reduced motion, phones and short landscape screens.
-   The headline, description and buttons simply flow with normal section spacing.
-   Keep this media query in sync with STATIC_QUERY in Tagline.tsx. */
-@media (prefers-reduced-motion: reduce),
-  (max-width: 767px),
-  (max-height: 500px) {
-  .tagline-stage {
-    height: auto;
-  }
-  .tagline-pin {
-    position: relative;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 32px;
-    padding: 64px 20px;
-  }
-  .tagline-split {
-    margin-top: 0;
-  }
-  .tagline-half {
-    opacity: 1;
-    transform: none;
-  }
-  .tagline-reveal {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  .tagline-cue {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 501px) {
-  .tagline-pin {
-    min-height: 100svh;
-    padding: 120px 20px 80px;
+  .tagline-title {
+    font-size: clamp(3.5rem, 5.4vw, 5.25rem);
   }
 }
 
@@ -506,33 +398,11 @@ html.menu-open body {
     transform: translateX(-50%);
   }
 }
-.tagline-dot-cursor {
-  position: fixed;
-  z-index: 40;
-  width: 12px;
-  height: 12px;
-  border: 2px solid white;
-  border-radius: 50%;
-  pointer-events: none;
-  background: var(--color-coral);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.5);
-  box-shadow: 0 0 0 6px rgba(255, 78, 82, 0.12);
-  transition:
-    opacity 0.15s,
-    transform 0.15s;
-}
-.tagline-dot-cursor.is-visible {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
 @media (hover: none), (max-width: 1023px) {
-  .hero-logo-stage,
-  .tagline-stage {
+  .hero-logo-stage {
     cursor: auto;
   }
-  .hero-cursor,
-  .tagline-dot-cursor {
+  .hero-cursor {
     display: none;
   }
 }
@@ -651,6 +521,404 @@ html.reveal-ready .reveal--pop:not(.is-in) {
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* ---------- Service stack (ServiceStack.tsx): sticky cards that slide over each other ---------- */
+.service-stack {
+  /* --stack-top: where the first card sticks (below the fixed header). --tab: the strip of each
+     covered card that stays visible. Cards share one height, so the last one still fits on screen. */
+  --stack-top: 92px;
+  --tab: 64px;
+  --card-h: max(440px, calc(100svh - var(--stack-top) - 3 * var(--tab) - 20px));
+  display: grid;
+  gap: 8vh;
+  padding-bottom: 8vh;
+}
+/* Each card reserves room below it for the tabs of the cards after it, so when the stack reaches
+   the end of the section all cards leave together (otherwise the last card would start moving
+   first and slide over the tab of the one before it). --n = number of cards. */
+@media (min-width: 768px) {
+  .service-stack {
+    --stack-top: 100px;
+    --tab: 76px;
+    --card-h: min(
+      660px,
+      max(460px, calc(100svh - var(--stack-top) - 3 * var(--tab) - 24px))
+    );
+  }
+}
+.stack-card {
+  position: sticky;
+  top: calc(var(--stack-top) + var(--i) * var(--tab));
+  display: flex;
+  height: var(--card-h);
+  margin-bottom: calc((var(--n) - 1 - var(--i)) * var(--tab));
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 28px;
+  transform: scale(calc(1 - var(--depth, 0) * 0.03));
+  transform-origin: 50% 0;
+  box-shadow: 0 -18px 40px -24px
+    color-mix(in srgb, var(--color-ink) 45%, transparent);
+  will-change: transform;
+}
+.stack-card--coral {
+  color: white;
+  background: var(--color-coral);
+  --accent: var(--color-plum);
+  --muted: color-mix(in srgb, white 82%, transparent);
+  --rule: color-mix(in srgb, var(--color-plum) 70%, transparent);
+}
+.stack-card--sand {
+  color: var(--color-plum);
+  background: var(--color-sand-deep);
+  --accent: var(--color-coral);
+  --muted: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  --rule: var(--color-coral);
+}
+.stack-card--plum {
+  color: white;
+  background: var(--color-plum);
+  --accent: var(--color-coral-soft);
+  --muted: color-mix(in srgb, white 78%, transparent);
+  --rule: var(--color-coral);
+}
+.stack-card--white {
+  color: var(--color-plum);
+  background: white;
+  border: 1px solid color-mix(in srgb, var(--color-plum) 12%, transparent);
+  --accent: var(--color-coral);
+  --muted: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  --rule: var(--color-coral);
+}
+.stack-tab {
+  display: flex;
+  height: var(--tab);
+  flex: none;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+@media (min-width: 768px) {
+  .stack-tab {
+    gap: 22px;
+    padding: 0 36px;
+  }
+}
+.stack-num {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.stack-tab h3 {
+  flex: 1;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.stack-explore {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.stack-explore:hover {
+  color: var(--color-ink);
+  background: var(--color-coral-soft);
+}
+.stack-body {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  gap: 28px;
+  padding: 20px 20px 24px;
+  /* Content fades out as the next card covers it, so only the tab reads. */
+  opacity: calc(1 - var(--cover, 0) * 1.4);
+}
+@media (min-width: 768px) {
+  .stack-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    gap: 40px;
+    padding: 32px 36px 36px;
+  }
+}
+.stack-main {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.stack-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, min(4.2vw, 6.4vh), 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.stack-title em {
+  display: block;
+  color: var(--accent);
+  font-style: normal;
+}
+.stack-card--coral .stack-title em {
+  color: var(--color-plum);
+}
+.stack-lead {
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.stack-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.stack-platforms li {
+  padding: 5px 14px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.stack-subhead {
+  margin-top: 22px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.stack-card--coral .stack-subhead {
+  color: var(--color-plum);
+}
+.stack-list {
+  display: grid;
+  gap: 6px 28px;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+@media (min-width: 640px) {
+  .stack-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.stack-list li {
+  position: relative;
+  padding-left: 18px;
+}
+.stack-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 9px;
+  height: 2px;
+  background: var(--rule);
+}
+.stack-aims {
+  display: grid;
+  gap: 10px 24px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+@media (min-width: 640px) {
+  .stack-aims {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  }
+}
+.stack-aims li {
+  padding-top: 10px;
+  border-top: 2px solid var(--rule);
+}
+.stack-visual {
+  display: none;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-sand);
+}
+@media (min-width: 768px) {
+  .stack-visual {
+    display: block;
+  }
+}
+/* Photos fill the frame (kept to the upper part, where the faces and the wave are); cut-out
+   artwork with a transparent background sits whole on the card. */
+.stack-visual--cover img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.stack-visual--contain {
+  background: transparent;
+}
+.stack-visual--contain img {
+  object-fit: contain;
+}
+.stack-statements {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+/* Phones: one column, rows sized to their content (never squeezed into each other). */
+@media (max-width: 767px) {
+  .stack-body {
+    align-content: start;
+    grid-auto-rows: max-content;
+    gap: 18px;
+  }
+  .stack-statements .stack-subhead {
+    display: none;
+  }
+  .stack-statements ul {
+    gap: 8px;
+    margin-top: 0;
+  }
+  .stack-statements li {
+    padding-top: 8px;
+    font-size: 17px;
+  }
+}
+/* Short phones: the Website card's statements don't fit under its list, so they are left out. */
+@media (max-width: 767px) and (max-height: 780px) {
+  .stack-statements {
+    display: none;
+  }
+}
+.stack-statements .stack-subhead {
+  margin-top: 0;
+}
+.stack-statements ul {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.stack-statements li {
+  padding-top: 12px;
+  border-top: 2px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+/* Short screens: slimmer tabs and no secondary list, so every card's content fits. */
+@media (max-height: 800px), (max-width: 767px) and (max-height: 860px) {
+  .service-stack {
+    --tab: 56px;
+    --stack-top: 88px;
+  }
+  .stack-aims-block {
+    display: none;
+  }
+  .stack-lead {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  .stack-platforms {
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .stack-platforms li {
+    padding: 3px 10px;
+    font-size: 13px;
+  }
+  .stack-subhead {
+    margin-top: 16px;
+  }
+  .stack-body {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .stack-list {
+    gap: 4px 28px;
+    line-height: 1.28;
+  }
+}
+@media (min-width: 768px) and (max-height: 800px) {
+  .service-stack {
+    --tab: 64px;
+    --stack-top: 92px;
+    --card-h: max(
+      400px,
+      calc(100svh - var(--stack-top) - 3 * var(--tab) - 20px)
+    );
+  }
+}
+/* Very short screens (small or landscape phones): a plain list, no sticking. */
+@media (max-height: 560px), (max-width: 767px) and (max-height: 699px) {
+  .stack-card {
+    position: relative;
+    top: auto;
+    height: auto;
+    transform: none;
+  }
+  .stack-body {
+    opacity: 1;
+  }
+  .stack-aims-block {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-card {
+    transform: none;
+    will-change: auto;
+  }
+  .stack-body {
+    opacity: 1;
+  }
+}
+
+/* ---------- Service page: end-to-end showcase picture ---------- */
+.showcase-strip {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.showcase-strip img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 300px;
+  border-radius: 20px;
+}
+@media (min-width: 768px) {
+  .showcase-strip {
+    overflow: visible;
+  }
+  .showcase-strip img {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+  }
+}
+.showcase-part {
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-plum) 25%, transparent);
+  border-radius: 999px;
+  color: var(--color-plum);
+  font-size: 15px;
+  font-weight: 600;
 }
 
 /* ---------- Services ---------- */
@@ -852,6 +1120,10 @@ html.reveal-ready .reveal--pop:not(.is-in) {
     height: auto;
     object-fit: cover;
   }
+  /* Films with captions in the picture (the brand film) stay uncropped. */
+  .feature-video--full video {
+    aspect-ratio: auto;
+  }
 }
 /* Desktop/tablet: edge to edge (the scroll zoom ends with square corners). */
 @media (min-width: 768px) {
@@ -915,6 +1187,325 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   }
   .feature-video-btn:focus-visible {
     opacity: 1;
+  }
+}
+
+/* ---------- CleverCut: homepage star product ---------- */
+.clevercut {
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 85% 50%,
+      color-mix(in srgb, var(--color-coral) 18%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--color-plum) 55%, var(--color-ink)),
+      var(--color-ink)
+    );
+}
+.clevercut-feature {
+  position: relative;
+  padding-left: 30px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.clevercut-feature::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 2px;
+  width: 14px;
+  height: 8px;
+  border-bottom: 2px solid var(--color-coral-soft);
+  border-left: 2px solid var(--color-coral-soft);
+  transform: rotate(-45deg);
+}
+.clevercut-stat {
+  color: var(--color-coral-soft);
+  font-family: var(--font-sora);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+/* Phone-shaped frame for the vertical (9:16) intro video. */
+.clevercut-phone {
+  position: relative;
+  width: min(78vw, 340px, calc((100svh - 140px) * 9 / 16));
+  min-width: 220px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 6px solid rgba(255, 255, 255, 0.12);
+  border-radius: 36px;
+  background: var(--color-ink);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7);
+}
+.clevercut-phone video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+.clevercut-sound {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--color-ink);
+  background: var(--color-coral);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* ---------- Chat with us (WhatsApp with Insiya) ---------- */
+.chat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    transform 0.25s,
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.chat-btn--solid,
+.chat-btn--outline {
+  padding: 15px 22px;
+  border-radius: 999px;
+}
+.chat-btn--solid {
+  color: white;
+  background: var(--color-teal);
+}
+.chat-btn--solid:hover {
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--color-teal) 80%, white);
+}
+.chat-btn--outline {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+}
+.chat-btn--outline:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-coral-soft);
+  color: var(--color-coral-soft);
+}
+.chat-btn--link {
+  gap: 6px;
+  color: var(--color-plum);
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-plum) 35%, transparent);
+  text-underline-offset: 4px;
+}
+.chat-btn--link:hover {
+  color: var(--color-coral);
+}
+/* Floating button, bottom right of every page: icon only on phones, with the label from tablets up. */
+.chat-float {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  min-width: 56px;
+  justify-content: center;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: white;
+  background: var(--color-teal);
+  /* Light ring so it stands out on dark sections too. */
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.35),
+    0 14px 34px -10px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.25s,
+    background 0.2s;
+}
+.chat-float:hover {
+  transform: translateY(-3px);
+  background: color-mix(in srgb, var(--color-teal) 80%, white);
+}
+.chat-float-label {
+  display: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .chat-float {
+    right: 24px;
+    bottom: 24px;
+    padding: 0 22px 0 16px;
+  }
+  .chat-float-label {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-btn:hover,
+  .chat-float:hover {
+    transform: none;
+  }
+}
+
+/* ---------- FAQ ---------- */
+.faq-item {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-plum) 15%, transparent);
+}
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item h3 {
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.faq-item summary:hover h3 {
+  color: var(--color-plum);
+}
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.faq-icon::before,
+.faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-coral);
+  transition: transform 0.25s;
+}
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+.faq-item[open] .faq-icon::after {
+  transform: rotate(0deg);
+}
+.faq-item p {
+  max-width: 46rem;
+  padding-bottom: 24px;
+  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* ---------- Starter plans (homepage) ---------- */
+.plan-card {
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 28px;
+  border: 1px solid color-mix(in srgb, var(--color-plum) 14%, transparent);
+  border-radius: 1.5rem;
+  background: white;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--color-plum) 45%, transparent);
+}
+.plan-card > ul {
+  margin-bottom: 28px;
+}
+.plan-tag {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--color-plum);
+  background: color-mix(in srgb, var(--color-plum) 8%, transparent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+/* Wide screens (one row of four): names take two lines' space so the prices line up. */
+@media (min-width: 1280px) {
+  .plan-name {
+    min-height: 2.5em;
+  }
+}
+.plan-price {
+  color: var(--color-plum);
+  font-family: var(--font-sora);
+  font-size: clamp(2.2rem, 3.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.plan-star {
+  margin-left: 2px;
+  color: var(--color-coral);
+  font-size: 1.5rem;
+  font-weight: 700;
+  vertical-align: top;
+}
+.plan-period {
+  display: block;
+  margin-top: 6px;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  font-size: 15px;
+  font-weight: 600;
+}
+.plan-item {
+  position: relative;
+  padding-left: 22px;
+}
+.plan-item::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-coral);
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-card:hover {
+    transform: none;
   }
 }
 
@@ -1094,208 +1685,6 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   transform: translate(-32px, -32px) rotate(-90deg);
 }
 
-/* ---------- Approach: "Process" board ---------- */
-/* Mobile / tablet / touch first: a stacked list with one vertical line through the badges.
-   The scattered flow-chart layout is switched on below for wide screens with a mouse. */
-.process-micro {
-  color: color-mix(in srgb, var(--color-ink) 70%, transparent);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.process-board {
-  position: relative;
-  margin-top: 36px;
-}
-@media (min-width: 768px) {
-  .process-board {
-    margin-top: 64px;
-  }
-}
-.process-lines {
-  display: none;
-}
-.process-line {
-  fill: none;
-  stroke: color-mix(in srgb, var(--color-ink) 40%, transparent);
-  stroke-width: 1;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  transition:
-    stroke 0.3s,
-    stroke-dashoffset 0.7s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.process-line.is-active {
-  stroke: var(--color-coral);
-}
-.process-steps {
-  position: relative;
-  display: grid;
-  gap: 20px;
-  padding-left: 44px;
-  list-style: none;
-}
-.process-steps::before {
-  position: absolute;
-  top: 12px;
-  bottom: 12px;
-  left: 15px;
-  width: 1px;
-  content: "";
-  background: color-mix(in srgb, var(--color-ink) 40%, transparent);
-}
-.process-card {
-  --tilt: -2deg;
-  position: relative;
-  border: 1px solid color-mix(in srgb, var(--color-ink) 35%, transparent);
-  border-radius: 22px;
-  padding: 18px 22px 22px;
-  background: rgba(255, 255, 255, 0.6);
-  outline: none;
-  transform: rotate(var(--tilt));
-  transition:
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s,
-    border-color 0.3s,
-    background 0.3s,
-    box-shadow 0.3s;
-}
-.process-card:nth-child(even) {
-  --tilt: 2deg;
-}
-.process-badge {
-  position: absolute;
-  top: 18px;
-  left: -44px;
-  display: flex;
-  width: 28px;
-  height: 28px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: var(--color-plum);
-  /* Opaque so the connector line passes behind it. */
-  background: color-mix(in srgb, var(--color-plum) 15%, var(--color-sand));
-  font-size: 12px;
-  font-weight: 700;
-  transition:
-    color 0.3s,
-    background 0.3s;
-}
-.process-eyebrow {
-  display: block;
-  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
-  font-size: 12px;
-}
-.process-step-title {
-  margin-top: 10px;
-  font-size: clamp(1.5rem, 2.6vw, 2.6rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-/* Description: always open in the stacked layout; collapses to 0 rows on desktop until active. */
-.process-desc {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.process-desc > div {
-  min-height: 0;
-  overflow: hidden;
-}
-.process-desc p {
-  padding-top: 12px;
-  color: color-mix(in srgb, var(--color-ink) 58%, transparent);
-  font-size: 16px;
-  line-height: 1.55;
-}
-.process-card.is-active,
-.process-card:focus-visible {
-  z-index: 5;
-  border-color: var(--color-plum);
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 24px 50px color-mix(in srgb, var(--color-plum) 14%, transparent);
-  transform: translateY(-6px) rotate(0deg);
-}
-.process-card.is-active .process-badge,
-.process-card:focus-visible .process-badge {
-  color: var(--color-ink);
-  background: var(--color-coral);
-}
-
-@media (min-width: 1024px) and (hover: hover) {
-  .process-board {
-    aspect-ratio: 16 / 9;
-    margin-top: 80px;
-  }
-  .process-lines {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-  }
-  .process-steps {
-    position: absolute;
-    inset: 0;
-    display: block;
-    padding: 0;
-  }
-  .process-steps::before {
-    content: none;
-  }
-  .process-card,
-  .process-card:nth-child(even) {
-    --tilt: var(--r);
-    position: absolute;
-    top: var(--y);
-    left: var(--x);
-    width: 30%;
-    padding: 26px 30px 32px;
-    border-radius: 26px;
-  }
-  .process-step-title {
-    margin-top: 14px;
-  }
-  .process-badge {
-    top: -14px;
-    right: -14px;
-    left: auto;
-  }
-  .process-desc {
-    grid-template-rows: 0fr;
-  }
-  .process-card.is-active .process-desc,
-  .process-card:focus-visible .process-desc {
-    grid-template-rows: 1fr;
-  }
-  .process-board.has-active .process-card:not(.is-active) {
-    opacity: 0.5;
-  }
-}
-
-/* Scroll-in: cards drop in one after another, then each line draws itself.
-   Only when JS can reveal them again, and never with reduced motion. */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .process-board:not(.is-visible) .process-card {
-    opacity: 0;
-    transform: translateY(-48px) rotate(0deg);
-  }
-  .process-board:not(.is-visible) .process-line {
-    stroke-dashoffset: 1;
-  }
-  .process-board.is-entering .process-card {
-    transition-delay: calc(var(--i) * 160ms);
-  }
-  .process-board.is-entering .process-line {
-    transition-delay: 0s, var(--d);
-  }
-}
-
 /* ---------- Clients ---------- */
 .marquee-track {
   animation: marquee 26s linear infinite;
@@ -1352,6 +1741,10 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding-bottom: 4px;
+}
+/* One project (some service pages): it takes the full width, nothing to scroll. */
+.work-track.work-track--single {
+  grid-auto-columns: min(100%, 1100px);
 }
 .work-track::-webkit-scrollbar {
   display: none;
@@ -1501,44 +1894,6 @@ html.reveal-ready .reveal--pop:not(.is-in) {
 }
 .field select:disabled {
   opacity: 0.45;
-}
-.service-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(255, 124, 114, 0.55);
-  border-radius: 999px;
-  padding: 7px 7px 7px 16px;
-  color: white;
-  background: rgba(255, 78, 82, 0.12);
-  font-size: 12px;
-  font-weight: 600;
-  animation: chip-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.service-chip button {
-  display: flex;
-  width: 22px;
-  height: 22px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 15px;
-  line-height: 1;
-  transition:
-    color 0.2s,
-    background 0.2s;
-}
-.service-chip button:hover {
-  color: var(--color-ink);
-  background: var(--color-coral);
-}
-@keyframes chip-in {
-  from {
-    opacity: 0;
-    transform: scale(0.85);
-  }
 }
 
 /* ---------- Footer ---------- */
@@ -1691,11 +2046,6 @@ html.footer-in .footer-reveal {
   .feature-video-btn {
     min-height: 52px;
   }
-}
-/* (no display here: the static tagline layout hides the cue) */
-.tagline-cue {
-  align-items: center;
-  min-height: 44px;
 }
 /* Touch screens have no hover: show the service cards' "See what's included" link. */
 @media (hover: none) {
@@ -1896,8 +2246,4 @@ html.footer-in .footer-reveal {
     var(--color-coral) 75%,
     var(--color-sand)
   );
-}
-/* Process cards drift in at different speeds (ScrollMotion sets --drift); separate from their tilt. */
-.process-card {
-  translate: 0 var(--drift, 0px);
 }

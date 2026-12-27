@@ -20,6 +20,8 @@ import { ui } from "@/lib/content";
 // Where the finished logo sits inside the video frame, so its last frame lines up with the SVG.
 // Video: 1920×364, final logo ink at x 382–1555, y 70–288. SVG: 1200×334, ink at x 17–1199, y 63–279.
 const VIDEO_BOX = { width: "161.2%", left: "-30.66%", top: "-2.25%" };
+// Seconds into the logo video from which the whole word is drawn (it holds until the loop ends at 4.6 s).
+const FULL_LOGO_FROM = 3.2;
 // The logo's height relative to its width (SVG viewBox 1200×334).
 const ASPECT = 334 / 1200;
 
@@ -80,10 +82,21 @@ export default function MorphLogo() {
       );
       setDocked(progress > 0.015);
 
-      // Only spend CPU on the video while it can be seen.
+      // The video loops (the word builds up letter by letter, then holds). It only loops while the
+      // logo sits big at the top. Once docking starts it holds the finished word, so the cross-fade
+      // into the header never shows a half-drawn logo; back at the top it loops again.
       if (video && !reduceMotion.matches) {
-        if (progress < 0.85 && video.paused) video.play().catch(() => {});
-        else if (progress >= 0.85 && !video.paused) video.pause();
+        if (progress < 0.02) {
+          if (video.paused) video.play().catch(() => {});
+        } else if (!video.paused || video.currentTime < FULL_LOGO_FROM) {
+          video.pause();
+          if (video.currentTime < FULL_LOGO_FROM && video.readyState > 0) {
+            video.currentTime = Math.max(
+              (video.duration || 4.6) - 0.15,
+              FULL_LOGO_FROM,
+            );
+          }
+        }
       }
     };
     const schedule = () => {
@@ -112,6 +125,8 @@ export default function MorphLogo() {
       else video.play().catch(() => {});
     }
     update();
+    // Page opened already scrolled down: jump to the finished word once the video can seek.
+    video?.addEventListener("loadedmetadata", schedule);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     window.addEventListener(MENU_EVENT, onMenu);
@@ -120,6 +135,7 @@ export default function MorphLogo() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       window.removeEventListener(MENU_EVENT, onMenu);
+      video?.removeEventListener("loadedmetadata", schedule);
     };
   }, []);
 

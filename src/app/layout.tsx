@@ -5,8 +5,10 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollFx from "@/components/ScrollFx";
 import ScrollMotion from "@/components/ScrollMotion";
-import { site } from "@/lib/content";
 import "./globals.css";
+import { FloatingChat } from "@/components/Chat";
+import JsonLd from "@/components/JsonLd";
+import { chat, mapsLink, services, site, starterPlans } from "@/lib/content";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -55,6 +57,66 @@ export const metadata: Metadata = {
   },
 };
 
+/**
+ * The business, for Google: name, logo, contact, location and the services with starting prices.
+ * Every page carries it; the homepage and service pages add their own FAQ/service details.
+ */
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#business`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/icon-512.png`,
+      image: `${site.url}${site.shareImage}`,
+      description: site.description,
+      slogan: site.tagline,
+      email: site.email,
+      telephone: `+${chat.whatsapp}`,
+      priceRange: "₹₹",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.address.street,
+        addressLocality: site.address.locality,
+        postalCode: site.address.postalCode,
+        addressRegion: site.region,
+        addressCountry: site.countryCode,
+      },
+      hasMap: mapsLink,
+      areaServed: site.areasServed.map((name) => ({ "@type": "City", name })),
+      sameAs: Object.values(site.social).filter(Boolean),
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: starterPlans.label,
+        itemListElement: starterPlans.plans.map((plan) => ({
+          "@type": "Offer",
+          url: `${site.url}/services/${plan.slug}`,
+          itemOffered: {
+            "@type": "Service",
+            name:
+              services.find((s) => s.slug === plan.slug)?.title ?? plan.name,
+          },
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            minPrice: Number(plan.price.replace(/\D/g, "")),
+            priceCurrency: "INR",
+          },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      publisher: { "@id": `${site.url}/#business` },
+      inLanguage: "en-IN",
+    },
+  ],
+};
+
 export const viewport: Viewport = {
   themeColor: "#061B24",
 };
@@ -65,7 +127,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${sora.variable}`}>
+    <html lang="en-IN" className={`${dmSans.variable} ${sora.variable}`}>
       <body>
         {site.gtmId && (
           <noscript>
@@ -83,6 +145,8 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <FloatingChat />
+        <JsonLd data={organizationJsonLd} />
       </body>
     </html>
   );

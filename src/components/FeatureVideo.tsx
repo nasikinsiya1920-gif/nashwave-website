@@ -1,22 +1,44 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { featureVideo as copy } from "@/lib/content";
+import { featureVideo } from "@/lib/content";
 import { track } from "@/lib/analytics";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+type VideoCopy = {
+  webm: string;
+  mp4: string;
+  poster: string;
+  label: string;
+  playSound: string;
+  soundOff: string;
+  playVideo: string;
+};
+
 /**
- * Homepage video right after "Turn the Tide": loops silently. Desktop/tablet: full width, edge to
+ * Full-width homepage video (the brand video after "Turn the Tide", and the film near the end): loops silently. Desktop/tablet: full width, edge to
  * edge, zooming into place as it scrolls in. Phones: 14:9 (cropped from the sides), gentler zoom.
  * With a mouse, the cursor over the video becomes a pill reading "Play sound" / "Sound off";
  * clicking toggles the sound. Touch and keyboard users get the same control as a corner button.
  * It only plays while on screen. With reduced motion it doesn't autoplay ("Play video" starts it).
- * Hidden until a video file is set in `featureVideo` (content.ts).
+ * Hidden until a video file is set (`brandVideo` / `featureVideo` in content.ts).
+ * `name` is sent with the video_sound_on analytics event.
  */
-export default function FeatureVideo() {
+export default function FeatureVideo({
+  copy = featureVideo,
+  name = "brand_film",
+  className = "pt-4",
+  fullFrame = false,
+}: {
+  copy?: VideoCopy;
+  name?: string;
+  className?: string;
+  /** Phones: show the whole 16:9 picture instead of the 14:9 crop (for films with on-screen text). */
+  fullFrame?: boolean;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const cursorRef = useRef<HTMLSpanElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
@@ -90,24 +112,24 @@ export default function FeatureVideo() {
     if (video.paused) {
       video.muted = false;
       setMuted(false);
-      track("video_sound_on", { video: "brand_film" });
+      track("video_sound_on", { video: name });
       video.play().catch(() => {});
       return;
     }
     video.muted = !video.muted;
     setMuted(video.muted);
-    if (!video.muted) track("video_sound_on", { video: "brand_film" });
+    if (!video.muted) track("video_sound_on", { video: name });
   };
 
   return (
     <section
       aria-label={copy.label}
-      className="overflow-hidden bg-deep px-5 pb-14 pt-4 md:px-0 md:pb-20 lg:pb-28"
+      className={`overflow-hidden bg-deep px-5 pb-14 md:px-0 md:pb-20 lg:pb-28 ${className}`}
     >
       <div>
         <div
           ref={frameRef}
-          className={`feature-video ${hover ? "is-hovering" : ""}`}
+          className={`feature-video ${fullFrame ? "feature-video--full" : ""} ${hover ? "is-hovering" : ""}`}
           onClick={toggle}
           onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
           onPointerLeave={() => setHover(false)}

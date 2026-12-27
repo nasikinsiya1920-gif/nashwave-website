@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks, routes, ui } from "@/lib/content";
 import { MENU_EVENT } from "@/lib/events";
+import ChatButton from "./Chat";
 
 /**
  * Site header. On the homepage the logo is the scroll-morphing <MorphLogo /> (rendered by the page),
@@ -13,6 +14,8 @@ import { MENU_EVENT } from "@/lib/events";
  */
 export default function Header() {
   const pathname = usePathname();
+  // "Enquire now" jumps to the form: on the homepage it is on the page itself.
+  const enquireHref = pathname === routes.home ? "#contact" : routes.contact;
   const isHome = pathname === routes.home;
   const [menu, setMenu] = useState(false);
 
@@ -38,9 +41,13 @@ export default function Header() {
     };
   }, [menu]);
 
-  const isActive = (match: string | null) => match !== null && (pathname === match || pathname.startsWith(`${match}/`));
+  const isActive = (match: string | null) =>
+    match !== null && (pathname === match || pathname.startsWith(`${match}/`));
 
-  const links = [...navLinks, { name: ui.mobileContact, href: routes.contact, match: routes.contact }];
+  const links = [
+    ...navLinks,
+    { name: ui.mobileContact, href: routes.contact, match: routes.contact },
+  ];
 
   // The mobile menu sits next to (not inside) <header>: the header's backdrop blur would otherwise
   // make the menu's "fixed" positioning relative to the 76px bar instead of the screen.
@@ -81,8 +88,11 @@ export default function Header() {
               ))}
             </nav>
             <div className="flex items-center gap-3">
-              <Link href={routes.contact} className="btn-accent hidden sm:inline-flex">
-                {ui.startProject}
+              <Link
+                href={enquireHref}
+                className="btn-accent hidden sm:inline-flex"
+              >
+                {ui.enquire}
               </Link>
               <button
                 type="button"
@@ -121,9 +131,14 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link href={routes.contact} onClick={() => setMenu(false)} className="btn-accent mt-8 w-full">
-            {ui.startProject}
+          <Link
+            href={enquireHref}
+            onClick={() => setMenu(false)}
+            className="btn-accent mt-8 w-full"
+          >
+            {ui.enquire}
           </Link>
+          <ChatButton className="mt-3 w-full" />
         </nav>
       )}
     </>

@@ -1,7 +1,7 @@
 import Image from "next/image";
-import { aboutSection as copy, routes } from "@/lib/content";
+import { aboutSection as copy } from "@/lib/content";
 import ScrollWords from "./ScrollWords";
-import { Label, LinkArrow, PAGE_TOP, Title } from "./ui";
+import { Label, PAGE_TOP, Title } from "./ui";
 import Reveal from "./Reveal";
 
 /** "Meet Nashwave" intro plus the POV quote. `asPage` makes it the opening section of /about. */
@@ -38,9 +38,6 @@ export default function About({ asPage = false }: { asPage?: boolean }) {
         <div className="mt-12 grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
           <Reveal delay={220} className="max-w-lg text-base leading-7 text-ink/65">
             <p>{copy.intro}</p>
-            <div className="pt-4">
-              <LinkArrow href={asPage ? "#approach" : routes.approach}>{copy.approachLink}</LinkArrow>
-            </div>
           </Reveal>
         </div>
       </div>
