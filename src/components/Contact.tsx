@@ -7,6 +7,7 @@ import { track } from "@/lib/analytics";
 import DirectContacts from "./DirectContacts";
 import { Label, PAGE_TOP, SocialLinks, Title } from "./ui";
 import Reveal from "./Reveal";
+import StarterPlans from "./StarterPlans";
 
 /**
  * Enquiry form: name, phone number and business details, nothing else. Submissions are POSTed to
@@ -19,9 +20,12 @@ import Reveal from "./Reveal";
 export default function Contact({
   asPage = false,
   serviceSlugs = [],
+  plans = false,
 }: {
   asPage?: boolean;
   serviceSlugs?: string[];
+  /** Homepage: show the starter plans at the top of this section, above the form. */
+  plans?: boolean;
 }) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
@@ -50,10 +54,19 @@ export default function Contact({
 
   return (
     <section
-      id="contact"
+      id={plans ? "plans" : "contact"}
       className={`scroll-mt-20 bg-ink px-5 py-16 md:py-20 text-white md:px-10 lg:px-16 lg:py-36 ${asPage ? PAGE_TOP : ""}`}
     >
-      <div className="mx-auto max-w-[1400px]">
+      {plans && (
+        <div className="mb-20 border-b border-white/10 pb-20 lg:mb-28 lg:pb-28">
+          {/* "Enquire now" on each plan jumps to the form just below. */}
+          <StarterPlans embedded ctaHref="#contact" />
+        </div>
+      )}
+      <div
+        id={plans ? "contact" : undefined}
+        className="mx-auto max-w-[1400px] scroll-mt-24"
+      >
         <Reveal>
           <Label light>{copy.label}</Label>
         </Reveal>

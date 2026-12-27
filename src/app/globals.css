@@ -1270,6 +1270,7 @@ html.reveal-ready .reveal--pop:not(.is-in) {
 
 /* ---------- Starter plans (homepage) ---------- */
 .plan-card {
+  color: var(--color-ink);
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -1319,6 +1320,13 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   font-size: 1.5rem;
   font-weight: 700;
   vertical-align: top;
+}
+.plan-period {
+  display: block;
+  margin-top: 6px;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  font-size: 15px;
+  font-weight: 600;
 }
 .plan-item {
   position: relative;

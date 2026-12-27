@@ -865,8 +865,8 @@ export const contactSection = {
 };
 
 /**
- * Homepage "Starter plans", above the film at the end. Prices in Indian rupees; `from` marks a
- * starting price. Each plan's button leads to the enquiry form.
+ * Homepage "Starter plans", above the film at the end. Prices in Indian rupees; `from` shows
+ * "Starting from" above the price, `period` sits under it (e.g. "per month"). Each plan's button leads to the enquiry form.
  */
 export const starterPlans = {
   label: "Starter plans",
@@ -877,25 +877,28 @@ export const starterPlans = {
       slug: "logo-branding",
       name: "Logo & Branding",
       tag: "Starter pack",
-      from: false,
-      price: "₹12,000",
+      from: true,
+      price: "₹10,000",
+      period: "",
       includes: ["Logo design", "Colour palette and fonts", "Brand basics to use everywhere"],
     },
     {
       slug: "social-media",
       name: "Social Media",
       tag: "Instagram",
-      from: false,
-      price: "₹25,000",
+      from: true,
+      price: "₹20,000",
+      period: "per month",
       includes: ["Content plan and posts", "Videography for your content", "Video editing and reels"],
     },
     {
       slug: "websites",
       name: "Website Design",
-      tag: "Minimum 7 pages",
-      from: false,
-      price: "₹15,000",
-      includes: ["Custom design, 7 pages or more", "Works on every phone", "Enquiry form and WhatsApp button"],
+      tag: "5-page static website",
+      from: true,
+      price: "₹12,000",
+      period: "",
+      includes: ["Static website, 5 pages", "Works on every phone", "Enquiry form and WhatsApp button"],
     },
     {
       slug: "custom-web-apps",
@@ -903,6 +906,7 @@ export const starterPlans = {
       tag: "Built around your business",
       from: true,
       price: "₹20,000",
+      period: "",
       includes: ["Quotes, stock, orders or CRM", "Dashboards for your numbers", "Works in the browser"],
     },
   ],
