@@ -443,7 +443,6 @@ export const taglineSection = {
     "Nashwave is a digital growth partner for founders and business owners. We build your brand, run your social media, create your website and set up the digital tools that keep your business running smoothly.",
   primaryCta: "Start a project",
   secondaryCta: "See our services",
-  scrollCue: "Scroll to see what we do",
 };
 
 export const showreelSection = {
@@ -465,7 +464,7 @@ export const showreelSection = {
 };
 
 /**
- * The looping video shown right after "Turn the Tide" on the homepage (60 s brand film with sound, 10.7 MB).
+ * The looping film near the end of the homepage, above the final call to action (60 s with sound, 10.7 MB).
  * Files live in public/assets/video/. While both sources are empty the section is hidden.
  * Keep each file under 25 MB (Cloudflare's per-file limit); ~10 MB loads well on phones.
  * The MP4 (H.264 + AAC) plays in every current browser, so no WebM is needed for this one.
@@ -677,6 +676,92 @@ export const clientsSection = {
  * `image`: a collage under /public/assets/work/. Without an image, the slide shows a branded tile
  * with the handle and platforms. TODO: add profile screenshots/collages for the social pages.
  */
+/**
+ * "Our work" projects. The homepage carousel shows all of them; each service page shows the ones
+ * whose `services` list includes its slug. `href` empty = no link. A slide with no `image` shows a
+ * branded tile with its handle and platforms. Collages live in public/assets/work/ (1600×1000).
+ */
+export type WorkItem = {
+  category: string;
+  title: string;
+  text: string;
+  href: string;
+  linkLabel: string;
+  image: string;
+  handle: string;
+  platforms: string[];
+  services: string[];
+};
+
+const workItems: WorkItem[] = [
+  {
+    category: "Website design",
+    title: "Essar Sons Group",
+    text: "A multi-page website for a 40-year-old group of glass, aluminium and construction businesses.",
+    href: "https://essarsons.com",
+    linkLabel: "Visit essarsons.com",
+    image: "/assets/work/essarsons-collage.webp",
+    handle: "",
+    platforms: [],
+    services: ["websites"],
+  },
+  {
+    category: "Social media",
+    title: "Coach Radhika Dhawan",
+    text: "We manage her Instagram and LinkedIn pages: content plan, posts, reels and captions.",
+    href: "https://www.instagram.com/coachradhikadhawan/",
+    linkLabel: "View on Instagram",
+    image: "/assets/work/radhika-collage.webp",
+    handle: "@coachradhikadhawan",
+    platforms: ["Instagram", "LinkedIn"],
+    services: ["social-media"],
+  },
+  {
+    category: "Social media",
+    title: "Sneha Decodes",
+    text: "We manage her Instagram page: content plan, posts, reels and captions.",
+    href: "https://www.instagram.com/sneha_decodes/",
+    linkLabel: "View on Instagram",
+    image: "/assets/work/sneha-collage.webp",
+    handle: "@sneha_decodes",
+    platforms: ["Instagram"],
+    services: ["social-media"],
+  },
+  {
+    category: "Logo & branding",
+    title: "Maya Interiors Studio",
+    text: "A warm, earthy identity for an interiors studio: logo, cut-out logo, colour palette, typography, arch pattern and social posts.",
+    href: "",
+    linkLabel: "",
+    image: "/assets/work/maya-collage.webp",
+    handle: "",
+    platforms: [],
+    services: ["logo-branding"],
+  },
+  {
+    category: "Logo & branding",
+    title: "Jeanie",
+    text: "A playful brand for a premium kids' denim label: logo, colours, secondary logo styles, signage, packaging and merchandise.",
+    href: "",
+    linkLabel: "",
+    image: "/assets/work/jeanie-collage.webp",
+    handle: "",
+    platforms: [],
+    services: ["logo-branding"],
+  },
+  {
+    category: "Custom web app",
+    title: "CleverCut glass optimiser",
+    text: "Our own cutting optimiser for glass businesses: best layouts, glass stock, offcuts and branded quotations, in the browser.",
+    href: "https://optimizer.nashwavetech.com",
+    linkLabel: "Visit optimizer.nashwavetech.com",
+    image: "/assets/work/clevercut-collage.webp",
+    handle: "",
+    platforms: [],
+    services: ["custom-web-apps"],
+  },
+];
+
 export const workSection = {
   label: "Our work",
   // Shown as two lines.
@@ -685,38 +770,69 @@ export const workSection = {
   prev: "Previous project",
   next: "Next project",
   slideLabel: (n: number, total: number) => `Project ${n} of ${total}`,
-  items: [
-    {
-      category: "Website design",
-      title: "Essar Sons Group",
-      text: "A multi-page website for a 40-year-old group of glass, aluminium and construction businesses.",
-      href: "https://essarsons.com",
-      linkLabel: "Visit essarsons.com",
-      image: "/assets/work/essarsons-collage.webp",
-      handle: "",
-      platforms: [] as string[],
-    },
-    {
-      category: "Social media",
-      title: "Coach Radhika Dhawan",
-      text: "We manage her Instagram and LinkedIn pages: content plan, posts, reels and captions.",
-      href: "https://www.instagram.com/coachradhikadhawan/",
-      linkLabel: "View on Instagram",
-      image: "",
-      handle: "@coachradhikadhawan",
-      platforms: ["Instagram", "LinkedIn"],
-    },
-    {
-      category: "Social media",
-      title: "Sneha Decodes",
-      text: "We manage her Instagram page: content plan, posts, reels and captions.",
-      href: "https://www.instagram.com/sneha_decodes/",
-      linkLabel: "View on Instagram",
-      image: "",
-      handle: "@sneha_decodes",
-      platforms: ["Instagram"],
-    },
+  items: workItems,
+  /** Service pages: heading above that service's projects. */
+  serviceTitle: ["Our work.", ""],
+  serviceIntro: "Real projects for real businesses.",
+};
+
+/** Projects for one service page (by service slug). */
+export const workFor = (slug: string) =>
+  workItems.filter((w) => w.services.includes(slug));
+
+/**
+ * Our star product, shown on the homepage after "Our work". Video: vertical 9:16 intro film
+ * (public/assets/video/clevercut-intro.mp4, linked via /video/…).
+ */
+export const clevercutSection = {
+  label: "Our star product",
+  eyebrow: "For glass shop owners",
+  title: ["Smart Glass Optimiser.", "CleverCut."],
+  intro:
+    "Every sheet of glass costs money, and every bad cut wastes it. CleverCut works out the best cutting layout for every order, so you get more pieces from each sheet and less glass ends up as waste.",
+  features: [
+    "Compares several layouts and picks the most efficient one",
+    "Keeps your glass stock and offcuts in one place, ready to reuse",
+    "Quotations with your company logo, shared in a click",
+    "Works in the browser: nothing to install",
+    "Ready for CNC cutting machines",
   ],
+  stat: "50+",
+  statLabel: "glass businesses already benefitting",
+  cta: "Start your free trial today",
+  ctaNote: "No payment needed",
+  ctaHref: "https://optimizer.nashwavetech.com",
+  video: "/video/clevercut-intro.mp4",
+  poster: "/assets/video/clevercut-poster.webp",
+  videoLabel: "CleverCut intro video",
+  playSound: "Play sound",
+  soundOff: "Sound off",
+  playVideo: "Play video",
+};
+
+/**
+ * Brand video: full width, right after the "Turn the Tide" band on the homepage.
+ * TODO: add the brand video file (public/assets/video/…, linked as /video/<file>). Empty = hidden.
+ */
+export const brandVideo = {
+  webm: "",
+  mp4: "",
+  poster: "",
+  label: "Nashwave brand video",
+  playSound: "Play sound",
+  soundOff: "Sound off",
+  playVideo: "Play video",
+};
+
+/**
+ * Calm wave sound for the homepage hero. Browsers never autoplay sound, so visitors turn it on
+ * with the small button in the hero; it fades out when the hero scrolls away. `waves-calm.mp3` is a
+ * generated stand-in loop: replace it with the final sound file. Empty = the button is hidden.
+ */
+export const heroSound = {
+  src: "/assets/audio/waves-calm.mp3",
+  on: "Wave sound on",
+  off: "Wave sound off",
 };
 
 export const productsPage = {
@@ -770,9 +886,112 @@ export const finalCtaSection = {
   emailPrefix: "Or write to us at",
 };
 
+/**
+ * Service page content, by slug: the opening statement and call to action, then an end-to-end
+ * showcase picture (public/assets/services/…) with the parts it shows.
+ */
+export const servicePages: Record<
+  string,
+  {
+    statement: string;
+    body: string;
+    cta: string;
+    showcase: {
+      title: string;
+      image: string;
+      width: number;
+      height: number;
+      alt: string;
+      parts: string[];
+    };
+  }
+> = {
+  "logo-branding": {
+    statement: "A logo is more than a visual. It's your identity.",
+    body: "Your logo represents your business in places you can't reach: on a signboard, a package, a phone screen or a visiting card left on someone's desk. It gives your brand its character, and it will go with you a long way, so it's worth getting right.",
+    cta: "Get your logo today. Talk to us",
+    showcase: {
+      title: "Branding is more than a logo.",
+      image: "/assets/services/branding-showcase.webp",
+      width: 3219,
+      height: 1020,
+      alt: "Brand boards for Maya Interiors and Jeanie: logos, cut-out logo, colour palettes, typography, patterns and secondary logo styles",
+      parts: [
+        "Logo",
+        "Logo variations",
+        "Colour palette",
+        "Typography",
+        "Patterns and illustrations",
+        "Brand guidelines",
+      ],
+    },
+  },
+  "social-media": {
+    statement: "Your customers are already scrolling. Be what they stop for.",
+    body: "Social media is where people discover you, check you out and decide whether to trust you, every single day. Show up consistently, with content that looks and sounds like you, and followers turn into customers.",
+    cta: "Grow your social media. Talk to us",
+    showcase: {
+      title: "Content that sounds like you.",
+      image: "/assets/services/social-showcase.webp",
+      width: 1904,
+      height: 1240,
+      alt: "Instagram posts we designed for Coach Radhika Dhawan and Sneha Decodes",
+      parts: [
+        "Content plan",
+        "Posts and carousels",
+        "Reels and video",
+        "Captions and copy",
+        "Profile set-up",
+        "Monthly reports",
+      ],
+    },
+  },
+  websites: {
+    statement: "Your website is the shop that never closes.",
+    body: "It's the first place people check before they call you, and it keeps working while you sleep. A clear, fast website explains what you do in seconds and turns that visit into an enquiry.",
+    cta: "Get your website built. Talk to us",
+    showcase: {
+      title: "Built for every screen.",
+      image: "/assets/services/website-showcase.webp",
+      width: 2061,
+      height: 980,
+      alt: "The Essar Sons Group website on desktop and on a phone",
+      parts: [
+        "Custom design",
+        "Mobile-friendly pages",
+        "Call and WhatsApp buttons",
+        "Enquiry forms",
+        "Google search basics",
+        "Domain and hosting",
+      ],
+    },
+  },
+  "custom-web-apps": {
+    statement: "Run your business on software built around you.",
+    body: "Spreadsheets, paperwork and WhatsApp threads can only take a business so far. A custom web app puts your quotes, stock, orders and numbers in one place, built around the way you actually work.",
+    cta: "Build your web app. Talk to us",
+    showcase: {
+      title: "Everything in one place.",
+      image: "/assets/services/webapps-showcase.webp",
+      width: 2770,
+      height: 980,
+      alt: "Screens from CleverCut: cutting layouts, glass stock, offcut store, quotations and CNC integration",
+      parts: [
+        "Custom web apps",
+        "Automated systems",
+        "Performance dashboards",
+        "Quotations and stock",
+        "CRM and workflows",
+        "Machine integration",
+      ],
+    },
+  },
+};
+
 export const serviceDetail = {
-  includesLabel: "What you get",
+  includesLabel: "Our services",
   includesTitle: "What's included.",
+  showcaseLabel: "What it can include",
   otherLabel: "More ways we help",
   otherTitle: "Other services.",
   ctaLabel: "Start a project",

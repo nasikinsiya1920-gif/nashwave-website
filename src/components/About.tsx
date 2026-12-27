@@ -36,10 +36,15 @@ export default function About({ asPage = false }: { asPage?: boolean }) {
         </Title>
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[.8fr_1.2fr]">
-          <Reveal delay={220} className="max-w-lg text-base leading-7 text-ink/65">
+          <Reveal
+            delay={220}
+            className="max-w-lg text-base leading-7 text-ink/65"
+          >
             <p>{copy.intro}</p>
             <div className="pt-4">
-              <LinkArrow href={asPage ? "#approach" : routes.approach}>{copy.approachLink}</LinkArrow>
+              <LinkArrow href={asPage ? "#approach" : routes.approach}>
+                {copy.approachLink}
+              </LinkArrow>
             </div>
           </Reveal>
         </div>
@@ -56,7 +61,12 @@ export default function About({ asPage = false }: { asPage?: boolean }) {
             {copy.povTag}
           </span>
           <p className="max-w-5xl text-[clamp(2rem,4vw,4.4rem)] font-semibold leading-[0.96] tracking-[-0.05em]">
-            <ScrollWords parts={[{ text: copy.povLead }, { text: copy.povAccent, className: "text-coral-soft" }]} />
+            <ScrollWords
+              parts={[
+                { text: copy.povLead },
+                { text: copy.povAccent, className: "text-coral-soft" },
+              ]}
+            />
           </p>
         </div>
       </blockquote>

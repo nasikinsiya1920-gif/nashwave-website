@@ -27,7 +27,11 @@ export default function FooterLogo() {
 
     const fit = () => {
       // Must fit below the fixed 76px header, with a little breathing room.
-      if (footer) root.classList.toggle("footer-curtain", footer.offsetHeight <= window.innerHeight - 76 - 16);
+      if (footer)
+        root.classList.toggle(
+          "footer-curtain",
+          footer.offsetHeight <= window.innerHeight - 76 - 16,
+        );
     };
     fit();
     const ro = new ResizeObserver(fit);
@@ -36,7 +40,8 @@ export default function FooterLogo() {
 
     const io = new IntersectionObserver(([entry]) => {
       if (!video) return;
-      if (entry.isIntersecting && !reduceMotion.matches) video.play().catch(() => {});
+      if (entry.isIntersecting && !reduceMotion.matches)
+        video.play().catch(() => {});
       else video.pause();
     });
     if (video) io.observe(video);
@@ -50,7 +55,12 @@ export default function FooterLogo() {
   }, []);
 
   return (
-    <Link ref={linkRef} href={routes.home} aria-label={ui.homeLogoLabel} className="footer-logo footer-reveal">
+    <Link
+      ref={linkRef}
+      href={routes.home}
+      aria-label={ui.homeLogoLabel}
+      className="footer-logo footer-reveal"
+    >
       <video
         ref={videoRef}
         poster="/assets/video/nashwave-logo-light-poster.webp"

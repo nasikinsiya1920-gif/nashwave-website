@@ -38,9 +38,13 @@ export default function Header() {
     };
   }, [menu]);
 
-  const isActive = (match: string | null) => match !== null && (pathname === match || pathname.startsWith(`${match}/`));
+  const isActive = (match: string | null) =>
+    match !== null && (pathname === match || pathname.startsWith(`${match}/`));
 
-  const links = [...navLinks, { name: ui.mobileContact, href: routes.contact, match: routes.contact }];
+  const links = [
+    ...navLinks,
+    { name: ui.mobileContact, href: routes.contact, match: routes.contact },
+  ];
 
   // The mobile menu sits next to (not inside) <header>: the header's backdrop blur would otherwise
   // make the menu's "fixed" positioning relative to the 76px bar instead of the screen.
@@ -81,7 +85,10 @@ export default function Header() {
               ))}
             </nav>
             <div className="flex items-center gap-3">
-              <Link href={routes.contact} className="btn-accent hidden sm:inline-flex">
+              <Link
+                href={routes.contact}
+                className="btn-accent hidden sm:inline-flex"
+              >
                 {ui.startProject}
               </Link>
               <button
@@ -121,7 +128,11 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link href={routes.contact} onClick={() => setMenu(false)} className="btn-accent mt-8 w-full">
+          <Link
+            href={routes.contact}
+            onClick={() => setMenu(false)}
+            className="btn-accent mt-8 w-full"
+          >
             {ui.startProject}
           </Link>
         </nav>

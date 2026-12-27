@@ -28,7 +28,13 @@ const LIFT = 6; // px a card rises when active (matches the CSS)
 type Segment = { x1: number; y1: number; x2: number; y2: number };
 
 /** Point where a ray from the card's centre towards (tx, ty) leaves the card's (rotated) border. */
-function edgePoint(card: HTMLElement, r: number, lift: number, tx: number, ty: number) {
+function edgePoint(
+  card: HTMLElement,
+  r: number,
+  lift: number,
+  tx: number,
+  ty: number,
+) {
   const hw = card.offsetWidth / 2;
   const hh = card.offsetHeight / 2;
   const cx = card.offsetLeft + hw;
@@ -38,11 +44,18 @@ function edgePoint(card: HTMLElement, r: number, lift: number, tx: number, ty: n
   const a = (-r * Math.PI) / 180;
   const lx = dx * Math.cos(a) - dy * Math.sin(a);
   const ly = dx * Math.sin(a) + dy * Math.cos(a);
-  const t = Math.min(lx ? hw / Math.abs(lx) : Infinity, ly ? hh / Math.abs(ly) : Infinity);
+  const t = Math.min(
+    lx ? hw / Math.abs(lx) : Infinity,
+    ly ? hh / Math.abs(ly) : Infinity,
+  );
   return { x: cx + dx * t, y: cy + dy * t };
 }
 
-export default function Approach({ ctaHref = routes.contact }: { ctaHref?: string }) {
+export default function Approach({
+  ctaHref = routes.contact,
+}: {
+  ctaHref?: string;
+}) {
   const boardRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -106,7 +119,10 @@ export default function Approach({ ctaHref = routes.contact }: { ctaHref?: strin
   // Stagger delays only apply while entering, so later hover transitions stay instant.
   useEffect(() => {
     if (!entering) return;
-    const t = window.setTimeout(() => setEntering(false), steps.length * 160 + 1400);
+    const t = window.setTimeout(
+      () => setEntering(false),
+      steps.length * 160 + 1400,
+    );
     return () => window.clearTimeout(t);
   }, [entering]);
 
@@ -118,7 +134,10 @@ export default function Approach({ ctaHref = routes.contact }: { ctaHref?: strin
       className="process-section scroll-mt-20 bg-sand px-5 py-16 md:py-20 md:px-10 lg:px-16 lg:py-32"
     >
       <div className="mx-auto max-w-[1400px]">
-        <div aria-hidden="true" className="process-micro mb-14 hidden justify-between md:flex">
+        <div
+          aria-hidden="true"
+          className="process-micro mb-14 hidden justify-between md:flex"
+        >
           <span>{copy.cornerTop}</span>
           <span suppressHydrationWarning>©{year}</span>
         </div>
@@ -132,7 +151,11 @@ export default function Approach({ ctaHref = routes.contact }: { ctaHref?: strin
               {copy.title}
             </Reveal>
           </h2>
-          <Reveal as="p" delay={200} className="max-w-sm text-base leading-7 text-ink/58 lg:pb-2">
+          <Reveal
+            as="p"
+            delay={200}
+            className="max-w-sm text-base leading-7 text-ink/58 lg:pb-2"
+          >
             {copy.intro}
           </Reveal>
         </div>
@@ -153,7 +176,9 @@ export default function Approach({ ctaHref = routes.contact }: { ctaHref?: strin
                 d={`M${s.x1} ${s.y1}L${s.x2} ${s.y2}`}
                 pathLength={1}
                 className={`process-line ${active === i || active === i + 1 ? "is-active" : ""}`}
-                style={{ "--d": `${(i + 1) * 160 + 450}ms` } as React.CSSProperties}
+                style={
+                  { "--d": `${(i + 1) * 160 + 450}ms` } as React.CSSProperties
+                }
               />
             ))}
           </svg>
@@ -176,7 +201,9 @@ export default function Approach({ ctaHref = routes.contact }: { ctaHref?: strin
                   } as React.CSSProperties
                 }
                 onMouseEnter={() => setActive(i)}
-                onMouseLeave={() => setActive((cur) => (cur === i ? null : cur))}
+                onMouseLeave={() =>
+                  setActive((cur) => (cur === i ? null : cur))
+                }
                 onFocus={() => setActive(i)}
                 onBlur={() => setActive((cur) => (cur === i ? null : cur))}
               >

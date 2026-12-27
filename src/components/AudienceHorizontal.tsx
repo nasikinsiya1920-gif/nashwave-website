@@ -20,7 +20,11 @@ type Mode = "stack" | "pin" | "swipe";
  * - "swipe": short screens such as phone landscape: a native horizontal swipe row with snap
  * - "stack": reduced motion (and before JS runs): a normal vertical grid
  */
-export default function AudienceHorizontal({ ctaHref = routes.contact }: { ctaHref?: string }) {
+export default function AudienceHorizontal({
+  ctaHref = routes.contact,
+}: {
+  ctaHref?: string;
+}) {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
@@ -35,7 +39,8 @@ export default function AudienceHorizontal({ ctaHref = routes.contact }: { ctaHr
     mm.add(
       {
         pin: "(prefers-reduced-motion: no-preference) and (min-height: 560px)",
-        swipe: "(prefers-reduced-motion: no-preference) and (max-height: 559px)",
+        swipe:
+          "(prefers-reduced-motion: no-preference) and (max-height: 559px)",
         stack: "(prefers-reduced-motion: reduce)",
       },
       (context) => {
@@ -46,7 +51,8 @@ export default function AudienceHorizontal({ ctaHref = routes.contact }: { ctaHr
         const viewport = viewportRef.current;
         const track = trackRef.current;
         if (!section || !viewport || !track) return;
-        const distance = () => Math.max(track.scrollWidth - viewport.clientWidth, 0);
+        const distance = () =>
+          Math.max(track.scrollWidth - viewport.clientWidth, 0);
         const tween = gsap.to(track, {
           x: () => -distance(),
           ease: "none",
@@ -59,8 +65,11 @@ export default function AudienceHorizontal({ ctaHref = routes.contact }: { ctaHr
             invalidateOnRefresh: true,
             anticipatePin: 1,
             onUpdate: (self) => {
-              if (barRef.current) barRef.current.style.transform = `scaleX(${self.progress})`;
-              setActive(Math.min(total, Math.round(self.progress * (total - 1)) + 1));
+              if (barRef.current)
+                barRef.current.style.transform = `scaleX(${self.progress})`;
+              setActive(
+                Math.min(total, Math.round(self.progress * (total - 1)) + 1),
+              );
             },
           },
         });
@@ -91,7 +100,11 @@ export default function AudienceHorizontal({ ctaHref = routes.contact }: { ctaHr
               </Reveal>
             ))}
           </h2>
-          <Reveal as="p" delay={260} className="audience-h-intro max-w-sm text-base leading-7 text-ink/60 lg:pb-2">
+          <Reveal
+            as="p"
+            delay={260}
+            className="audience-h-intro max-w-sm text-base leading-7 text-ink/60 lg:pb-2"
+          >
             {copy.intro}
           </Reveal>
         </div>
@@ -100,12 +113,19 @@ export default function AudienceHorizontal({ ctaHref = routes.contact }: { ctaHr
           <ul ref={trackRef} className="audience-h-track">
             {copy.items.map(({ title, copy: text }, i) => (
               <li key={title} className="audience-h-item">
-                <article className={`audience-card h-full w-full ${i === last ? "is-highlight" : ""}`}>
-                  <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <article
+                  className={`audience-card h-full w-full ${i === last ? "is-highlight" : ""}`}
+                >
+                  <span aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <h3>{title}</h3>
                   <p>{text}</p>
                   {i === last && (
-                    <Link href={ctaHref} className="btn-attention mt-auto self-start">
+                    <Link
+                      href={ctaHref}
+                      className="btn-attention mt-auto self-start"
+                    >
                       <span>{copy.cta}</span>
                     </Link>
                   )}
@@ -122,9 +142,12 @@ export default function AudienceHorizontal({ ctaHref = routes.contact }: { ctaHr
             </span>
             <span className="audience-h-count" aria-live="polite">
               <span aria-hidden="true">
-                {String(active).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                {String(active).padStart(2, "0")} /{" "}
+                {String(total).padStart(2, "0")}
               </span>
-              <span className="sr-only">{copy.progressLabel(active, total)}</span>
+              <span className="sr-only">
+                {copy.progressLabel(active, total)}
+              </span>
             </span>
           </div>
         )}

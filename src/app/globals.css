@@ -50,6 +50,13 @@
   line-height: 0.9;
   letter-spacing: -0.065em;
 }
+/* Service page opening statement: a sentence, so smaller than a section title and allowed to wrap. */
+.service-statement {
+  font-size: clamp(2.25rem, 5vw, 4.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
 .display-title em {
   color: var(--color-plum);
   font-style: normal;
@@ -328,141 +335,108 @@ html.menu-open body {
   overflow: hidden;
 }
 
-/* ---------- Tagline: pinned "parting" scroll scene (homepage) ---------- */
-/* The section is taller than the screen; .tagline-pin sticks while it scrolls past.
-   --part (0→1) slides the two phrases out left/right, --reveal (0→1) brings the description in.
-   Both are written by Tagline.tsx from the scroll position. */
-.tagline-stage {
-  --part: 0;
-  --reveal: 0;
-  /* 190vh: ~0.9 screen of scrolling drives the whole scene (parting, then the description). */
-  height: 190vh;
-  height: 190svh;
-}
-.tagline-pin {
-  position: sticky;
-  top: 0;
+/* ---------- Tagline: compact "Turn the Tide" band (homepage, between hero and brand video) ---------- */
+.tagline-band {
   display: grid;
-  height: 100vh;
-  height: 100svh;
-  place-items: center;
-  overflow: hidden;
-  padding: 76px 20px 0;
+  gap: 28px;
+  align-items: end;
 }
-.tagline-pin > * {
-  grid-area: 1 / 1;
-}
-.tagline-split {
-  position: relative;
-  display: grid;
-  width: 100%;
-  /* Sit in the upper part of the pinned screen (not dead centre) so there is no big empty gap
-     between the hero and the headline when it scrolls into view. */
-  align-self: start;
-  margin-top: 14svh;
-  font-size: clamp(1.75rem, min(10.4vw, 14vh), 5.5rem);
+.tagline-title {
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.06em;
-  text-align: center;
-  white-space: nowrap;
-  pointer-events: none;
 }
-.tagline-half {
-  display: block;
-  opacity: calc(1 - var(--part) * 0.6);
-  will-change: transform;
-}
-/* Phones & tablets: two stacked lines, each slides fully off its side. */
-.tagline-half--left {
-  transform: translateX(calc(var(--part) * -110vw));
-}
-.tagline-half--right {
-  transform: translateX(calc(var(--part) * 110vw));
-}
-/* Wide screens: one line, parted exactly at the centre of the screen. */
 @media (min-width: 1024px) {
-  .tagline-split {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2.2vw;
-    font-size: 5.7vw;
-    line-height: 1;
+  .tagline-band {
+    grid-template-columns: auto minmax(0, 34rem);
+    justify-content: space-between;
+    gap: 64px;
   }
-  .tagline-half--left {
-    text-align: right;
-    transform: translateX(calc(var(--part) * -60vw));
-  }
-  .tagline-half--right {
-    text-align: left;
-    transform: translateX(calc(var(--part) * 60vw));
+  .tagline-title {
+    font-size: clamp(3.5rem, 5.4vw, 5.25rem);
   }
 }
-.tagline-cue {
-  align-self: end;
-  margin-bottom: 40px;
+
+/* ---------- Hero: calm wave sound toggle ---------- */
+.hero-sound {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  z-index: 5;
   display: inline-flex;
-  gap: 12px;
-  color: rgba(255, 255, 255, 0.45);
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: calc(1 - var(--part) * 3);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
-.tagline-reveal {
-  position: relative;
-  max-width: 760px;
-  text-align: center;
-  opacity: var(--reveal);
-  transform: translateY(calc((1 - var(--reveal)) * 60px));
-  pointer-events: none;
+.hero-sound:hover,
+.hero-sound.is-on {
+  border-color: var(--color-coral-soft);
+  background: rgba(255, 255, 255, 0.12);
 }
-.tagline-reveal.is-revealed {
-  pointer-events: auto;
-}
-/* Keyboard users tabbing into the buttons always see them. */
-.tagline-reveal:focus-within {
-  opacity: 1;
-  transform: none;
-}
-/* Static layout (no pinning, no parting): reduced motion, phones and short landscape screens.
-   The headline, description and buttons simply flow with normal section spacing.
-   Keep this media query in sync with STATIC_QUERY in Tagline.tsx. */
-@media (prefers-reduced-motion: reduce),
-  (max-width: 767px),
-  (max-height: 500px) {
-  .tagline-stage {
-    height: auto;
-  }
-  .tagline-pin {
-    position: relative;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 32px;
-    padding: 64px 20px;
-  }
-  .tagline-split {
-    margin-top: 0;
-  }
-  .tagline-half {
-    opacity: 1;
-    transform: none;
-  }
-  .tagline-reveal {
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-  .tagline-cue {
-    display: none;
+@media (min-width: 768px) {
+  .hero-sound {
+    right: 40px;
+    bottom: 32px;
   }
 }
-@media (prefers-reduced-motion: reduce) and (min-width: 768px) and (min-height: 501px) {
-  .tagline-pin {
-    min-height: 100svh;
-    padding: 120px 20px 80px;
+@media (min-width: 1024px) {
+  .hero-sound {
+    right: 64px;
+  }
+}
+.hero-sound-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 16px;
+}
+.hero-sound-bars span {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-coral-soft);
+  transition: height 0.3s;
+}
+.hero-sound.is-on .hero-sound-bars span {
+  animation: sound-bar 1.6s ease-in-out infinite;
+}
+.hero-sound.is-on .hero-sound-bars span:nth-child(2) {
+  animation-delay: -0.4s;
+}
+.hero-sound.is-on .hero-sound-bars span:nth-child(3) {
+  animation-delay: -0.8s;
+}
+.hero-sound.is-on .hero-sound-bars span:nth-child(4) {
+  animation-delay: -1.2s;
+}
+@keyframes sound-bar {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-sound.is-on .hero-sound-bars span {
+    height: 12px;
+    animation: none;
   }
 }
 
@@ -506,33 +480,11 @@ html.menu-open body {
     transform: translateX(-50%);
   }
 }
-.tagline-dot-cursor {
-  position: fixed;
-  z-index: 40;
-  width: 12px;
-  height: 12px;
-  border: 2px solid white;
-  border-radius: 50%;
-  pointer-events: none;
-  background: var(--color-coral);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.5);
-  box-shadow: 0 0 0 6px rgba(255, 78, 82, 0.12);
-  transition:
-    opacity 0.15s,
-    transform 0.15s;
-}
-.tagline-dot-cursor.is-visible {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
 @media (hover: none), (max-width: 1023px) {
-  .hero-logo-stage,
-  .tagline-stage {
+  .hero-logo-stage {
     cursor: auto;
   }
-  .hero-cursor,
-  .tagline-dot-cursor {
+  .hero-cursor {
     display: none;
   }
 }
@@ -1007,6 +959,38 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   }
 }
 
+/* ---------- Service page: end-to-end showcase picture ---------- */
+.showcase-strip {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.showcase-strip img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 300px;
+  border-radius: 20px;
+}
+@media (min-width: 768px) {
+  .showcase-strip {
+    overflow: visible;
+  }
+  .showcase-strip img {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+  }
+}
+.showcase-part {
+  padding: 8px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-plum) 25%, transparent);
+  border-radius: 999px;
+  color: var(--color-plum);
+  font-size: 15px;
+  font-weight: 600;
+}
+
 /* ---------- Services ---------- */
 /* Two-line services heading: each line stays on one line ("Everything a brand" is the longest). */
 .services-title {
@@ -1270,6 +1254,84 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   .feature-video-btn:focus-visible {
     opacity: 1;
   }
+}
+
+/* ---------- CleverCut: homepage star product ---------- */
+.clevercut {
+  background:
+    radial-gradient(
+      ellipse 60% 70% at 85% 50%,
+      color-mix(in srgb, var(--color-coral) 18%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--color-plum) 55%, var(--color-ink)),
+      var(--color-ink)
+    );
+}
+.clevercut-feature {
+  position: relative;
+  padding-left: 30px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.clevercut-feature::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 2px;
+  width: 14px;
+  height: 8px;
+  border-bottom: 2px solid var(--color-coral-soft);
+  border-left: 2px solid var(--color-coral-soft);
+  transform: rotate(-45deg);
+}
+.clevercut-stat {
+  color: var(--color-coral-soft);
+  font-family: var(--font-sora);
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+/* Phone-shaped frame for the vertical (9:16) intro video. */
+.clevercut-phone {
+  position: relative;
+  width: min(78vw, 340px, calc((100svh - 140px) * 9 / 16));
+  min-width: 220px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 6px solid rgba(255, 255, 255, 0.12);
+  border-radius: 36px;
+  background: var(--color-ink);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.7);
+}
+.clevercut-phone video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+.clevercut-sound {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--color-ink);
+  background: var(--color-coral);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 
 /* ---------- Who we work with (Audience.tsx) ---------- */
@@ -1707,6 +1769,10 @@ html.reveal-ready .reveal--pop:not(.is-in) {
   scrollbar-width: none;
   padding-bottom: 4px;
 }
+/* One project (some service pages): it takes the full width, nothing to scroll. */
+.work-track.work-track--single {
+  grid-auto-columns: min(100%, 1100px);
+}
 .work-track::-webkit-scrollbar {
   display: none;
 }
@@ -2045,11 +2111,6 @@ html.footer-in .footer-reveal {
   .feature-video-btn {
     min-height: 52px;
   }
-}
-/* (no display here: the static tagline layout hides the cue) */
-.tagline-cue {
-  align-items: center;
-  min-height: 44px;
 }
 /* Touch screens have no hover: show the service cards' "See what's included" link. */
 @media (hover: none) {

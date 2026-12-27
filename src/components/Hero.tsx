@@ -1,16 +1,48 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-import { heroSection } from "@/lib/content";
+import { heroSection, heroSound } from "@/lib/content";
 
 export default function Hero() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const [cursorVisible, setCursorVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [soundOn, setSoundOn] = useState(false);
+
+  // The wave sound (off until the visitor turns it on) fades with the hero: full while it is on
+  // screen, silent once it has scrolled away, and back again when you return.
+  useEffect(() => {
+    if (!soundOn) return;
+    const audio = audioRef.current;
+    const section = sectionRef.current;
+    if (!audio || !section) return;
+    let frame = 0;
+    const level = () => {
+      const r = section.getBoundingClientRect();
+      const visible = Math.min(Math.max(r.bottom / r.height, 0), 1);
+      audio.volume = 0.6 * visible;
+      if (visible === 0) audio.pause();
+      else if (audio.paused) audio.play().catch(() => {});
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(level);
+    };
+    level();
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      audio.pause();
+    };
+  }, [soundOn]);
 
   return (
     <section
+      ref={sectionRef}
       id="top"
       className="hero-logo-stage relative flex min-h-[78svh] cursor-none items-center overflow-hidden px-5 pb-16 pt-32 text-white md:px-10 lg:px-16"
       onPointerEnter={() => setCursorVisible(true)}
@@ -44,7 +76,32 @@ export default function Hero() {
           </span>
         ))}
       </p>
-      <div ref={cursorRef} className={`hero-cursor ${cursorVisible ? "is-visible" : ""}`} aria-hidden="true">
+      {heroSound.src && (
+        <>
+          <audio ref={audioRef} src={heroSound.src} loop preload="none" />
+          <button
+            type="button"
+            className={`hero-sound ${soundOn ? "is-on" : ""}`}
+            aria-pressed={soundOn}
+            onClick={() => setSoundOn((on) => !on)}
+            onPointerEnter={() => setCursorVisible(false)}
+            onPointerLeave={() => setCursorVisible(true)}
+          >
+            <span className="hero-sound-bars" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+            </span>
+            {soundOn ? heroSound.off : heroSound.on}
+          </button>
+        </>
+      )}
+      <div
+        ref={cursorRef}
+        className={`hero-cursor ${cursorVisible ? "is-visible" : ""}`}
+        aria-hidden="true"
+      >
         <div>
           {heroSection.cursorWords.map((word, i) => (
             <span key={i}>{word}</span>

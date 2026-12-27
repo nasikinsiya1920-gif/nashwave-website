@@ -31,13 +31,20 @@ export default function Products() {
                 </Reveal>
               ))}
             </Title>
-            <Reveal as="p" delay={260} className="max-w-sm text-base leading-7 text-ink/58 lg:pb-2">
+            <Reveal
+              as="p"
+              delay={260}
+              className="max-w-sm text-base leading-7 text-ink/58 lg:pb-2"
+            >
               {copy.intro}
             </Reveal>
           </div>
           {categories.length > 1 && (
             <Reveal delay={360} className="mt-12">
-              <nav aria-label={copy.jumpLabel} className="flex flex-wrap items-center gap-3">
+              <nav
+                aria-label={copy.jumpLabel}
+                className="flex flex-wrap items-center gap-3"
+              >
                 <span className="mr-2 text-[12px] font-bold uppercase tracking-[.2em] text-ink/45">
                   {copy.jumpLabel}
                 </span>
@@ -59,7 +66,13 @@ export default function Products() {
   );
 }
 
-function CategorySection({ category, number }: { category: ProductCategory; number: number }) {
+function CategorySection({
+  category,
+  number,
+}: {
+  category: ProductCategory;
+  number: number;
+}) {
   const service = getService(category.service);
   return (
     <section
@@ -69,7 +82,10 @@ function CategorySection({ category, number }: { category: ProductCategory; numb
       <div className="mx-auto max-w-[1400px]">
         <div className="mb-12 grid gap-6 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
           <div>
-            <Reveal as="span" className="text-[12px] font-bold tracking-[.2em] text-coral">
+            <Reveal
+              as="span"
+              className="text-[12px] font-bold tracking-[.2em] text-coral"
+            >
               {String(number).padStart(2, "0")}
             </Reveal>
             <h2 className="product-category-title mt-3">
@@ -77,7 +93,11 @@ function CategorySection({ category, number }: { category: ProductCategory; numb
                 {category.title}
               </Reveal>
             </h2>
-            <Reveal as="p" delay={150} className="mt-5 max-w-xl text-base leading-7 text-ink/60">
+            <Reveal
+              as="p"
+              delay={150}
+              className="mt-5 max-w-xl text-base leading-7 text-ink/60"
+            >
               {category.intro}
             </Reveal>
           </div>
@@ -94,7 +114,11 @@ function CategorySection({ category, number }: { category: ProductCategory; numb
           <div className="grid gap-20 lg:gap-28">
             {category.items.map((item, i) => (
               // Alternate sides across the whole page, not only within one category.
-              <Showcase key={item.name} item={item} flip={(number + i) % 2 === 0} />
+              <Showcase
+                key={item.name}
+                item={item}
+                flip={(number + i) % 2 === 0}
+              />
             ))}
           </div>
         )}
@@ -118,11 +142,19 @@ function CategorySection({ category, number }: { category: ProductCategory; numb
 }
 
 /** Name, address, description, tags and buttons — shared by every layout. */
-function Details({ item, external = true }: { item: ProductItem; external?: boolean }) {
+function Details({
+  item,
+  external = true,
+}: {
+  item: ProductItem;
+  external?: boolean;
+}) {
   const ext = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
     <div>
-      <h3 className="text-3xl font-semibold leading-none tracking-[-.04em] md:text-4xl">{item.name}</h3>
+      <h3 className="text-3xl font-semibold leading-none tracking-[-.04em] md:text-4xl">
+        {item.name}
+      </h3>
       {item.url && (
         <a
           href={item.url}
@@ -132,7 +164,9 @@ function Details({ item, external = true }: { item: ProductItem; external?: bool
           {item.urlLabel} <span aria-hidden="true">↗</span>
         </a>
       )}
-      <p className="mt-5 max-w-lg text-base leading-7 text-ink/65">{item.description}</p>
+      <p className="mt-5 max-w-lg text-base leading-7 text-ink/65">
+        {item.description}
+      </p>
       <ul className="mt-6 flex flex-wrap gap-2">
         {item.tags.map((tag) => (
           <li key={tag} className="product-tag">
@@ -147,7 +181,12 @@ function Details({ item, external = true }: { item: ProductItem; external?: bool
           </a>
         )}
         {item.ctas?.map((cta) => (
-          <a key={cta.label} href={cta.href} {...ext} className="btn-outline-dark">
+          <a
+            key={cta.label}
+            href={cta.href}
+            {...ext}
+            className="btn-outline-dark"
+          >
             {cta.label}
           </a>
         ))}

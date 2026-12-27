@@ -7,10 +7,20 @@ import { Label, PAGE_TOP, Title } from "./ui";
 
 /** Turns a YouTube / Vimeo link into an embeddable player URL; anything else is treated as a video file. */
 function toEmbed(url: string): { kind: "iframe" | "video"; src: string } {
-  const youtube = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
-  if (youtube) return { kind: "iframe", src: `https://www.youtube-nocookie.com/embed/${youtube[1]}?autoplay=1&rel=0` };
+  const youtube = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/,
+  );
+  if (youtube)
+    return {
+      kind: "iframe",
+      src: `https://www.youtube-nocookie.com/embed/${youtube[1]}?autoplay=1&rel=0`,
+    };
   const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-  if (vimeo) return { kind: "iframe", src: `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1` };
+  if (vimeo)
+    return {
+      kind: "iframe",
+      src: `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1`,
+    };
   return { kind: "video", src: url };
 }
 
@@ -34,7 +44,9 @@ export default function Showreel({ asPage = false }: { asPage?: boolean }) {
         <div className="relative z-10 mx-auto mb-12 max-w-[1400px] px-5 md:px-10 lg:px-16">
           <Label light>{copy.label}</Label>
           <Title asPage={asPage}>{copy.title}</Title>
-          <p className="mt-8 max-w-xl border-t border-white/20 pt-5 text-sm leading-6 text-white/55">{copy.intro}</p>
+          <p className="mt-8 max-w-xl border-t border-white/20 pt-5 text-sm leading-6 text-white/55">
+            {copy.intro}
+          </p>
         </div>
         <button
           type="button"
@@ -106,7 +118,13 @@ export default function Showreel({ asPage = false }: { asPage?: boolean }) {
               />
             )}
             {reel?.kind === "video" && (
-              <video src={reel.src} controls autoPlay playsInline className="absolute inset-0 size-full bg-black" />
+              <video
+                src={reel.src}
+                controls
+                autoPlay
+                playsInline
+                className="absolute inset-0 size-full bg-black"
+              />
             )}
             {!reel && (
               <>
@@ -126,8 +144,12 @@ export default function Showreel({ asPage = false }: { asPage?: boolean }) {
                     height={142}
                     className="mb-8 h-auto w-36 opacity-60"
                   />
-                  <p className="text-4xl font-semibold">{copy.comingSoonTitle}</p>
-                  <p className="mt-3 text-sm text-white/45">{copy.comingSoonNote}</p>
+                  <p className="text-4xl font-semibold">
+                    {copy.comingSoonTitle}
+                  </p>
+                  <p className="mt-3 text-sm text-white/45">
+                    {copy.comingSoonNote}
+                  </p>
                 </div>
               </>
             )}
