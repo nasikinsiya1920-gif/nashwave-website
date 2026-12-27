@@ -1,5 +1,7 @@
 // All site copy lives here so it can be edited without touching layout code.
 // Anything marked "TODO" is still a placeholder: see README.md → "Still to fill in".
+// Placeholders are hidden on the site: sample testimonials (placeholder: true), "[TODO: …]" legal
+// paragraphs, empty links/images/categories.
 
 /* ------------------------------------------------------------------ */
 /* Site-wide details                                                   */
@@ -843,21 +845,26 @@ export const pageMeta = {
  * Have it reviewed (and completed) by a qualified lawyer before launch.
  */
 export const legal = {
-  /** TODO: registered legal entity name, e.g. "Nashwave Ltd". */
-  entityName: "[TODO: legal entity name]",
-  /** TODO: registered business address. */
-  address: "[TODO: registered address]",
-  /** TODO: date these policies take effect, e.g. "1 January 2027". */
-  effectiveDate: "[TODO: effective date]",
+  /** TODO: registered legal entity name, e.g. "Nashwave Ltd". Empty = "Nashwave" is used. */
+  entityName: "",
+  /** TODO: registered business address. Empty = left out of the Contact section. */
+  address: "",
+  /** TODO: date these policies take effect, e.g. "1 January 2027". Empty = the line is hidden. */
+  effectiveDate: "",
   label: "Legal",
   effectiveLabel: "Effective date",
-  reviewNote:
-    "Draft template — this page must be reviewed by a qualified lawyer before launch.",
+  /** Optional banner at the top of both legal pages (e.g. while a draft is being reviewed). Empty = hidden. */
+  reviewNote: "",
 };
+/** "Nashwave Ltd ("Nashwave", "we", "us")" once the entity name is set, else "Nashwave ("we", "us")". */
+const legalParty = legal.entityName
+  ? `${legal.entityName} ("Nashwave", "we", "us")`
+  : `Nashwave ("we", "us")`;
+const legalContact = `${[legal.entityName || site.name, legal.address].filter(Boolean).join(", ")}. Email: ${site.email}.`;
 
 export const privacyPage = {
   title: "Privacy Policy",
-  intro: `This policy explains how ${legal.entityName} ("Nashwave", "we", "us") handles personal information collected through this website.`,
+  intro: `This policy explains how ${legalParty} handles personal information collected through this website.`,
   sections: [
     {
       heading: "Information we collect",
@@ -893,14 +900,14 @@ export const privacyPage = {
     },
     {
       heading: "Contact",
-      body: [`${legal.entityName}, ${legal.address}. Email: ${site.email}.`],
+      body: [legalContact],
     },
   ],
 };
 
 export const termsPage = {
   title: "Terms of Use",
-  intro: `These terms apply to your use of this website, operated by ${legal.entityName} ("Nashwave", "we", "us"). By using the site you agree to them.`,
+  intro: `These terms apply to your use of this website, operated by ${legalParty}. By using the site you agree to them.`,
   sections: [
     {
       heading: "Use of the website",
@@ -930,7 +937,7 @@ export const termsPage = {
     },
     {
       heading: "Contact",
-      body: [`${legal.entityName}, ${legal.address}. Email: ${site.email}.`],
+      body: [legalContact],
     },
   ],
 };

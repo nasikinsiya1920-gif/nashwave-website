@@ -19,7 +19,7 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 | `/services/[slug]` | `services/[slug]/page.tsx` | ServiceHero, ServiceIncludes, Approach, WhyUs (3), Testimonials (single), Services (others), FinalCta |
 | `/products` | `products/page.tsx` | Products (intro + one section per `productCategories` entry), FinalCta. `/work` 308-redirects here (`next.config.ts`) |
 | `/contact` | `contact/page.tsx` | Contact (asPage) via ContactFromParams in `<Suspense>` (reads `?service=<slug>`) |
-| `/privacy`, `/terms` | `privacy/`, `terms/` | LegalPage — **draft text, needs legal review** |
+| `/privacy`, `/terms` | `privacy/`, `terms/` | LegalPage — **draft text, needs legal review**. `[TODO: …]` paragraphs (and sections left empty), and an empty effective date / review note, are hidden |
 | `/api/contact` | `api/contact/route.ts` | POST handler: validates the contact form and emails it via Resend |
 | `/video/[file]` | `video/[file]/route.ts` | Serves `public/assets/video/*` with byte ranges (206). Workers static assets ignore Range and Safari won't play video without it — always link videos as `/video/<file>`, never `/assets/video/...` |
 | 404 | `not-found.tsx` | Unknown URLs and unknown service slugs (`dynamicParams = false`) |
@@ -38,7 +38,7 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 - "What we do" on the homepage and /services is `ServiceStack` (copy in `serviceStack`, from the services brochure; images in `public/assets/services/`): four sticky cards, each sliding over the previous one, which keeps only its tab (number + short name) visible; covered cards shrink slightly and fade their content (JS sets `--cover`/`--depth`). Every card's sticky top is `--stack-top + i * --tab` and each reserves `(n-1-i) * --tab` margin below so all leave together. Short screens drop the secondary lists; phones under 700px tall get a plain list. The grid `Services` component is still used for "other services" on service pages.
 - Homepage "Our work" carousel (`WorkCarousel`, copy in `workSection`): scroll-snap slides, big 16:10 image (collages in `public/assets/work/`) with small text. A slide with no `image` shows a branded tile with its handle and platforms.
 - Director contacts (`contacts` in content.ts) appear in Contact (via DirectContacts), Footer and FinalCta; WhatsApp links come from `whatsappLink()`.
-- Empty placeholders hide themselves: social links render only when set; the showreel modal embeds `site.showreelUrl` when set; product categories with no items are hidden (including from the "Jump to" links). Sample clients/testimonials show a "Placeholder" tag until flagged as real.
+- Empty placeholders hide themselves: social links render only when set; the showreel modal embeds `site.showreelUrl` when set; product categories with no items are hidden (including from the "Jump to" links). Sample testimonials (`placeholder: true`) are not shown at all; the client logo strip and showreel are not rendered anywhere until real content exists.
 - Per-page metadata via `pageMetadata()` in `src/lib/seo.ts`. Add every new route to `src/app/sitemap.ts`.
 - Use the theme tokens from `globals.css` (`plum`, `coral`, `coral-soft`, `ink`, `sand`, `sand-deep`, `deep`, `teal`) — no new hard-coded hex values.
 - Bespoke styles/animations are plain CSS classes in `globals.css`. Images via `next/image`; SVGs use `unoptimized`.

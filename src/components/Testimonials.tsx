@@ -5,9 +5,13 @@ import { quotes, ui } from "@/lib/content";
 import { PlaceholderTag } from "./ui";
 import Reveal from "./Reveal";
 
+/** Only genuine quotes are shown: sample ones (`placeholder: true` in content.ts) are hidden. */
+const realQuotes = quotes.filter((q) => !q.placeholder);
+
 /**
  * Testimonial quote. With `single`, shows one fixed quote (no controls);
- * otherwise it's a carousel through every quote in content.ts.
+ * otherwise it's a carousel through every real quote in content.ts.
+ * Renders nothing until at least one quote has `placeholder: false`.
  */
 export default function Testimonials({
   startIndex = 0,
@@ -18,9 +22,11 @@ export default function Testimonials({
   single?: boolean;
   className?: string;
 }) {
-  const [index, setIndex] = useState(startIndex % quotes.length);
-  if (quotes.length === 0) return null;
-  const quote = quotes[index];
+  const [index, setIndex] = useState(
+    startIndex % Math.max(realQuotes.length, 1),
+  );
+  if (realQuotes.length === 0) return null;
+  const quote = realQuotes[index];
 
   return (
     <section className={className}>
@@ -43,12 +49,14 @@ export default function Testimonials({
             </figcaption>
           </figure>
         </Reveal>
-        {!single && quotes.length > 1 && (
+        {!single && realQuotes.length > 1 && (
           <div className="flex gap-2">
             <button
               type="button"
               aria-label={ui.prevQuote}
-              onClick={() => setIndex((index - 1 + quotes.length) % quotes.length)}
+              onClick={() =>
+                setIndex((index - 1 + realQuotes.length) % realQuotes.length)
+              }
               className="round-control"
             >
               ←
@@ -56,7 +64,7 @@ export default function Testimonials({
             <button
               type="button"
               aria-label={ui.nextQuote}
-              onClick={() => setIndex((index + 1) % quotes.length)}
+              onClick={() => setIndex((index + 1) % realQuotes.length)}
               className="round-control"
             >
               →
