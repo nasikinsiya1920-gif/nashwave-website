@@ -1,11 +1,5 @@
 import Link from "next/link";
-import {
-  routes,
-  services,
-  servicesSection,
-  ui,
-  type Service,
-} from "@/lib/content";
+import { routes, services, servicesSection, ui, type Service } from "@/lib/content";
 import Reveal from "./Reveal";
 import { Label, LinkArrow, PAGE_TOP, Title } from "./ui";
 
@@ -53,11 +47,7 @@ export default function Services({
             ))}
           </Title>
           {intro && (
-            <Reveal
-              as="p"
-              delay={260}
-              className="max-w-sm text-base leading-7 text-ink/58 lg:pb-2"
-            >
+            <Reveal as="p" delay={260} className="max-w-sm text-base leading-7 text-ink/58 lg:pb-2">
               {intro}
             </Reveal>
           )}
@@ -68,16 +58,11 @@ export default function Services({
           {items.map(({ slug, number, title: serviceTitle, copy }, i) => (
             <Reveal key={slug} delay={(i % 4) * 90} className="flex">
               <article className="service-card group w-full">
-                <span className="text-[12px] font-bold tracking-[.2em] text-coral">
-                  {number}
-                </span>
+                <span className="text-[12px] font-bold tracking-[.2em] text-coral">{number}</span>
                 <div>
                   <h3>{serviceTitle}</h3>
                   <p>{copy}</p>
-                  <Link
-                    href={routes.service(slug)}
-                    aria-label={`${ui.learnMoreLabel} ${serviceTitle}`}
-                  >
+                  <Link href={routes.service(slug)} aria-label={`${ui.learnMoreLabel} ${serviceTitle}`}>
                     {ui.learnMore}
                   </Link>
                 </div>
@@ -87,9 +72,7 @@ export default function Services({
         </div>
         {showAllLink && (
           <div className="mt-10">
-            <LinkArrow href={routes.services}>
-              {servicesSection.allLink}
-            </LinkArrow>
+            <LinkArrow href={routes.services}>{servicesSection.allLink}</LinkArrow>
           </div>
         )}
       </div>

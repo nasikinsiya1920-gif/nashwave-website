@@ -50,11 +50,7 @@ export default function Reveal({
   const style = { "--reveal-delay": `${delay}ms` } as React.CSSProperties;
   return (
     <Tag ref={ref as React.Ref<never>} className={classes} style={style}>
-      {variant === "line" ? (
-        <span className="reveal-line-inner">{children}</span>
-      ) : (
-        children
-      )}
+      {variant === "line" ? <span className="reveal-line-inner">{children}</span> : children}
     </Tag>
   );
 }

@@ -1,9 +1,4 @@
-import {
-  clients,
-  clientsArePlaceholder,
-  clientsSection as copy,
-  ui,
-} from "@/lib/content";
+import { clients, clientsArePlaceholder, clientsSection as copy, ui } from "@/lib/content";
 import { Label, PlaceholderTag } from "./ui";
 
 /** "Trusted by" heading plus the scrolling client-name strip. */
@@ -24,11 +19,7 @@ export default function ClientLogos() {
         <div className="marquee-track flex w-max gap-20 px-10">
           {[0, 1].flatMap((r) =>
             clients.map((logo, i) => (
-              <span
-                key={`${r}-${i}`}
-                aria-hidden={r === 1}
-                className="text-2xl font-bold text-ink/28 hover:text-plum"
-              >
+              <span key={`${r}-${i}`} aria-hidden={r === 1} className="text-2xl font-bold text-ink/28 hover:text-plum">
                 {logo}
               </span>
             )),

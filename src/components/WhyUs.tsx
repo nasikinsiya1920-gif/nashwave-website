@@ -21,33 +21,22 @@ export default function WhyUs({
         <div className="grid gap-10 lg:grid-cols-[1.2fr_.8fr]">
           <Reveal as="div" delay={80}>
             <h2 className="display-title">
-              {copy.titleLead}{" "}
-              <span className="text-coral-soft">{copy.titleAccent}</span>
+              {copy.titleLead} <span className="text-coral-soft">{copy.titleAccent}</span>
             </h2>
           </Reveal>
           {showIntro && (
-            <Reveal
-              as="p"
-              delay={220}
-              className="max-w-md self-end text-lg leading-8 text-white/65"
-            >
+            <Reveal as="p" delay={220} className="max-w-md self-end text-lg leading-8 text-white/65">
               {copy.intro}
             </Reveal>
           )}
         </div>
         <div className="mt-20 grid gap-px bg-white/15 md:grid-cols-2 lg:grid-cols-3">
           {reasons.slice(0, count).map(({ title, copy: text }, index) => (
-            <Reveal
-              key={title}
-              delay={(index % 3) * 110}
-              className="flex bg-plum"
-            >
+            <Reveal key={title} delay={(index % 3) * 110} className="flex bg-plum">
               <article className="usp-card w-full md:min-h-72 bg-plum p-8">
                 <KineticIcon type={index} />
                 <h3 className="mb-3 text-xl font-semibold">{title}</h3>
-                <p className="text-base leading-7 text-white/65 md:text-sm md:leading-6">
-                  {text}
-                </p>
+                <p className="text-base leading-7 text-white/65 md:text-sm md:leading-6">{text}</p>
               </article>
             </Reveal>
           ))}

@@ -37,14 +37,11 @@ export default function ScrollMotion() {
     };
     const setup = () =>
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        for (const el of document.querySelectorAll<HTMLElement>(
-          "[data-parallax]",
-        )) {
+        for (const el of document.querySelectorAll<HTMLElement>("[data-parallax]")) {
           const parent = el.parentElement;
           if (!parent) continue;
           const factor = Number(el.dataset.parallax || 0.15);
-          const range = () =>
-            (parent.offsetHeight + window.innerHeight) * 0.5 * factor;
+          const range = () => (parent.offsetHeight + window.innerHeight) * 0.5 * factor;
           gsap.fromTo(
             el,
             { y: () => -range() },
@@ -62,49 +59,34 @@ export default function ScrollMotion() {
           );
         }
 
-        for (const el of document.querySelectorAll<HTMLElement>(
-          "main .display-title, main .product-category-title",
-        )) {
+        for (const el of document.querySelectorAll<HTMLElement>("main .display-title, main .product-category-title")) {
           if (el.closest("[data-mode='pin']")) continue;
           gsap.fromTo(
             el,
             { y: 36 },
-            {
-              y: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: el,
-                start: "top bottom",
-                end: "top 60%",
-                scrub: 0.5,
-              },
-            },
+            { y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 60%", scrub: 0.5 } },
           );
         }
 
         const drift = [36, 84, 52, 104, 64];
-        document
-          .querySelectorAll<HTMLElement>(".process-board .process-card")
-          .forEach((card, i) => {
-            gsap.fromTo(
-              card,
-              { "--drift": `${drift[i % drift.length]}px` },
-              {
-                "--drift": "0px",
-                ease: "none",
-                scrollTrigger: {
-                  trigger: card.closest(".process-board"),
-                  start: "top bottom",
-                  end: "center center",
-                  scrub: 0.6,
-                },
+        document.querySelectorAll<HTMLElement>(".process-board .process-card").forEach((card, i) => {
+          gsap.fromTo(
+            card,
+            { "--drift": `${drift[i % drift.length]}px` },
+            {
+              "--drift": "0px",
+              ease: "none",
+              scrollTrigger: {
+                trigger: card.closest(".process-board"),
+                start: "top bottom",
+                end: "center center",
+                scrub: 0.6,
               },
-            );
-          });
+            },
+          );
+        });
 
-        for (const el of document.querySelectorAll<HTMLElement>(
-          "[data-band]",
-        )) {
+        for (const el of document.querySelectorAll<HTMLElement>("[data-band]")) {
           const dir = el.dataset.band === "right" ? 1 : -1;
           gsap.fromTo(
             el,
@@ -112,12 +94,7 @@ export default function ScrollMotion() {
             {
               xPercent: dir === 1 ? 0 : -22,
               ease: "none",
-              scrollTrigger: {
-                trigger: el.parentElement,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.4,
-              },
+              scrollTrigger: { trigger: el.parentElement, start: "top bottom", end: "bottom top", scrub: 0.4 },
             },
           );
         }
@@ -133,16 +110,11 @@ export default function ScrollMotion() {
       timer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
     };
     const imgs = [...document.images].filter((img) => !img.complete);
-    imgs.forEach((img) =>
-      img.addEventListener("load", refresh, { once: true }),
-    );
+    imgs.forEach((img) => img.addEventListener("load", refresh, { once: true }));
     window.addEventListener("load", refresh);
     // Initial #anchor: the browser jumps before pinned sections add their height, so jump again
     // (instantly) once everything has loaded and ScrollTrigger has re-measured.
-    const hash =
-      window.location.hash.length > 1
-        ? decodeURIComponent(window.location.hash.slice(1))
-        : "";
+    const hash = window.location.hash.length > 1 ? decodeURIComponent(window.location.hash.slice(1)) : "";
     const toHash = () => {
       const target = hash && document.getElementById(hash);
       if (!target) return;
