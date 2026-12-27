@@ -11,7 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
  * GSAP + ScrollTrigger scroll-linked motion for every page (mounted once in the layout):
  *  - [data-parallax="0.2"] background layers move slower than the page
  *  - section headings (.display-title, .product-category-title) slide up slightly as they enter
- *  - process cards drift in at slightly different speeds (via --drift, so their tilt/hover stay)
  *  - [data-band="left" | "right"] text bands move sideways in opposite directions
  * Only transform/opacity-style properties are animated. With reduced motion nothing is created.
  * Everything is reverted on route change/unmount; ScrollTrigger re-measures on resize and after
@@ -67,24 +66,6 @@ export default function ScrollMotion() {
             { y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 60%", scrub: 0.5 } },
           );
         }
-
-        const drift = [36, 84, 52, 104, 64];
-        document.querySelectorAll<HTMLElement>(".process-board .process-card").forEach((card, i) => {
-          gsap.fromTo(
-            card,
-            { "--drift": `${drift[i % drift.length]}px` },
-            {
-              "--drift": "0px",
-              ease: "none",
-              scrollTrigger: {
-                trigger: card.closest(".process-board"),
-                start: "top bottom",
-                end: "center center",
-                scrub: 0.6,
-              },
-            },
-          );
-        });
 
         for (const el of document.querySelectorAll<HTMLElement>("[data-band]")) {
           const dir = el.dataset.band === "right" ? 1 : -1;

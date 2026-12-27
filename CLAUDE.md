@@ -13,9 +13,9 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 ## Pages (`src/app/`)
 | Route | File | Built from |
 |---|---|---|
-| `/` | `page.tsx` | MorphLogo, Hero, Tagline, FeatureVideo (brand video), About, ServiceStack, Audience, WorkCarousel, CleverCut, WhyUs (3), Approach, Contact, FeatureVideo (film), FinalCta |
-| `/about` | `about/page.tsx` | About (asPage), Audience, WhyUs (all 6), Approach, FinalCta |
-| `/services` | `services/page.tsx` | ServiceStack (asPage), Audience, Approach, FinalCta |
+| `/` | `page.tsx` | MorphLogo, Hero, Tagline, FeatureVideo (brand video), About, ServiceStack, Audience, WorkCarousel, CleverCut, WhyUs (3), Contact, FeatureVideo (film), FinalCta |
+| `/about` | `about/page.tsx` | About (asPage), Audience, WhyUs (all 6), FinalCta |
+| `/services` | `services/page.tsx` | ServiceStack (asPage), Audience, FinalCta |
 | `/services/[slug]` | `services/[slug]/page.tsx` | ServiceHero (statement + CTA), ServiceShowcase (end-to-end picture), ServiceIncludes, WorkCarousel (that service's projects, `workFor(slug)`), WhyUs (3), Services (others), FinalCta. Copy per slug in `servicePages` |
 | `/products` | `products/page.tsx` | Products (intro + one section per `productCategories` entry), FinalCta. `/work` 308-redirects here (`next.config.ts`) |
 | `/contact` | `contact/page.tsx` | Contact (asPage) via ContactFromParams in `<Suspense>` (reads `?service=<slug>`) |
@@ -35,6 +35,7 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 - Homepage tagline ("Turn the Tide…") is a compact band (`.tagline-band`) right under the hero, followed by the full-width brand video (`brandVideo` in content.ts, hidden while empty). The older film (`featureVideo`) is near the end of the page; both use `FeatureVideo` (`copy`/`name` props). `<main>` uses `overflow-x-clip` (never `overflow: hidden`, it breaks the sticky ServiceStack).
 - Hero wave sound (`heroSound`): off by default (no autoplay); the hero button turns it on and it fades out as the hero scrolls away. `public/assets/audio/waves-calm.mp3` is a generated stand-in; empty `src` hides the button.
 - Homepage CleverCut section (`CleverCut`, copy in `clevercutSection`): star product with the vertical intro video `clevercut-intro.mp4` in a phone frame, user count and the free-trial button to optimizer.nashwavetech.com.
+- The "Approach"/process section was removed everywhere (pages, header and footer menus) at the client's request.
 - ScrollFx makes every new page open at its top instantly (the site-wide smooth scrolling would otherwise leave you partway down); back/forward and #anchor links keep normal behaviour.
 - Scroll reveals: wrap text in `<Reveal>` (`variant="line"` for heading lines, `delay` to stagger). "Start with a conversation" uses `.btn-attention` (animated colour sweep + pulse). Every animation has a `prefers-reduced-motion` fallback — keep it that way.
 - Footer: big looping light logo (`FooterLogo`) above the links. When the whole footer fits on screen, `html.footer-curtain` pins it behind `<main>`, which lifts away like a curtain (rounded bottom + shadow); on phones it scrolls normally.
@@ -46,7 +47,7 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 - Per-page metadata via `pageMetadata()` in `src/lib/seo.ts`. Add every new route to `src/app/sitemap.ts`.
 - Use the theme tokens from `globals.css` (`plum`, `coral`, `coral-soft`, `ink`, `sand`, `sand-deep`, `deep`, `teal`) — no new hard-coded hex values.
 - Bespoke styles/animations are plain CSS classes in `globals.css`. Images via `next/image`; SVGs use `unoptimized`.
-- Client components (`"use client"`) only where there is state, pointer/scroll logic or URL params: Header, MorphLogo, Hero, CleverCut, Showreel, Approach (scroll-in + hover state for the process board), Testimonials, Contact, ContactFromParams, Reveal, FooterLogo, FeatureVideo, WorkCarousel, ServiceStack, Analytics, ScrollFx.
+- Client components (`"use client"`) only where there is state, pointer/scroll logic or URL params: Header, MorphLogo, Hero, CleverCut, Showreel, Testimonials, Contact, ContactFromParams, Reveal, FooterLogo, FeatureVideo, WorkCarousel, ServiceStack, Analytics, ScrollFx.
 - `ScrollFx` (in the layout) is the one scroll listener for: the top progress bar, `[data-parallax]` background layers (`.parallax-layer`), `[data-scroll-words]` word-by-word highlight (`ScrollWords`), and `html.footer-in` for the footer reveal.
 - Analytics: Google Tag Manager container `site.gtmId` (content.ts), loaded after hydration by `Analytics` in the layout (plus the `<noscript>` iframe). GA4 is configured inside GTM, not in code. Custom events go through `track()` in `src/lib/analytics.ts` (dataLayer push): `generate_lead` (contact form sent), `contact_click` (tel/mailto/WhatsApp links, method param), `video_sound_on`. Each needs a Custom Event trigger + GA4 Event tag in GTM. Empty `gtmId` = no tracking.
 - Contact form POSTs `FormData` to `/api/contact`, which sends it with Resend using `RESEND_API_KEY` (secret), `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. Keep the field names (name, email, company, service, message, bot-field honeypot) in sync between `Contact.tsx` and the route.

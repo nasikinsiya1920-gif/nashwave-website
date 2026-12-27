@@ -90,7 +90,6 @@ export const socialLinks = [
 export const routes = {
   home: "/",
   about: "/about",
-  approach: "/about#approach",
   services: "/services",
   service: (slug: string) => `/services/${slug}`,
   products: "/products",
@@ -104,7 +103,6 @@ export const routes = {
 export const navLinks = [
   { name: "About", href: routes.about, match: routes.about },
   { name: "Services", href: routes.services, match: routes.services },
-  { name: "Approach", href: routes.approach, match: null },
   { name: "Products", href: routes.products, match: routes.products },
 ];
 
@@ -114,7 +112,6 @@ export const footerNav = {
   connectTitle: "Connect",
   company: [
     { name: "About", href: routes.about },
-    { name: "Approach", href: routes.approach },
     { name: "Products", href: routes.products },
     { name: "Contact", href: routes.contact },
   ],
@@ -213,7 +210,7 @@ export const getService = (slug: string) =>
   services.find((s) => s.slug === slug);
 
 /* ------------------------------------------------------------------ */
-/* Why us, approach, clients, testimonials, case studies               */
+/* Why us, clients, testimonials, case studies                         */
 /* ------------------------------------------------------------------ */
 
 /** The homepage shows the first 3; /about shows all 6. */
@@ -383,12 +380,12 @@ export const productCategories: ProductCategory[] = [
         urlLabel: "optimizer.nashwavetech.com",
         description:
           "A sheet-cutting optimiser for glass processors. Enter the sheet and piece sizes and it works out the exact cutting layout with the least wastage, with yield, offcuts, Excel export and printable piece labels.",
-        tags: ["Web app", "SaaS", "Free 3-day trial"],
+        tags: ["Web app", "SaaS", "Free 5-day trial"],
         images: {
           desktop: "/assets/products/optimizer-desktop.webp",
           phone: "/assets/products/optimizer-phone.webp",
         },
-        visitLabel: "Start a free 3-day trial",
+        visitLabel: "Start a free 5-day trial",
       },
     ],
   },
@@ -487,7 +484,6 @@ export const aboutSection = {
   titleEmphasis: "partner.",
   intro:
     "We turn your business into a brand people recognise and remember, with a clear look, a consistent voice and a personality your customers connect with. Then we give it what it needs to grow online: social media, a website, and digital tools that keep the business running smoothly.",
-  approachLink: "See how we work",
   imageAlt: "Layered white floor with a flowing wave texture",
   povTag: "Our goal",
   povLead: "Your business deserves to be known.",
@@ -656,16 +652,6 @@ export const whyUsSection = {
     "You focus on running the business. We make sure it is seen, remembered and running smoothly online.",
 };
 
-export const approachSection = {
-  label: "How We Work",
-  title: "Process",
-  cornerTop: "How we work together",
-  cornerBottom: "Step by step",
-  intro:
-    "Five clear steps from the first conversation to a brand that keeps growing.",
-  cta: "Start with a conversation",
-};
-
 export const clientsSection = {
   label: "Trusted By",
   title: "Brands that chose to move with us.",
@@ -800,7 +786,7 @@ export const clevercutSection = {
   stat: "50+",
   statLabel: "glass businesses already benefitting",
   cta: "Start your free trial today",
-  ctaNote: "No payment needed",
+  ctaNote: "5 days free · No payment needed",
   ctaHref: "https://optimizer.nashwavetech.com",
   video: "/video/clevercut-intro.mp4",
   poster: "/assets/video/clevercut-poster.webp",

@@ -1,4 +1,3 @@
-import Approach from "@/components/Approach";
 import Audience from "@/components/Audience";
 import FinalCta from "@/components/FinalCta";
 import ServiceStack from "@/components/ServiceStack";
@@ -15,7 +14,6 @@ export default function ServicesPage() {
     <main className="overflow-x-clip bg-sand text-ink">
       <ServiceStack asPage />
       <Audience />
-      <Approach />
       <FinalCta />
     </main>
   );

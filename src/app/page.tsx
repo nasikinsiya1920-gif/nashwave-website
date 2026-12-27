@@ -1,5 +1,4 @@
 import About from "@/components/About";
-import Approach from "@/components/Approach";
 import AudienceHorizontal from "@/components/AudienceHorizontal";
 import CleverCut from "@/components/CleverCut";
 import Contact from "@/components/Contact";
@@ -31,7 +30,6 @@ export default function Home() {
       <WorkCarousel />
       <CleverCut />
       <WhyUs count={3} />
-      <Approach ctaHref="#contact" />
       {/* "Brands that chose to move with us" (ClientLogos + Testimonials) is hidden on the homepage
           until real clients are available (ClientLogos is not used on any page right now). */}
       <Contact />

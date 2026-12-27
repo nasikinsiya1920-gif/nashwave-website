@@ -1,5 +1,4 @@
 import About from "@/components/About";
-import Approach from "@/components/Approach";
 import Audience from "@/components/Audience";
 import FinalCta from "@/components/FinalCta";
 import WhyUs from "@/components/WhyUs";
@@ -14,7 +13,6 @@ export default function AboutPage() {
       <About asPage />
       <Audience />
       <WhyUs count={reasons.length} />
-      <Approach />
       <FinalCta />
     </main>
   );
