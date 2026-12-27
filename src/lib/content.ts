@@ -29,8 +29,6 @@ export const site = {
     locality: "Virar West",
     postalCode: "401303",
   },
-  /** Short name for the area we serve, used in titles and headings. */
-  serviceArea: "Mumbai & Virar",
   /** Every area along the way (Western line), for Google's "areas served" and the "Where are you based?" answer. */
   areasServed: [
     "Mumbai",
@@ -478,8 +476,8 @@ export const liveProductCategories = productCategories.filter(
 /* ------------------------------------------------------------------ */
 
 export const heroSection = {
-  // The homepage's main heading (h1) for search engines: what we do and where.
-  eyebrow: "Branding · Social Media · Websites · Custom Web Apps · Mumbai to Virar",
+  // The homepage's main heading (h1): what we do.
+  eyebrow: "Branding · Social Media · Websites · Custom Web Apps & More",
   cursorWords: [
     "Branding",
     "Social media",
@@ -555,7 +553,7 @@ export const servicesSection = {
   /** /services page heading (h1): names the services, which is what people search for. */
   pageTitle: ["Branding, social media,", "websites & web apps."],
   intro:
-    "Logo design and branding, social media management, website design and custom web app development from Mumbai to Virar: everything your business needs to look professional, get noticed online and run smoothly, from one team.",
+    "Logo design and branding, social media management, website design and custom web app development: everything your business needs to look professional, get noticed online and run smoothly, from one team.",
   allLink: "See all services",
 };
 
@@ -1036,7 +1034,7 @@ export const servicePages: Record<
     /** Search result title (shown as is, keep under ~60 characters) and description (under ~160). */
     seoTitle: string;
     seoDescription: string;
-    /** The page's main heading (h1) for search: the service and the city, shown above the statement. */
+    /** The page's main heading (h1): the service, shown above the statement. */
     heading: string;
     /** "Chat with us" message: "…I'd like to know more about <chatTopic>." */
     chatTopic: string;
@@ -1059,7 +1057,7 @@ export const servicePages: Record<
     seoTitle: "Logo Design & Branding in Mumbai & Virar | From ₹10,000",
     seoDescription:
       "Logo design and brand identity for small businesses and startups from Mumbai to Virar: logo, colours, fonts and brand guidelines. Starting from ₹10,000.",
-    heading: "Logo design & branding in Mumbai & Virar",
+    heading: "Logo design & branding",
     chatTopic: "logo design and branding",
     faqs: [
       {
@@ -1098,7 +1096,7 @@ export const servicePages: Record<
     seoTitle: "Social Media Management in Mumbai & Virar | Nashwave",
     seoDescription:
       "Instagram management from Mumbai to Virar: content plans, posts, reels, videography and editing for coaches and small businesses. From ₹20,000/month.",
-    heading: "Social media management in Mumbai & Virar",
+    heading: "Social media management",
     chatTopic: "social media management",
     faqs: [
       {
@@ -1137,7 +1135,7 @@ export const servicePages: Record<
     seoTitle: "Website Design in Mumbai & Virar | From ₹12,000",
     seoDescription:
       "Mobile-friendly website design for small businesses from Mumbai to Virar. 5-page static websites from ₹12,000, with WhatsApp and enquiry buttons built in.",
-    heading: "Website design & development in Mumbai & Virar",
+    heading: "Website design & development",
     chatTopic: "a website for my business",
     faqs: [
       {
@@ -1176,7 +1174,7 @@ export const servicePages: Record<
     seoTitle: "Custom Web App Development in Mumbai & Virar | Nashwave",
     seoDescription:
       "Custom web apps, dashboards, CRM and automation for growing businesses from Mumbai to Virar and across India, built around how you work. Starting from ₹20,000.",
-    heading: "Custom web app development in Mumbai & Virar",
+    heading: "Custom web app development",
     chatTopic: "a custom web app",
     faqs: [
       {
