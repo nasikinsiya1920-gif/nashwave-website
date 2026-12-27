@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contactPeople, contacts, firstName, footerNav as copy, routes, services, site } from "@/lib/content";
+import { contactPeople, contacts, firstName, footerNav as copy, routes, services, site, fullAddress, mapsLink } from "@/lib/content";
 import FooterLogo from "./FooterLogo";
 import { SocialLinks } from "./ui";
 
@@ -35,6 +35,9 @@ export default function Footer() {
           <div className="footer-col footer-reveal" style={{ "--d": "270ms" } as React.CSSProperties}>
             <b>{copy.connectTitle}</b>
             <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="max-w-[16rem] leading-6">
+              {fullAddress}
+            </a>
             {contacts.map((person) => (
               <div key={person.tel} className="mt-5">
                 <span className="block text-[15px] font-semibold text-ink/80">{firstName(person)}</span>

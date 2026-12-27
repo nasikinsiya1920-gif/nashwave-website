@@ -2,7 +2,15 @@
 
 import Image from "next/image";
 import { FormEvent, useState } from "react";
-import { chat, contactSection as copy, getService, site } from "@/lib/content";
+import {
+  addressLabel,
+  chat,
+  contactSection as copy,
+  fullAddress,
+  getService,
+  mapsLink,
+  site,
+} from "@/lib/content";
 import { track } from "@/lib/analytics";
 import DirectContacts from "./DirectContacts";
 import { Label, PAGE_TOP, SocialLinks, Title } from "./ui";
@@ -174,6 +182,17 @@ export default function Contact({
                 className="tap-link mt-9 text-2xl font-semibold text-coral-soft"
               >
                 {site.email}
+              </a>
+              <a
+                href={mapsLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 block max-w-xs text-sm leading-6 text-white/60 hover:text-coral-soft"
+              >
+                <span className="block text-[12px] font-bold uppercase tracking-[.2em] text-white/40">
+                  {addressLabel}
+                </span>
+                {fullAddress}
               </a>
               <DirectContacts />
               <SocialLinks className="mt-12 flex gap-6 text-[12px] font-bold uppercase tracking-[.17em] text-white/60" />

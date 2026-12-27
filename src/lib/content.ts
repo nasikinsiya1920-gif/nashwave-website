@@ -12,17 +12,41 @@ export const site = {
   url: "https://nashwavetech.com",
   // Search result title and description for the homepage (keep the title under ~60 characters and
   // the description under ~160, or Google cuts them off).
-  title: "Branding, Social Media & Website Agency in Mumbai | Nashwave",
+  title: "Branding, Social Media & Websites, Mumbai & Virar | Nashwave",
   description:
-    "Logo design, social media management, website design and custom web apps for founders and small businesses in Mumbai and across India. Plans from ₹10,000.",
+    "Logo design, social media, websites and custom web apps for small businesses from Mumbai to Virar: Mira Road, Bhayandar, Vasai, Nalasopara. From ₹10,000.",
   /**
    * Where the business is, for Google (local search, structured data) and the homepage heading.
    * Check these are right: they decide which local searches the site shows up for.
    */
-  city: "Mumbai",
+  city: "Virar",
   region: "Maharashtra",
   country: "India",
   countryCode: "IN",
+  /** Office address: shown in the enquiry section and footer (linked to Google Maps) and given to Google. */
+  address: {
+    street: "11, Unique Rashmi Shopping Centre, Agashi Road",
+    locality: "Virar West",
+    postalCode: "401303",
+  },
+  /** Short name for the area we serve, used in titles and headings. */
+  serviceArea: "Mumbai & Virar",
+  /** Every area along the way (Western line), for Google's "areas served" and the "Where are you based?" answer. */
+  areasServed: [
+    "Mumbai",
+    "Andheri",
+    "Goregaon",
+    "Malad",
+    "Kandivali",
+    "Borivali",
+    "Dahisar",
+    "Mira Road",
+    "Bhayandar",
+    "Naigaon",
+    "Vasai",
+    "Nalasopara",
+    "Virar",
+  ],
   tagline: "Turn the Tide. Move the Business.",
   email: "sales@nashwavetech.com",
   /** TODO: full profile URLs. Any link left empty is hidden everywhere on the site. */
@@ -58,13 +82,18 @@ export const contacts = [
   },
   {
     name: "Insiya",
-    role: "Lead Designer",
+    role: "Design Consultant",
     email: "design@nashwavetech.com",
     phone: "+91 90042 16877",
     tel: "+919004216877",
     whatsapp: "919004216877",
   },
 ];
+
+/** The office address on one line, and a Google Maps link to it. */
+export const fullAddress = `${site.address.street}, ${site.address.locality}, ${site.region} ${site.address.postalCode}`;
+export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`;
+export const addressLabel = "Visit us";
 
 export type DirectContact = (typeof contacts)[number];
 
@@ -450,7 +479,7 @@ export const liveProductCategories = productCategories.filter(
 
 export const heroSection = {
   // The homepage's main heading (h1) for search engines: what we do and where.
-  eyebrow: "Branding · Social Media · Websites · Custom Web Apps · Mumbai, India",
+  eyebrow: "Branding · Social Media · Websites · Custom Web Apps · Mumbai to Virar",
   cursorWords: [
     "Branding",
     "Social media",
@@ -526,7 +555,7 @@ export const servicesSection = {
   /** /services page heading (h1): names the services, which is what people search for. */
   pageTitle: ["Branding, social media,", "websites & web apps."],
   intro:
-    "Logo design and branding, social media management, website design and custom web app development in Mumbai: everything your business needs to look professional, get noticed online and run smoothly, from one team.",
+    "Logo design and branding, social media management, website design and custom web app development from Mumbai to Virar: everything your business needs to look professional, get noticed online and run smoothly, from one team.",
   allLink: "See all services",
 };
 
@@ -992,7 +1021,7 @@ export const faqSection = {
     },
     {
       q: "Where are you based?",
-      a: "We are based in Mumbai and work with businesses over calls and WhatsApp, so you can reach us wherever you are.",
+      a: "Our office is at 11, Unique Rashmi Shopping Centre, Agashi Road, Virar West. We work with businesses all the way from Mumbai to Virar, including Borivali, Dahisar, Mira Road, Bhayandar, Naigaon, Vasai and Nalasopara, and over calls and WhatsApp wherever you are.",
     },
   ],
 };
@@ -1027,10 +1056,10 @@ export const servicePages: Record<
   }
 > = {
   "logo-branding": {
-    seoTitle: "Logo Design & Branding Services in Mumbai | From ₹10,000",
+    seoTitle: "Logo Design & Branding in Mumbai & Virar | From ₹10,000",
     seoDescription:
-      "Logo design and brand identity for small businesses and startups in Mumbai: logo, colours, fonts and brand guidelines. Starting from ₹10,000.",
-    heading: "Logo design & branding services in Mumbai",
+      "Logo design and brand identity for small businesses and startups from Mumbai to Virar: logo, colours, fonts and brand guidelines. Starting from ₹10,000.",
+    heading: "Logo design & branding in Mumbai & Virar",
     chatTopic: "logo design and branding",
     faqs: [
       {
@@ -1066,10 +1095,10 @@ export const servicePages: Record<
     },
   },
   "social-media": {
-    seoTitle: "Social Media Management Agency in Mumbai | Nashwave",
+    seoTitle: "Social Media Management in Mumbai & Virar | Nashwave",
     seoDescription:
-      "Instagram and social media management in Mumbai: content plans, posts, reels, videography and editing for coaches and small businesses. From ₹20,000/month.",
-    heading: "Social media management in Mumbai",
+      "Instagram management from Mumbai to Virar: content plans, posts, reels, videography and editing for coaches and small businesses. From ₹20,000/month.",
+    heading: "Social media management in Mumbai & Virar",
     chatTopic: "social media management",
     faqs: [
       {
@@ -1105,10 +1134,10 @@ export const servicePages: Record<
     },
   },
   websites: {
-    seoTitle: "Website Design Company in Mumbai | From ₹12,000",
+    seoTitle: "Website Design in Mumbai & Virar | From ₹12,000",
     seoDescription:
-      "Mobile-friendly website design for small businesses in Mumbai. 5-page static websites from ₹12,000, with WhatsApp and enquiry buttons built in.",
-    heading: "Website design & development in Mumbai",
+      "Mobile-friendly website design for small businesses from Mumbai to Virar. 5-page static websites from ₹12,000, with WhatsApp and enquiry buttons built in.",
+    heading: "Website design & development in Mumbai & Virar",
     chatTopic: "a website for my business",
     faqs: [
       {
@@ -1144,10 +1173,10 @@ export const servicePages: Record<
     },
   },
   "custom-web-apps": {
-    seoTitle: "Custom Web App Development in Mumbai | Nashwave",
+    seoTitle: "Custom Web App Development in Mumbai & Virar | Nashwave",
     seoDescription:
-      "Custom web apps, dashboards, CRM and automation for growing businesses in Mumbai and across India, built around how you work. Starting from ₹20,000.",
-    heading: "Custom web app development in Mumbai",
+      "Custom web apps, dashboards, CRM and automation for growing businesses from Mumbai to Virar and across India, built around how you work. Starting from ₹20,000.",
+    heading: "Custom web app development in Mumbai & Virar",
     chatTopic: "a custom web app",
     faqs: [
       {
@@ -1220,7 +1249,7 @@ export const pageMeta = {
     /** Search result title, shown as is. */
     seoTitle: "Branding, Social Media & Website Services | Nashwave",
     description:
-      "Logo design, social media management, website design and custom web apps in Mumbai, from one team. Plans from ₹10,000 for founders and small businesses.",
+      "Logo design, social media management, website design and custom web apps from Mumbai to Virar, from one team. Plans from ₹10,000 for small businesses.",
     image: "/assets/nashwave-ocean.jpg",
   },
   products: {
@@ -1264,8 +1293,8 @@ export const pageMeta = {
 export const legal = {
   /** TODO: registered legal entity name, e.g. "Nashwave Ltd". Empty = "Nashwave" is used. */
   entityName: "",
-  /** TODO: registered business address. Empty = left out of the Contact section. */
-  address: "",
+  /** Business address, shown in the contact details of the privacy and terms pages. */
+  address: "11, Unique Rashmi Shopping Centre, Agashi Road, Virar West, Maharashtra 401303",
   /** TODO: date these policies take effect, e.g. "1 January 2027". Empty = the line is hidden. */
   effectiveDate: "",
   label: "Legal",

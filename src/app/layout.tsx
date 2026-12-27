@@ -8,7 +8,7 @@ import ScrollMotion from "@/components/ScrollMotion";
 import "./globals.css";
 import { FloatingChat } from "@/components/Chat";
 import JsonLd from "@/components/JsonLd";
-import { chat, services, site, starterPlans } from "@/lib/content";
+import { chat, mapsLink, services, site, starterPlans } from "@/lib/content";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -78,14 +78,14 @@ const organizationJsonLd = {
       priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
-        addressLocality: site.city,
+        streetAddress: site.address.street,
+        addressLocality: site.address.locality,
+        postalCode: site.address.postalCode,
         addressRegion: site.region,
         addressCountry: site.countryCode,
       },
-      areaServed: [
-        { "@type": "City", name: site.city },
-        { "@type": "Country", name: site.country },
-      ],
+      hasMap: mapsLink,
+      areaServed: site.areasServed.map((name) => ({ "@type": "City", name })),
       sameAs: Object.values(site.social).filter(Boolean),
       hasOfferCatalog: {
         "@type": "OfferCatalog",

@@ -63,10 +63,7 @@ export default async function ServicePage({ params }: Props) {
     description: page?.seoDescription ?? service.copy,
     url: `${site.url}${routes.service(slug)}`,
     provider: { "@id": `${site.url}/#business` },
-    areaServed: [
-      { "@type": "City", name: site.city },
-      { "@type": "Country", name: site.country },
-    ],
+    areaServed: site.areasServed.map((name) => ({ "@type": "City", name })),
     ...(plan && {
       offers: {
         "@type": "Offer",

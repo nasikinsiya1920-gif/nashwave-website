@@ -46,7 +46,7 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 - Empty placeholders hide themselves: social links render only when set; the showreel modal embeds `site.showreelUrl` when set; product categories with no items are hidden (including from the "Jump to" links). Sample testimonials (`placeholder: true`) are not shown at all; the client logo strip and showreel are not rendered anywhere until real content exists.
 - Per-page metadata via `pageMetadata()` in `src/lib/seo.ts` (`seoTitle` = full search title used as is). Add every new route to `src/app/sitemap.ts`.
 - **SEO** (targets: "logo design / social media management / website design / custom web app" + Mumbai, plus price questions):
-  - Location lives in `site.city` / `region` / `country` (used in titles, headings and structured data).
+  - Target area is "Mumbai to Virar" (Western line). Office: `site.address` (11, Unique Rashmi Shopping Centre, Agashi Road, Virar West 401303), shown with a Google Maps link (`fullAddress` / `mapsLink`) in the enquiry section and footer. `site.serviceArea` / `areasServed` feed titles, headings, the "Where are you based?" FAQ and structured data.
   - Homepage: `site.title` / `site.description`; the hero line (`heroSection.eyebrow`) is the page's only h1 (the "Turn the Tide" band is an h2).
   - Service pages: `servicePages[slug].seoTitle` / `seoDescription`; the h1 is `heading` (service + city), the big statement under it is a `<p>`.
   - /services: `pageMeta.services.seoTitle`; its h1 is `servicesSection.pageTitle`.
