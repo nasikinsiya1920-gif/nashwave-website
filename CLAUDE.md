@@ -21,6 +21,8 @@ Marketing site for Nashwave (nashwavetech.com, hosted on Cloudflare Workers) —
 | `/contact` | `contact/page.tsx` | Contact (asPage) via ContactFromParams in `<Suspense>` (reads `?service=<slug>`) |
 | `/privacy`, `/terms` | `privacy/`, `terms/` | LegalPage — **draft text, needs legal review**. `[TODO: …]` paragraphs (and sections left empty), and an empty effective date / review note, are hidden |
 | `/api/contact` | `api/contact/route.ts` | POST handler: validates the contact form and emails it via Resend |
+| `/onboarding/[client]` | `onboarding/[client]/page.tsx` | OnboardingForm: a client's questionnaire, content in `src/lib/onboarding.ts` (not content.ts). Shared by link only: noindex, not in the sitemap or menus |
+| `/api/onboarding` | `api/onboarding/route.ts` | POST handler: builds a Word document of the answers (`src/lib/onboardingDoc.ts`, `docx` package) and emails it via Resend to `ONBOARDING_TO_EMAIL`, else `CONTACT_TO_EMAIL` |
 | `/video/[file]` | `video/[file]/route.ts` | Serves `public/assets/video/*` with byte ranges (206). Workers static assets ignore Range and Safari won't play video without it — always link videos as `/video/<file>`, never `/assets/video/...` |
 | 404 | `not-found.tsx` | Unknown URLs and unknown service slugs (`dynamicParams = false`) |
 
