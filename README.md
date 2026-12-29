@@ -92,6 +92,11 @@ The form posts to `/api/contact` (`src/app/api/contact/route.ts`), which emails 
 Verify your sending domain (e.g. nashwavetech.com) in Resend first, or Resend will reject the `CONTACT_FROM_EMAIL` address.
 Errors are visible in the Worker's **Logs** in the Cloudflare dashboard.
 
+### Onboarding questionnaires
+
+Each client in `src/lib/onboarding.ts` gets a page at `/onboarding/<slug>`. Answers are emailed as a Word document using the same Resend settings as the contact form.
+They go to `CONTACT_TO_EMAIL` unless you add `ONBOARDING_TO_EMAIL` (type **Text**, comma-separate several) in the Worker's variables.
+
 ### Images
 
 `next/image` images are resized by Cloudflare Images through the `IMAGES` binding in `wrangler.jsonc` (served from `/_next/image`).

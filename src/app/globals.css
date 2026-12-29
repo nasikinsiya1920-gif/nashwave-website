@@ -2247,3 +2247,9 @@ html.footer-in .footer-reveal {
     var(--color-sand)
   );
 }
+
+/* Onboarding questionnaire: the floating chat button would cover the answer boxes on phones
+   (the page has its own chat button at the top). */
+body:has(.onboarding-form) .chat-float {
+  display: none;
+}
