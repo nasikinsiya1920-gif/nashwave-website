@@ -27,7 +27,7 @@ export default function ServiceHero({ service }: { service: Service }) {
       <div className="digital-grid absolute inset-0 opacity-20" />
       <div className="relative mx-auto max-w-[1400px]">
         <Breadcrumbs current={service.title} />
-        {/* The h1 is the service + city (what people search for); the big statement sits under it. */}
+        {/* The h1 is the service name; the big statement sits under it. */}
         <h1 className="mt-14 text-[13px] font-bold uppercase tracking-[.2em] text-coral-soft">
           <Reveal as="span">
             {service.number} · {page?.heading ?? service.title}
